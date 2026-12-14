@@ -1,0 +1,50 @@
+name: Submit RSI paper or open-source repository
+description: Propose a primary-source verified RSI paper or runnable open-source repository for RSI Atlas.
+title: "[Submission] "
+labels: ["curation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep **RSI Atlas** accurate and current!
+        Please provide primary-source links only. First-submission (`v1`) dates and institutional attributions are verified directly against the paper or official repository.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Submission type
+      options:
+        - Research paper (arXiv / OpenReview / venue)
+        - Open-source engineering repository (GitHub)
+        - Correction (date, affiliation, caveat, or broken link)
+    validations:
+      required: true
+  - type: input
+    id: primary_url
+    attributes:
+      label: Primary URL
+      placeholder: "https://arxiv.org/abs/2612.xxxxx or https://github.com/owner/repo"
+    validations:
+      required: true
+  - type: input
+    id: first_date
+    attributes:
+      label: First public date (UTC YYYY-MM-DD, e.g., arXiv v1)
+      placeholder: "2026-12-14"
+  - type: checkboxes
+    id: families
+    attributes:
+      label: Improvement object family (non-exclusive)
+      options:
+        - label: A · Models & training
+        - label: B · Data & environments
+        - label: C · Memory & skills
+        - label: D · Harness & workflows
+        - label: E · Evaluation
+        - label: F · Meta-improvement
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: What changes, what stays frozen, and key limitations?
+      description: Briefly describe the persistent state, feedback signal, frozen boundary, and caveats.
+    validations:
+      required: true

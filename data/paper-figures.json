@@ -707,6 +707,12 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "arxiv:2610.16491",
+      "method": "SpecRSI",
+      "primary_url": "https://arxiv.org/abs/2610.16491",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2610.18083",
       "method": "AReaL-RSI",
       "primary_url": "https://arxiv.org/abs/2610.18083",
@@ -751,6 +757,12 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "arxiv:2610.32813",
+      "method": "HarnessMM (HarnessMinusMinus)",
+      "primary_url": "https://arxiv.org/abs/2610.32813",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2610.32026",
       "method": "RSI-Opt",
       "primary_url": "https://arxiv.org/abs/2610.32026",
@@ -766,6 +778,12 @@
       "id": "arxiv:2610.34386",
       "method": "ParetoRSI-Gym",
       "primary_url": "https://arxiv.org/abs/2610.34386",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2610.36077",
+      "method": "The Trinity",
+      "primary_url": "https://arxiv.org/abs/2610.36077",
       "status": "link_only_not_reviewed"
     },
     {
@@ -796,6 +814,60 @@
       "id": "arxiv:2611.02797",
       "method": "SelfImprove-Bench",
       "primary_url": "https://arxiv.org/abs/2611.02797",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.22299",
+      "method": "Modular Gated Harness Evolution",
+      "primary_url": "https://arxiv.org/abs/2611.22299",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.28244",
+      "method": "MLEvolver",
+      "primary_url": "https://arxiv.org/abs/2611.28244",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.29513",
+      "method": "SELFWRITE",
+      "primary_url": "https://arxiv.org/abs/2611.29513",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.31098",
+      "method": "Real2Worlds2Real",
+      "primary_url": "https://arxiv.org/abs/2611.31098",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.37168",
+      "method": "What Improves, Who Drives It",
+      "primary_url": "https://arxiv.org/abs/2611.37168",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.39595",
+      "method": "GroundedRSI",
+      "primary_url": "https://arxiv.org/abs/2611.39595",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.06167",
+      "method": "Waiting for Gödel",
+      "primary_url": "https://arxiv.org/abs/2612.06167",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.07676",
+      "method": "MinRSI",
+      "primary_url": "https://arxiv.org/abs/2612.07676",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.14864",
+      "method": "RSI Meta-Analysis",
+      "primary_url": "https://arxiv.org/abs/2612.14864",
       "status": "link_only_not_reviewed"
     }
   ]

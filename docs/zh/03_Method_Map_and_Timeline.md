@@ -2,7 +2,7 @@
 
 [技术全景](01_RSI_Technical_Panorama.md) · [算法手册](04_Algorithm_Handbook.md) · [最新研究](06_Latest_Year_Research.md) · [动态图](../../index.html#timeline)
 
-截至 2026-11-06，精选 88 条研究与相关发布记录，其中 58 条日期落在 2025-11-06—2026-11-06。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
+截至 2026-12-14，精选 100 条研究与相关发布记录，其中 66 条日期落在 2025-12-14—2026-12-14。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
 
 ![分类关系，不是技术继承](../../pics/rsi-family.svg)
 
@@ -87,6 +87,7 @@
 | 2026-10-08 | [Multi-Agent Self-Supervision (MASS)](https://arxiv.org/abs/2610.12176) | A, D, E | 方法 | 交替执行多智能体工作流演化优化与自生成轨迹监督微调，使后续负责优化和评估工作流的模型同步增强。 | [详解](11_Institutions_and_Updates.md) |
 | 2026-10-09 | [Evo²](https://arxiv.org/abs/2610.13025) | A, D, F | 方法 | 一个共享参数策略通过不同角色提示同时担任 Proposer 和 Reflector。Proposer 自主编辑或执行 Reflector 的定向修改；Reflector 根据源码、差异、性能变化和执行轨迹选择修订、跨分支策略移植或保留。搜索树积累 harness 和策略库。EvoTIDE 将这些过程转成训练轨迹，通过编辑提取和前缀续写回收有效编辑，先 SFT，再交错进行双角色 GRPO。被训练的是 evolver；任务 executor 在共同演化期间冻结。 | [详解](10_Harness_Focus.md) |
 | 2026-10-09 | [Harness²](https://arxiv.org/abs/2610.14224) | C, D, F | 方法 | 任务内采用 Propose–Probe–Compose：从参考执行分别提出跨域通用和领域专用修改，在相同任务与匹配配置下实际执行候选，再根据轨迹和交付物的行为对照选择性组合修改。任务后保存被采用的可执行 harness 及有证据支持的经验，供后续改进会话按需检索。下一任务仍从共同基线 H0 开始，而非直接继承上一任务的特化 harness。所谓第二层递归实际通过经验库改变后续改进的上下文，不是训练模型或任意重写整个改进算法。 | [详解](10_Harness_Focus.md) |
+| 2026-10-12 | [SpecRSI](https://arxiv.org/abs/2610.16491) | D, E, F | 方法 | 借鉴投机解码的“草拟-校验”分离，构建双层 SpecRSI：内层用验证感知树搜索（VATS）在父代尚未完全评估时提前草拟后继版本，但仅采纳完整验证合格的版本；外层在真实评估器冻结的前提下通过群体校验优化（GVO）从已完成搜索中更新改进器。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-10-13 | [AReaL-RSI](https://arxiv.org/abs/2610.18083) | C, D, F | 框架 | 在不更新骨干语言模型权重的情况下，组织和扩展具有共享经验的持久研究智能体团队。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
 | 2026-10-14 | [SwarmRSI](https://arxiv.org/abs/2610.20431) | C, D, F | 方法 | 演化科学研究智能体群，并跨智能体重组保留的假设与互补程序组件。 | [详解](11_Institutions_and_Updates.md) |
 | 2026-10-15 | [R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740) | D, F | 方法 | 结合内层编排自博弈与外层技能撤除、内化，并用递归可学习性选择任务。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
@@ -94,14 +95,25 @@
 | 2026-10-18 | [Recursive Flint](https://recursive.com/updates/introducing-recursive-flint) | F | 公司发布 | 企业发布：介绍通过 Eureka Machine 的提案、实现、实验和反馈自动化循环参与开发的本地编程混合专家模型。 | [详解](11_Institutions_and_Updates.md) |
 | 2026-10-19 | [HarnessPro](https://arxiv.org/abs/2610.26770) | D | 方法 | 利用生成测试，在无参考标签条件下演化智能体框架，并通过帕累托优化平衡任务表现与执行成本。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
 | 2026-10-20 | [OO-Harness](https://arxiv.org/abs/2610.28380) | C, D | 方法 | 先从基线在 discovery tasks 上的执行记录聚类共享需求，再由 evolution agent 选择任务簇和父类，生成继承基线或既有特化类的子类，通过覆盖或新增方法实现修改。只在目标簇评估，满足提升和领域检查后保留；成功与失败记录可提炼为设计和路由经验。测试前冻结类层级与经验。新任务先执行基线，路由器依据任务、可观察基线轨迹和冻结经验选择一个完整 harness 类，或直接复用基线结果。 | [详解](10_Harness_Focus.md) |
+| 2026-10-23 | [HarnessMM (HarnessMinusMinus)](https://arxiv.org/abs/2610.32813) | D | 方法 | 以可执行决策图（EDG）绑定已解析的原生工具动作与显式守卫条件，利用守卫决策复用（GDR）与认证回调替换（CCS）跳过冗余模型回调，并通过 RSI 依据训练反馈与验证选择迭代优化建图和执行规则，同时保持 Actor 权重冻结。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
 | 2026-10-23 | [RSI-Opt](https://arxiv.org/abs/2610.32026) | D, F | 方法 | 固定 meta-agent 根据运行证据演化 optimizer-agent 的 prompt、playbook、代码库与决策调度；训练内按固定决策机会修改更新器；合法候选包含低分者都进入档案。 | [详解](04_Algorithm_Handbook.md) |
 | 2026-10-23 | [RSIHub](https://arxiv.org/abs/2610.32253) | D, F | 框架 | 通过可复用算子和可变资源组合智能体演化配方，共享执行、评估、恢复和谱系记录基础设施。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
 | 2026-10-25 | [ParetoRSI-Gym](https://arxiv.org/abs/2610.34386) | A, B, E | 基准/环境 | An agent revises a multi-domain data pool and written principles using proxy traces, selects a historical checkpoint and bounded LoRA SFT settings, then evaluates final/proxy-selected checkpoints on unexposed generalization suites. | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
+| 2026-10-26 | [The Trinity](https://arxiv.org/abs/2610.36077) | B, D, F | 框架 | 由 Creator、Explorer、Evolver 三角色耦合世界生成与 Harness 演化：Evolver 依据已验证轨迹将异构多模态任务重组为层级能力树，Creator 通过能力驱动 Real2Sim2Real 抽象可验证模拟世界，Explorer 沿能力树选择性继承并特化 Harness 模块，并配能力感知路由器。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
 | 2026-10-26 | [Trustworthy RSI](https://arxiv.org/abs/2610.35193) | E, F | 综述 | 从持续改进、行为约束与对齐、安全与隐私、透明性与可控性四方面组织可信递归自改进问题。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-10-29 | [RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698) | A, B, F | 框架 | RSI-Craft converts research artifacts and InspectAI tasks into executable post-training environments, filters reliability/discriminability, collects guided frontier-model trajectories and applies process/outcome filtering before SFT of researcher models. | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
 | 2026-10-31 | [CogRSI](https://arxiv.org/abs/2611.01113) | C, D, E | 方法 | 依据校准后的准确率增益迭代文字化认知推理原则，可附加反事实检查，再通过可执行的小故事测试审计原则。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
 | 2026-11-02 | [CoworkOS](https://arxiv.org/abs/2611.03178) | C, D, F | 框架 | 将模型负责的任务策略与运行时执行管理分离，结合委派、共享应用、持久工作区和语义记忆。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
 | 2026-11-02 | [SelfImprove-Bench](https://arxiv.org/abs/2611.02797) | B, E | 基准/环境 | 固定 backbone，在 held-in 任务流演化 prompts/memory/harness；由基准接口在 held-in 任务上评候选，冻结状态后测试 G0 重放、G1 新实例、G2 新难度、G3 同类新任务、G4 跨能力任务；分析修改轨迹。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-11-17 | [Modular Gated Harness Evolution](https://arxiv.org/abs/2611.22299) | D, E | 框架 | 提出自改进 Agent Harness 的统一架构：把上下文/状态、控制循环、动作接口与停止前校验恢复四类可编辑组件，与“失败诊断→补丁提议→留出验证→部署路由”四阶段外循环配对；并在 SWE-bench Lite 上证明带门控的模块化演化在精度和 token 成本上均显著优于无约束全量重写。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
+| 2026-11-20 | [MLEvolver](https://arxiv.org/abs/2611.28244) | C, D, F | 方法 | 在统一框架下系统消融自研究智能体 Harness 的上下文管理与技能管理：发现保留可逐条访问的历史尝试（context folding）优于滚动摘要，且选择性删除长期未用技能（skill deletion）优于合并或固化为常驻规则；两者组合成 MLEvolver。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
+| 2026-11-22 | [SELFWRITE](https://arxiv.org/abs/2611.29513) | A, F | 方法 | 无梯度白盒自权重编辑：每代模型在持久 Python 会话中检查自身权重与正误回答的激活差异，编写程序利用奇异方向、秩一投影等张量原语构造低秩权重编辑，经隐藏门控集严格筛选合并后，由编辑后的模型编写下一代权重修改。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
+| 2026-11-23 | [Real2Worlds2Real](https://arxiv.org/abs/2611.31098) | B, C, D | 框架 | 以工具编排 Harness（ASTRA）从有限真实观测构建数字孪生与多样化可物理执行“数字表亲”世界，再利用仿真回放反馈编排数据生成与策略学习，并把验证过的流程蒸馏为可复用技能加速后续任务。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
+| 2026-11-27 | [What Improves, Who Drives It](https://arxiv.org/abs/2611.37168) | E, F | 综述 | 提出“改进什么（What Improves）”与“谁驱动改进（Who Drives Improve）”双轴分类，把现有工作组织为输出修订、基础模型训练、Harness 演化、环境合成、反馈自动化、智能体-环境共演化和递归自改进七个里程碑。 | [详解](chapters/05_Surveys_Industry_and_Frontiers.md) |
+| 2026-11-29 | [GroundedRSI](https://arxiv.org/abs/2611.39595) | D, E, F | 方法 | 在六轴仿真机械臂上检验冻结 LLM 仅改写文本 Harness 的物理 RSI 六级量表（L0–L5）：通过基于实测事实的重写、静态门控与配对验证，在未见任务族上达到 L3（+18 至 +42/99 回合，主要习得请求经济性），L4 优势跨轮未决，L5 未成立且暴露出未上报碰撞风险。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-03 | [Waiting for Gödel](https://arxiv.org/abs/2612.06167) | D, E, F | 基准/环境 | 将自改进智能体拆分为“编辑器（editor）”与“被改目标（target）”，在相同目标上配对比较初始与自修改后编辑器的改进能力；跨 5 个模型和 3 个基准发现验证任务分数上升，但演化后的编辑器并未稳定产生更好的修改（仅减少每次编辑 token）。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-04 | [MinRSI](https://arxiv.org/abs/2612.07676) | A, B | 方法 | 对比脚手架监督自训练（ScafRSI）与极简方案 MinRSI（直接从基座模型出发，仅用二值答案校验、rank-32 LoRA 与 Dr. GRPO）；记录了代码推理呈倒 U 型瞬态脚手架现象以及在线工具演化至第 17 轮时的准确率坍塌。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
+| 2026-12-09 | [RSI Meta-Analysis](https://arxiv.org/abs/2612.14864) | A, E | 综述 | 对 55 项可验证数学与编程权重更新 RSI 研究（720 条结果序列）进行配对对数优势比统计元分析：多轮自训练平均 +0.35 log-odds、在线 RL +0.63，但所有预测区间均包含负收益，且三轮增量递减未见加速。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 
 ## 证据与导出
 

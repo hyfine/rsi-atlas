@@ -29,19 +29,22 @@ function renderEngineering(){
     if(sort==='activity')return ['active','moderate','low','unknown'].indexOf(a.activity)-['active','moderate','low','unknown'].indexOf(b.activity)||b.stars-a.stars;
     return b.stars-a.stars||a.repository.localeCompare(b.repository);
   });
+  const totalActive=data.projects.filter(project=>project.activity==='active').length;
+  const latestDate=data.source.updated_on||data.source.collected_on;
   $('engineering-stats').innerHTML=[
     [data.projects.length,t('Unique engineering entries','唯一工程入口')],
     [data.categories.length,t('Primary purpose categories','工程目的主分类')],
-    [data.source.workbook_active_count,t('Recorded active in the snapshot','工作簿记录为活跃')],
+    [totalActive,t('Recorded active in snapshot','快照记录为活跃')],
     [data.excluded.length,t('Excluded candidates retained','保留排除候选')],
   ].map(([value,label])=>'<div class="engineering-stat"><strong>'+format(value)+'</strong><span>'+esc(label)+'</span></div>').join('');
   $('engineering-categories').innerHTML=data.categories.map(category=>'<button class="engineering-category-button" type="button" data-engineering-category="'+category.id+'"><strong>'+data.projects.filter(project=>project.category_id===category.id).length+'</strong>'+esc(pick(category.name))+'</button>').join('');
   $('engineering-categories').querySelectorAll('[data-engineering-category]').forEach(button=>button.onclick=()=>{$('engineering-category').value=button.dataset.engineeringCategory;engineeringLimit=18;renderEngineering();});
   const shown=projects.slice(0,engineeringLimit);
-  $('engineering-results').textContent=t('Matching projects: ','匹配工程：')+projects.length+' · '+t('Shown: ','当前展示：')+shown.length+' · '+t('Snapshot: ','快照：')+data.source.collected_on;
+  $('engineering-results').textContent=t('Matching projects: ','匹配工程：')+projects.length+' · '+t('Shown: ','当前展示：')+shown.length+' · '+t('Snapshot: ','快照：')+latestDate;
   $('engineering-projects').dataset.matchCount=String(projects.length);
   $('engineering-projects').innerHTML=shown.length?shown.map(project=>{
     const category=categories.get(project.category_id);
+    const isCurated=project.evidence==='curated_web_update_not_full_source_audit';
     const details=[
       [t('Target','改进对象'),project.target_zh],
       [t('Mechanism','核心机制'),project.mechanism_zh],
@@ -52,7 +55,13 @@ function renderEngineering(){
       [t('Last commit relative to snapshot','相对快照的最近提交'),project.last_commit_zh],
       [t('Forks / commits','Fork / 提交数'),(project.forks===null?t('Not recorded','未记录'):format(project.forks))+' / '+(project.commits===null?t('Not recorded','未记录'):format(project.commits))],
     ];
-    return '<article class="engineering-project" data-engineering-project="'+esc(project.id)+'"><span class="chip">'+esc(pick(category.name))+'</span><h3>'+link(project.url,project.repository,true)+'</h3><p><strong>'+format(project.stars)+' ★</strong><span class="engineering-license">'+esc(project.license_zh)+'</span><br><span class="meta">'+esc(t(...activityLabels[project.activity]))+' · '+t('workbook snapshot, not live metrics','工作簿快照，不是实时数据')+'</span></p><p>'+esc(language==='en'?project.summary_en:project.summary_zh)+'</p><p class="engineering-caveat">'+esc(language==='en'?pick(category.caveat):project.caveat_zh)+'</p><details><summary>'+t('Source fields · Chinese notes','展开原始字段与中文备注')+'</summary><dl>'+details.map(([label,value])=>'<dt>'+esc(label)+'</dt><dd>'+esc(value||t('Not recorded','未记录'))+'</dd>').join('')+'</dl></details><div class="card-links">'+link(project.url,t('Repository ↗','仓库 ↗'),true)+(project.deep_dive_id?link('docs/repo_deepdive/cases/'+project.deep_dive_id+'.md',t('Pinned-source deep dive ↗','固定源码深读 ↗')):'')+'</div><p class="engineering-source">'+t('Workbook source: ','工作簿定位：')+esc(project.source.sheet)+' / '+project.source.row+' · '+t('Not newly source-audited','未重新审计此源码')+'</p></article>';
+    const provenanceBadge=isCurated
+      ?t('curated update ('+project.source.collected_on+') · GitHub API metadata','增量核验（'+project.source.collected_on+'）· GitHub API 元数据')
+      :t('workbook snapshot, not live metrics','工作簿快照，不是实时数据');
+    const sourceLine=isCurated
+      ?t('Curated source: ','增量来源：')+esc(project.source.sheet)+' ('+esc(project.source.collected_on)+') · '+t('Metadata verified, not full source audit','元数据已核验，非完整源码审计')
+      :t('Workbook source: ','工作簿定位：')+esc(project.source.sheet)+' / '+project.source.row+' · '+t('Not newly source-audited','未重新审计此源码');
+    return '<article class="engineering-project" data-engineering-project="'+esc(project.id)+'"><span class="chip">'+esc(pick(category.name))+'</span><h3>'+link(project.url,project.repository,true)+'</h3><p><strong>'+format(project.stars)+' ★</strong><span class="engineering-license">'+esc(project.license_zh)+'</span><br><span class="meta">'+esc(t(...activityLabels[project.activity]))+' · '+provenanceBadge+'</span></p><p>'+esc(language==='en'?project.summary_en:project.summary_zh)+'</p><p class="engineering-caveat">'+esc(language==='en'?pick(category.caveat):project.caveat_zh)+'</p><details><summary>'+t('Source fields · Chinese notes','展开原始字段与中文备注')+'</summary><dl>'+details.map(([label,value])=>'<dt>'+esc(label)+'</dt><dd>'+esc(value||t('Not recorded','未记录'))+'</dd>').join('')+'</dl></details><div class="card-links">'+link(project.url,t('Repository ↗','仓库 ↗'),true)+(project.deep_dive_id?link('docs/repo_deepdive/cases/'+project.deep_dive_id+'.md',t('Pinned-source deep dive ↗','固定源码深读 ↗')):'')+'</div><p class="engineering-source">'+sourceLine+'</p></article>';
   }).join(''):'<div class="engineering-empty">'+t('No projects match these filters.','没有匹配当前条件的工程。')+'</div>';
   $('engineering-more').hidden=shown.length>=projects.length;
   $('engineering-more').textContent=t('Show more projects','展示更多工程');

@@ -103,6 +103,10 @@ fs.writeFileSync(path.join(root,'data/paper-figures.json'),JSON.stringify(paperF
 payload.paper_figure_statuses=paperFigures.papers;
 const json = JSON.stringify(payload, null, 2) + '\n';
 fs.writeFileSync(path.join(root, 'data/atlas-methods.json'), json);
+const developmentVisuals = buildDevelopmentVisuals(payload);
+const growthTreeScript = fs.readFileSync(path.join(root, 'scripts/growth-tree.js'), 'utf8')
+  .replace('__GRT_DATA__', () => developmentVisuals.treeDataJson);
+assert.ok(!growthTreeScript.includes('__GRT_DATA__'), 'Unresolved growth-tree data placeholder');
 const embedded = JSON.stringify(payload).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
 const template = fs.readFileSync(path.join(root, 'scripts/viewer.template.html'), 'utf8');
 assert.equal(template.split('__ATLAS_DATA__').length, 2, 'Template needs exactly one data placeholder');
@@ -115,9 +119,9 @@ const viewer=template
   .replace('__METHOD_FAN_MARKUP__',()=>fs.readFileSync(path.join(root,'scripts/method-fan.html'),'utf8'))
   .replace('__METHOD_FAN_DRAWING__',()=>fs.readFileSync(path.join(root,'scripts/method-fan-drawing.js'),'utf8'))
   .replace('__METHOD_FAN_SCRIPT__',()=>fs.readFileSync(path.join(root,'scripts/method-fan.js'),'utf8'))
-  .replace('__GROWTH_TREE_MARKUP__',()=>fs.readFileSync(path.join(root,'scripts/growth-tree.html'),'utf8'))
-  .replace('__GROWTH_TREE_SCRIPT__',()=>fs.readFileSync(path.join(root,'scripts/growth-tree.js'),'utf8'));
-assert.ok(!/__GROWTH_TREE_|__METHOD_FAN_/.test(viewer),'Unresolved development visualization placeholders');
+  .replace('__GROWTH_TREE_MARKUP__',()=>developmentVisuals.treeMarkup)
+  .replace('__GROWTH_TREE_SCRIPT__',()=>growthTreeScript);
+assert.ok(!/__GROWTH_TREE_|__METHOD_FAN_|__GRT_/.test(viewer),'Unresolved development visualization placeholders');
 fs.writeFileSync(path.join(root, 'index.html'),viewer);
 const csvCell = value => `"${String(value).replaceAll('"', '""')}"`;
 const fields = ['id','method','title','date','first_public_date','date_basis','revision_date','latest_version','kind','families','institution_ids','institution_names','affiliation_status','date_warning','date_warning_en','date_warning_zh','mechanism','primary_url','chapter','reading_scope','supervision_verification'];
@@ -177,4 +181,9 @@ console.log(JSON.stringify(buildResearchDocs(payload)));
 const {buildProjectPresentation}=await import('./build-project-presentation.mjs');
 console.log(JSON.stringify(buildProjectPresentation(payload)));
 console.log(JSON.stringify(buildEngineeringGuide(engineeringProjects)));
-console.log(JSON.stringify(buildDevelopmentVisuals(payload)));
+console.log(JSON.stringify({
+  tree_export: developmentVisuals.tree_export,
+  fan_sectors: developmentVisuals.fan_sectors,
+  fan_final_angle: developmentVisuals.fan_final_angle,
+  offline_fallback: developmentVisuals.offline_fallback,
+}));

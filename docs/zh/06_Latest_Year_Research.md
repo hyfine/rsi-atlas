@@ -2,15 +2,39 @@
 
 [返回仓库](../../README.md) · [算法详解](04_Algorithm_Handbook.md) · [筛选近期方法](../../index.html#methods)
 
-**首发窗口：2025-11-05—2026-11-05；检索/复核截点：2026-11-05。**
+**当前快照截点：2026-12-14（近一年首发窗口：2025-12-14—2026-12-14）。**
 
-> 本章保留上述日期的专题综述与阅读边界。2026-11-06 的新增核验见[四篇 Harness 重点精读](10_Harness_Focus.md)和[机构与更新总表](11_Institutions_and_Updates.md)；当前近一年窗口和完整条目以[交互时间轴](../../index.html#timeline)及[方法数据](../../data/atlas-methods.json)为准，不把新增元数据核验冒充全部全文精读。
+> 本章按核验波次保留历史口径与新增核验。2026-12-14 自主核验新增 12 篇一手论文（首发覆盖 2026-10-12—2026-12-09）；四篇 Harness 重点精读见[10_Harness_Focus.md](10_Harness_Focus.md)，全部机构与更新表见[11_Institutions_and_Updates.md](11_Institutions_and_Updates.md)，完整条目以[交互时间轴](../../index.html#timeline)及[方法数据](../../data/atlas-methods.json)为准。
 
-优先使用 arXiv submission history 的 v1 日期。旧论文在窗口内发布新版本，记为“近期修订”，不混入“近期首发”。例如 DGM 首发是 2025-05-29；Hyperagents 的 2026-11-01 v2 是修订，首发是 2026-03-19。MetaRSI 的项目页 09-03 与论文首发 09-06 也分开。
+## 0. 2026-12-14 新增前沿核验（2026-10-12—2026-12-09）
 
-本页是有明确检索边界的选择性综述，不保证穷尽。近期核心条目的日期与摘要已在本次监督中直接访问原始页面；专题正文继承已有版本化阅读证据，不能冒充本次重新读完每篇。检索未找到可确认的 11 月 3—5 日新条目，不意味着这几天没有论文。
+以下 12 条均经 arXiv 提交历史（以 v1 UTC 首发日定位）及 HTML/PDF 首页作者机构块直接核验，不声明独立实验复现：
 
-## 1. 最新一组，按真实首发日期倒序
+| 首发日期 | 方法/原始来源 | 主要贡献 | 需要保留的限制 |
+|---|---|---|---|
+| 2026-12-09 | [RSI Meta-Analysis](https://arxiv.org/abs/2612.14864) | 首次汇总 55 项权重更新 RSI 研究（720 条序列）的配对对数优势比元分析：多轮 +0.35、在线 RL +0.63 | 所有预测区间均含负收益；三轮增量递减无加速；算力匹配对照普遍缺失 |
+| 2026-12-04 | [MinRSI](https://arxiv.org/abs/2612.07676) | 无监督预热/蒸馏/奖励模型的极简二值校验 LoRA + Dr. GRPO，约 1/10 算力超过 ScafRSI | 限于固定 K12 数学语料；暴露出程序推理倒 U 轨迹与在线第 17 轮工具调用坍塌 |
+| 2026-12-03 | [Waiting for Gödel](https://arxiv.org/abs/2612.06167) | 将自修改系统拆为 editor 与 target 配对检验“是否更会改进” | 验证任务分数普遍上升，但演化后的 editor 未稳定产出更优编辑（仅节省编辑 token） |
+| 2026-11-29 | [GroundedRSI](https://arxiv.org/abs/2611.39595) | 在仿真六轴机械臂上按物理 RSI L0–L5 实测冻结模型文本 Harness 自改进 | 达 L3（主要学到请求经济性），L4 跨轮未决，L5 未成立；所有桌面碰撞均来自改进后 Harness |
+| 2026-11-27 | [What Improves, Who Drives It](https://arxiv.org/abs/2611.37168) | 以“改进什么 × 谁驱动改进”双轴组织可靠 RSI 七大里程碑 | 综述与路线图框架，非新验证算法 |
+| 2026-11-23 | [Real2Worlds2Real](https://arxiv.org/abs/2611.31098) | ASTRA 编排数字孪生/表亲构建、仿真策略学习与跨任务技能蒸馏 | 依赖外部仿真工具原语与视觉反馈，非无约束元改进器重写 |
+| 2026-11-22 | [SELFWRITE](https://arxiv.org/abs/2611.29513) | 无梯度白盒自权重编辑：模型编写 Python 程序按激活对比构造低秩权重修改并交由后继继续编辑 | 依赖隐藏门控验证集（五代 DAPO-Math）；v1 首页未列作者机构，归属保持未核验 |
+| 2026-11-20 | [MLEvolver](https://arxiv.org/abs/2611.28244) | 控制变量消融自研究 Harness 的上下文折叠（context folding）与选择性删除无用技能 | 骨干模型冻结；遗忘冗余技能比盲目堆叠规则更有效，但非元搜索规则自重写 |
+| 2026-11-17 | [Modular Gated Harness Evolution](https://arxiv.org/abs/2611.22299) | 四类可编辑运行时组件 × 四阶段外循环框架，证明带门控模块化演化显著胜过无约束全量重写 | 冻结模型权重，实验聚焦 SWE-bench Lite |
+| 2026-10-26 | [The Trinity](https://arxiv.org/abs/2610.36077) | Creator/Explorer/Evolver 沿能力树耦合模拟世界生成与 Harness 演化并开源 Trinity Studio v2 | 更新累积在固定能力树拓扑与冻结骨干模型之内 |
+| 2026-10-23 | [HarnessMM (HarnessMinusMinus)](https://arxiv.org/abs/2610.32813) | 可执行决策图（EDG）+ 守卫决策复用 + 认证回调替换，用 RSI 压缩 Harness Token 开销 | Actor 权重冻结；需同时核算离线图搜索成本与部署收益 |
+| 2026-10-12 | [SpecRSI](https://arxiv.org/abs/2610.16491) | 借鉴投机解码草拟-校验分离：内层 VATS 提前草拟后继，外层 GVO 在固定评估契约下更新改进器 | 单轮搜索内改进器冻结，外层真实评估器保持固定 |
+
+**11—12 月最清晰的三条实证信号：**
+1. **对“加速神话”的冷静定量检验**：[RSI Meta-Analysis](https://arxiv.org/abs/2612.14864)、[Waiting for Gödel](https://arxiv.org/abs/2612.06167) 与 [GroundedRSI](https://arxiv.org/abs/2611.39595) 从统计汇总、编辑器/目标解耦和物理安全三个独立维度说明：基准涨分 ≠ 改进器变强 ≠ 安全递归加速。
+2. **权重自修改出现无梯度新范式与极简基线**：[SELFWRITE](https://arxiv.org/abs/2611.29513) 探索由模型直接编程写入低秩权重，[MinRSI](https://arxiv.org/abs/2612.07676) 证明去掉重脚手架反而能在更低算力下稳定演化，但也暴露长期在线工具坍塌。
+3. **Harness 自改进进入“模块化门控 + 遗忘 + 成本压缩”工程深水区**：[Modular Gated Harness Evolution](https://arxiv.org/abs/2611.22299)、[MLEvolver](https://arxiv.org/abs/2611.28244)、[HarnessMM](https://arxiv.org/abs/2610.32813) 与 [SpecRSI](https://arxiv.org/abs/2610.16491) 共同指向受约束的小步模块化更新、主动清理无效经验以及评估/推理预算优化。
+
+---
+
+## 1. 历史基线波次（截至 2026-11-05，按真实首发日期倒序）
+
+> 下表保留 2026-11-05 核验波次的原始记录与口径说明。优先使用 arXiv submission history 的 v1 日期。旧论文在窗口内发布新版本，记为“近期修订”，不混入“近期首发”。例如 DGM 首发是 2025-05-29；Hyperagents 的 2026-11-01 v2 是修订，首发是 2026-03-19。MetaRSI 的项目页 09-03 与论文首发 09-06 也分开。
 
 | 首发日期 | 方法/原始来源 | 主要贡献 | 需要保留的限制 |
 |---|---|---|---|

@@ -13,7 +13,11 @@ const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 
 test('engineering data retains every included and excluded workbook row without publishing the spreadsheet',()=>{
   validateEngineering(data);
-  assert.equal(data.projects.length,147);
+  const workbook=data.projects.filter(project=>project.evidence==='workbook_summary_not_new_source_audit');
+  const curated=data.projects.filter(project=>project.evidence==='curated_web_update_not_full_source_audit');
+  assert.equal(workbook.length,147);
+  assert.equal(curated.length,data.source.curated_additions??0);
+  assert.equal(data.projects.length,147+curated.length);
   assert.equal(data.excluded.length,44);
   assert.equal(data.categories.length,10);
   assert.equal(data.source.workbook_star_total,704898);
@@ -21,15 +25,19 @@ test('engineering data retains every included and excluded workbook row without 
   assert.equal(data.source.sheet_count,14);
   assert.equal(data.source.raw_file_published,false);
   assert.match(data.source.sha256,/^[a-f0-9]{64}$/);
-  assert.deepEqual(data.projects.map(project=>project.source.row).sort((a,b)=>a-b),Array.from({length:147},(_,i)=>i+3));
+  assert.deepEqual(workbook.map(project=>project.source.row).sort((a,b)=>a-b),Array.from({length:147},(_,i)=>i+3));
   assert.deepEqual(data.excluded.map(project=>project.source.row).sort((a,b)=>a-b),Array.from({length:44},(_,i)=>i+3));
   assert.ok(publicationFiles().every(file=>!file.endsWith('.xlsx')));
-  assert.equal(data.projects.filter(project=>project.license_zh==='未声明').length,15);
+  assert.equal(workbook.filter(project=>project.license_zh==='未声明').length,15);
   for(const name of ['microsoft/RD-Agent','algorithmicsuperintelligence/openevolve'])assert.equal(data.projects.find(project=>project.repository===name).forks,null,'Summary-cache zero must not replace an unknown source value');
   for(const project of data.projects){
     assert.ok(project.summary_en.split(/\s+/).length>=15);
-    assert.ok(project.mechanism_zh&&project.source.category_sheet&&project.source.category_row>=3);
-    assert.equal(project.evidence,'workbook_summary_not_new_source_audit');
+    assert.ok(project.mechanism_zh);
+    if(project.evidence==='workbook_summary_not_new_source_audit'){
+      assert.ok(project.source.category_sheet&&project.source.category_row>=3);
+    }else{
+      assert.match(project.source.collected_on,/^\d{4}-\d{2}-\d{2}$/);
+    }
   }
 });
 
@@ -53,8 +61,9 @@ test('real Chrome: engineering cards preserve actual counts, source fields, sear
   const change=(id,value,event='change')=>evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true}));})()`);
   const matching=()=>evaluate(`Number(document.getElementById('engineering-projects').dataset.matchCount)`);
   const cards=()=>evaluate(`Array.from(document.querySelectorAll('[data-engineering-project]'),node=>node.dataset.engineeringProject)`);
-  assert.equal(await matching(),147);
-  assert.ok(await evaluate(`document.getElementById('engineering-shortcut').textContent.includes('147')`));
+  const totalActive=data.projects.filter(project=>project.activity==='active').length;
+  assert.equal(await matching(),data.projects.length);
+  assert.ok(await evaluate(`document.getElementById('engineering-shortcut').textContent.includes('${data.projects.length}')`));
   await evaluate(`document.getElementById('engineering-jump').click()`);
   assert.ok(await evaluate(`document.getElementById('engineering-catalog').getBoundingClientRect().top<200`));
   assert.equal((await cards()).length,18);
@@ -66,7 +75,7 @@ test('real Chrome: engineering cards preserve actual counts, source fields, sear
   }
   await change('engineering-category','');
   await change('engineering-activity','active');
-  assert.equal(await matching(),54);
+  assert.equal(await matching(),totalActive);
   await change('engineering-activity','unknown');
   assert.equal(await matching(),data.projects.filter(project=>project.activity==='unknown').length);
   await change('engineering-activity','');

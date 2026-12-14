@@ -1,6 +1,6 @@
 {
-  "cutoff": "2026-11-06",
-  "window_start": "2025-11-06",
+  "cutoff": "2026-12-14",
+  "window_start": "2025-12-14",
   "taxonomy_semantics": "author_operational_categories_not_field_standard_or_certification",
   "relationship_semantics": "taxonomy_chronology_and_explicit_feedback_are_distinct",
   "families": {
@@ -1971,7 +1971,7 @@
       ],
       "significance_and_limits": "自提问生成任务，自导航复用经验，自归因给轨迹状态与动作分配奖励；减少人工任务构造不等于取消环境反馈，摘要将实验明确称为初步证据。",
       "kind": "framework",
-      "in_recent_window": true,
+      "in_recent_window": false,
       "local_pdf_retained": false,
       "full_text_review_claimed": false,
       "evidence": "catalog_primary_abstract_reviewed:v1; no full-text verification in this pass",
@@ -2019,7 +2019,7 @@
       ],
       "significance_and_limits": "从最小 bash scaffold 出发，在解决软件任务时修改自身 scaffold 实现；摘要支持运行时自修改，未建立跨任务继承或新改进器续跑更强，不能按标题升级为严格 RSI。",
       "kind": "method",
-      "in_recent_window": true,
+      "in_recent_window": false,
       "local_pdf_retained": false,
       "full_text_review_claimed": false,
       "evidence": "catalog_primary_abstract_reviewed:v3; cross-task persistence not established by abstract; no full-text verification in this pass",
@@ -2060,7 +2060,7 @@
       ],
       "significance_and_limits": "同源课程 agent 与执行 agent 多步协同演化，工具扩展解题能力又推动课程生成更难任务；零外部数据不是零先验、零工具或无验证假设。",
       "kind": "method",
-      "in_recent_window": true,
+      "in_recent_window": false,
       "local_pdf_retained": false,
       "full_text_review_claimed": false,
       "evidence": "catalog_primary_abstract_reviewed:v2; 2026 revision not treated as first publication; no full-text verification in this pass",
@@ -2126,7 +2126,7 @@
       ],
       "significance_and_limits": "合成不同质量的多模态回答，按预期质量筛选判断与推理轨迹，再训练评价器；免人工偏好标注不使自设质量等级变成独立真值。",
       "kind": "method",
-      "in_recent_window": true,
+      "in_recent_window": false,
       "local_pdf_retained": false,
       "full_text_review_claimed": false,
       "evidence": "catalog_primary_abstract_reviewed:v1; no full-text verification in this pass",
@@ -5347,6 +5347,109 @@
       "revision_date": null
     },
     {
+      "id": "arxiv:2610.16491",
+      "method": "SpecRSI",
+      "title": "Drafting Agents, Not Just Tokens: Speculative Recursive Self-Improvement for Agentic Systems",
+      "date": "2026-10-12",
+      "first_public_date": "2026-10-12",
+      "primary_url": "https://arxiv.org/abs/2610.16491",
+      "source_doc": "https://arxiv.org/abs/2610.16491",
+      "families": [
+        "D",
+        "E",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "F2",
+      "mechanism": "借鉴投机解码的“草拟-校验”分离，构建双层 SpecRSI：内层用验证感知树搜索（VATS）在父代尚未完全评估时提前草拟后继版本，但仅采纳完整验证合格的版本；外层在真实评估器冻结的前提下通过群体校验优化（GVO）从已完成搜索中更新改进器。",
+      "significance_and_limits": "针对评估调用预算瓶颈显著提升单位评估收益，但在单轮搜索内改进器冻结，外层真实评估契约仍保持固定。",
+      "limitations": [
+        "Real evaluator and verification contract remain fixed; improver updates happen between completed searches rather than continuously within a rollout.",
+        "Primary metadata, abstract, v1/v2 submission history and v2 PDF page-1 affiliation block verified on 2026-12-14; not independently reproduced."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史与 v2 PDF 首页机构块及官方仓库 README。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Two-level speculative RSI decoupling exploration from adoption: inner-loop Verification-Aware Tree Search drafts successors before full predecessor evaluation while adopting only fully verified versions, and outer-loop Group Verification Optimization updates the improver between searches under a fixed evaluator."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-11-02",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2610.16491",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-10-12"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-11-02"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2610.16491",
+          "institution_id": "tencent-ams",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+          "evidence": "PDF page 1 affiliation 1: Tencent AMS, Beijing, China."
+        },
+        {
+          "record_id": "arxiv:2610.16491",
+          "institution_id": "xiaohongshu",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+          "evidence": "PDF page 1 affiliation 2: Xiaohongshu."
+        },
+        {
+          "record_id": "arxiv:2610.16491",
+          "institution_id": "university-of-chinese-academy-of-sciences",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+          "evidence": "PDF page 1 affiliation 3: University of Chinese Academy of Sciences."
+        },
+        {
+          "record_id": "arxiv:2610.16491",
+          "institution_id": "peking-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+          "evidence": "PDF page 1 affiliation 4: State Key Laboratory of General Artificial Intelligence, School of Intelligence Science and Technology, Peking University."
+        },
+        {
+          "record_id": "arxiv:2610.16491",
+          "institution_id": "tencent-hunyuan",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+          "evidence": "PDF page 1 affiliation 5: Tencent Hunyuan."
+        },
+        {
+          "record_id": "arxiv:2610.16491",
+          "institution_id": "beihang-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+          "evidence": "PDF page 1 affiliation 6: CCSE lab, Beihang University."
+        }
+      ],
+      "institution_ids": [
+        "tencent-ams",
+        "xiaohongshu",
+        "university-of-chinese-academy-of-sciences",
+        "peking-university",
+        "tencent-hunyuan",
+        "beihang-university"
+      ],
+      "affiliation_reading_scope": "arXiv 2610.16491v2 PDF page 1 author affiliation block verified on 2026-12-14.",
+      "revision_date": "2026-11-02"
+    },
+    {
       "id": "arxiv:2610.18083",
       "method": "AReaL-RSI",
       "title": "AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement",
@@ -5988,6 +6091,76 @@
       "revision_date": null
     },
     {
+      "id": "arxiv:2610.32813",
+      "method": "HarnessMM (HarnessMinusMinus)",
+      "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses",
+      "date": "2026-10-23",
+      "first_public_date": "2026-10-23",
+      "primary_url": "https://arxiv.org/abs/2610.32813",
+      "source_doc": "https://arxiv.org/abs/2610.32813",
+      "families": [
+        "D"
+      ],
+      "kind": "method",
+      "growth_route": "D4",
+      "mechanism": "以可执行决策图（EDG）绑定已解析的原生工具动作与显式守卫条件，利用守卫决策复用（GDR）与认证回调替换（CCS）跳过冗余模型回调，并通过 RSI 依据训练反馈与验证选择迭代优化建图和执行规则，同时保持 Actor 权重冻结。",
+      "significance_and_limits": "把 RSI 的优化目标显式扩展到 Harness Token 效率与延迟压缩（HumanEval 上报告 Codex 省 29.54%、DeepSeek Harness 省 87.93%）；但需要计入离线图搜索开销，且新语义分支仍回退原模型。",
+      "limitations": [
+        "Actor model weights remain fixed; RSI optimizes EDG construction and execution rules rather than unrestricted policy or meta-optimizer rewriting.",
+        "v1 was titled \"HarnessMM: Recursive Self-Improvement for Harness Token Efficiency\"; v3 (2026-11-28) consolidated the technical report.",
+        "Primary metadata, abstract, v1–v3 submission history and HTML affiliation block verified on 2026-12-14."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1–v3 提交历史、v1 HTML 机构块及官方开源仓库 README。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Models agent harnesses as Executable Decision Graphs with Guarded Decision Reuse and Certified Callback Substitution, using RSI over training feedback and validation selection to cut redundant reasoning callbacks and token cost while keeping actor weights fixed."
+      },
+      "latest_version": "v3",
+      "version_date": "2026-11-28",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2610.32813",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-10-23"
+          },
+          "latest_submission": {
+            "version": "v3",
+            "date": "2026-11-28"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2610.32813",
+          "institution_id": "tsinghua-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2610.32813v1",
+          "evidence": "Author affiliation header: Tsinghua University."
+        },
+        {
+          "record_id": "arxiv:2610.32813",
+          "institution_id": "microsoft-research-asia",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2610.32813v1",
+          "evidence": "Author affiliation header: Microsoft Research Asia (MSRA)."
+        }
+      ],
+      "institution_ids": [
+        "tsinghua-university",
+        "microsoft-research-asia"
+      ],
+      "affiliation_reading_scope": "arXiv 2610.32813v1 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": "2026-11-28"
+    },
+    {
       "id": "arxiv:2610.32026",
       "method": "RSI-Opt",
       "title": "RSI-Opt: Recursive Self-Improvement Optimizer Agents For Model Training",
@@ -6221,6 +6394,70 @@
       "affiliation_status": "primary_verified",
       "affiliation_reading_scope": "PDF page 1 author block only.",
       "revision_date": null
+    },
+    {
+      "id": "arxiv:2610.36077",
+      "method": "The Trinity",
+      "title": "The Trinity: Capability-Driven Recursive Self-Improvement for Multimodal Agents",
+      "date": "2026-10-26",
+      "first_public_date": "2026-10-26",
+      "primary_url": "https://arxiv.org/abs/2610.36077",
+      "source_doc": "https://arxiv.org/abs/2610.36077",
+      "families": [
+        "B",
+        "D",
+        "F"
+      ],
+      "kind": "framework",
+      "growth_route": "B2",
+      "mechanism": "由 Creator、Explorer、Evolver 三角色耦合世界生成与 Harness 演化：Evolver 依据已验证轨迹将异构多模态任务重组为层级能力树，Creator 通过能力驱动 Real2Sim2Real 抽象可验证模拟世界，Explorer 沿能力树选择性继承并特化 Harness 模块，并配能力感知路由器。",
+      "significance_and_limits": "解决多模态长程任务中单一 Harness 互相干扰与按任务过拟合的问题，并于 2026-11-24 开源 v2（Trinity Studio）；但演化发生在固定拓扑之内，且作者报告的多基准增益未经独立复现。",
+      "limitations": [
+        "Paper lists the collective author name \"The Trinity Research Team\"; publisher attribution (InfRec Cardinal AI Lab) comes from the official linked GitHub repository, not individual author affiliations.",
+        "Validated updates accumulate within a fixed Harness tree topology and frozen multimodal backbones.",
+        "Primary metadata, abstract, v1/v2 submission history and official GitHub v2 release verified on 2026-12-14."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史、PDF 首页及官方仓库 InfRec-Cardinal/The-Trinity README。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Couples verifiable world generation with Harness evolution through Creator, Explorer and Evolver: reorganizes multimodal tasks into a hierarchical capability tree, evolves specialized modules via selective inheritance, and routes new tasks with a Capability-Aware Harness Router."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-10-30",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2610.36077",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-10-26"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-10-30"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "publisher_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2610.36077",
+          "institution_id": "infrec-cardinal-ai-lab",
+          "relation": "publisher",
+          "source_url": "https://github.com/InfRec-Cardinal/The-Trinity",
+          "evidence": "Official GitHub repository linked from arXiv 2610.36077v2 displays InfRec Cardinal AI Lab as publisher for The Trinity Research Team."
+        }
+      ],
+      "institution_ids": [
+        "infrec-cardinal-ai-lab"
+      ],
+      "affiliation_reading_scope": "arXiv 2610.36077v2 collective team header and linked official GitHub repository publisher banner verified on 2026-12-14.",
+      "revision_date": "2026-10-30"
     },
     {
       "id": "arxiv:2610.35193",
@@ -6616,6 +6853,650 @@
       "affiliation_status": "primary_verified",
       "affiliation_reading_scope": "PDF page 1 author block only.",
       "revision_date": null
+    },
+    {
+      "id": "arxiv:2611.22299",
+      "method": "Modular Gated Harness Evolution",
+      "title": "Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses",
+      "date": "2026-11-17",
+      "first_public_date": "2026-11-17",
+      "primary_url": "https://arxiv.org/abs/2611.22299",
+      "source_doc": "https://arxiv.org/abs/2611.22299",
+      "families": [
+        "D",
+        "E"
+      ],
+      "kind": "framework",
+      "growth_route": "D3",
+      "mechanism": "提出自改进 Agent Harness 的统一架构：把上下文/状态、控制循环、动作接口与停止前校验恢复四类可编辑组件，与“失败诊断→补丁提议→留出验证→部署路由”四阶段外循环配对；并在 SWE-bench Lite 上证明带门控的模块化演化在精度和 token 成本上均显著优于无约束全量重写。",
+      "significance_and_limits": "清晰界定了为什么无约束全量改写 Harness 会导致上下文膨胀与跨模型退化，同时梳理了反评测作弊与防提示词膨胀的工程防线。",
+      "limitations": [
+        "Experiments focus on SWE-bench Lite with frozen foundation models; harness self-modification does not update model weights.",
+        "Primary metadata, abstract and v1 HTML affiliation block verified on 2026-12-14; not independently reproduced."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及核心摘要片段。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Unifying architectural framework pairing four editable runtime components with a four-stage failure-diagnosis/patch/validation/deployment loop; shows modular gated evolution outperforms prompt reflection and unconstrained full-harness rewrites across models at a fraction of the token cost."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-17",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.22299",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-17"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-17"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2611.22299",
+          "institution_id": "google",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.22299v1",
+          "evidence": "Author affiliation header (Deep Shah, Nehal Kathrotia): Google."
+        }
+      ],
+      "institution_ids": [
+        "google"
+      ],
+      "affiliation_reading_scope": "arXiv 2611.22299v1 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": null
+    },
+    {
+      "id": "arxiv:2611.28244",
+      "method": "MLEvolver",
+      "title": "Demystifying the Autoresearch Harness: How Context and Skills Shape Self-Evolving Agents",
+      "date": "2026-11-20",
+      "first_public_date": "2026-11-20",
+      "primary_url": "https://arxiv.org/abs/2611.28244",
+      "source_doc": "https://arxiv.org/abs/2611.28244",
+      "families": [
+        "C",
+        "D",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "C3",
+      "mechanism": "在统一框架下系统消融自研究智能体 Harness 的上下文管理与技能管理：发现保留可逐条访问的历史尝试（context folding）优于滚动摘要，且选择性删除长期未用技能（skill deletion）优于合并或固化为常驻规则；两者组合成 MLEvolver。",
+      "significance_and_limits": "为长程自研究 Harness 提供了干净的控制变量设计原则，说明“学会遗忘无用经验”比堆砌技能更关键；骨干模型保持冻结，非元改进器自重写。",
+      "limitations": [
+        "Evaluated on MLE-Bench and KernelBench with frozen foundation models; context folding and skill deletion improve the harness loop without modifying model weights or meta-search rules.",
+        "Primary metadata, abstract and v1 HTML affiliation block verified on 2026-12-14; not independently reproduced."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及引言；非全文复现。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Controlled study of autoresearch harnesses isolating context and skill management across MLE-Bench and KernelBench: individually accessible context folding outperforms rolling summaries and deleting persistently unused skills outperforms consolidation, combined in MLEvolver."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-20",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.28244",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-20"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-20"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2611.28244",
+          "institution_id": "the-hong-kong-university-of-science-and-technology",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.28244v1",
+          "evidence": "Author affiliation header: The Hong Kong University of Science and Technology."
+        },
+        {
+          "record_id": "arxiv:2611.28244",
+          "institution_id": "the-university-of-tokyo",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.28244v1",
+          "evidence": "Author affiliation header: The University of Tokyo."
+        },
+        {
+          "record_id": "arxiv:2611.28244",
+          "institution_id": "national-taiwan-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.28244v1",
+          "evidence": "Author affiliation header: National Taiwan University."
+        },
+        {
+          "record_id": "arxiv:2611.28244",
+          "institution_id": "nvidia-ai-technology-center",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.28244v1",
+          "evidence": "Author affiliation header: NVIDIA AI Technology Center."
+        }
+      ],
+      "institution_ids": [
+        "the-hong-kong-university-of-science-and-technology",
+        "the-university-of-tokyo",
+        "national-taiwan-university",
+        "nvidia-ai-technology-center"
+      ],
+      "affiliation_reading_scope": "arXiv 2611.28244v1 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": null
+    },
+    {
+      "id": "arxiv:2611.29513",
+      "method": "SELFWRITE",
+      "title": "Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement",
+      "date": "2026-11-22",
+      "first_public_date": "2026-11-22",
+      "primary_url": "https://arxiv.org/abs/2611.29513",
+      "source_doc": "https://arxiv.org/abs/2611.29513",
+      "families": [
+        "A",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "A2",
+      "mechanism": "无梯度白盒自权重编辑：每代模型在持久 Python 会话中检查自身权重与正误回答的激活差异，编写程序利用奇异方向、秩一投影等张量原语构造低秩权重编辑，经隐藏门控集严格筛选合并后，由编辑后的模型编写下一代权重修改。",
+      "significance_and_limits": "首次让语言模型直接编程构造自身权重更新而非委托 SGD，但仍依赖外部隐藏门控验证集、有限五代数学实验，且论文首页未披露作者机构与官方代码链接。",
+      "limitations": [
+        "Candidate acceptance depends on a hidden external gate set on DAPO-Math (Qwen3.8-27B, 5 generations); sustained open-ended scaling beyond 5 generations is not established.",
+        "PDF page 1 and HTML header list only author names (Linghua Zhang, Yunhe Li) with no institutional affiliation block; attribution remains explicitly unverified.",
+        "Primary metadata, abstract and v1 HTML/PDF first page verified on 2026-12-14; no official repository verified."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 PDF/HTML 首页及引言；未发现机构声明，未复现。",
+      "chapter": "docs/zh/chapters/02_Training_Environments_and_AI_Research.md",
+      "en": {
+        "summary": "Gradient-free recursive self-editing: each generation inspects its own weights and right/wrong activations in Python to program low-rank white-box weight edits, merges the best strictly improving edit on a hidden gate set, and hands off to the edited model to write the next edit."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-22",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.29513",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-22"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-22"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "unverified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [],
+      "institution_ids": [],
+      "affiliation_reading_scope": "arXiv 2611.29513v1 PDF page 1 and HTML header verified on 2026-12-14.",
+      "revision_date": null
+    },
+    {
+      "id": "arxiv:2611.31098",
+      "method": "Real2Worlds2Real",
+      "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+      "date": "2026-11-23",
+      "first_public_date": "2026-11-23",
+      "primary_url": "https://arxiv.org/abs/2611.31098",
+      "source_doc": "https://arxiv.org/abs/2611.31098",
+      "families": [
+        "B",
+        "C",
+        "D"
+      ],
+      "kind": "framework",
+      "growth_route": "B3",
+      "mechanism": "以工具编排 Harness（ASTRA）从有限真实观测构建数字孪生与多样化可物理执行“数字表亲”世界，再利用仿真回放反馈编排数据生成与策略学习，并把验证过的流程蒸馏为可复用技能加速后续任务。",
+      "significance_and_limits": "把具身操作中的环境构建、策略训练与技能积累串成自改进闭环，但底座模型权重与外层工具生态仍受限于仿真保真度与人工定义的工具原语。",
+      "limitations": [
+        "Relies on external simulation tooling, visual observations and execution verifiers; skill reuse is persistent procedural adaptation rather than unrestricted meta-improver rewriting.",
+        "Primary metadata, abstract, v1/v2 submission history, HTML affiliation block and official GitHub repo metadata verified on 2026-12-14; not independently executed."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史、HTML 首页机构块及官方 GitHub 仓库元数据。",
+      "chapter": "docs/zh/chapters/02_Training_Environments_and_AI_Research.md",
+      "en": {
+        "summary": "Self-improving agentic Real2Sim2Real framework that builds faithful digital twins and diverse physically executable digital cousins, orchestrates simulation policy learning from rollout feedback, and distills validated procedures into reusable skills for real-robot manipulation."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-11-26",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.31098",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-23"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-11-26"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2611.31098",
+          "institution_id": "university-of-california-berkeley",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.31098v1",
+          "evidence": "Author affiliation header: University of California, Berkeley."
+        },
+        {
+          "record_id": "arxiv:2611.31098",
+          "institution_id": "nvidia",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.31098v1",
+          "evidence": "Author affiliation header: NVIDIA."
+        },
+        {
+          "record_id": "arxiv:2611.31098",
+          "institution_id": "university-of-illinois-urbana-champaign",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.31098v1",
+          "evidence": "Author affiliation header: University of Illinois Urbana-Champaign."
+        },
+        {
+          "record_id": "arxiv:2611.31098",
+          "institution_id": "carnegie-mellon-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.31098v1",
+          "evidence": "Author affiliation header: Carnegie Mellon University."
+        }
+      ],
+      "institution_ids": [
+        "university-of-california-berkeley",
+        "nvidia",
+        "university-of-illinois-urbana-champaign",
+        "carnegie-mellon-university"
+      ],
+      "affiliation_reading_scope": "arXiv 2611.31098v1 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": "2026-11-26"
+    },
+    {
+      "id": "arxiv:2611.37168",
+      "method": "What Improves, Who Drives It",
+      "title": "What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement",
+      "date": "2026-11-27",
+      "first_public_date": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37168",
+      "source_doc": "https://arxiv.org/abs/2611.37168",
+      "families": [
+        "E",
+        "F"
+      ],
+      "kind": "survey",
+      "growth_route": "F1",
+      "mechanism": "提出“改进什么（What Improves）”与“谁驱动改进（Who Drives Improve）”双轴分类，把现有工作组织为输出修订、基础模型训练、Harness 演化、环境合成、反馈自动化、智能体-环境共演化和递归自改进七个里程碑。",
+      "significance_and_limits": "与本图谱的独立坐标视角高度互补，强调改进目标不当或反馈失真会引发能力退化与误差累积；属于综述与路线图而非独立验证算法。",
+      "limitations": [
+        "A survey and roadmap paper, not a newly implemented or independently benchmarked RSI algorithm.",
+        "Primary metadata, abstract and v1 HTML affiliation header verified on 2026-12-14; not a full-page reading."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构列表；非全文逐页精读。",
+      "chapter": "docs/zh/chapters/05_Surveys_Industry_and_Frontiers.md",
+      "en": {
+        "summary": "Survey and roadmap introducing a two-axis taxonomy (What Improves × Who Drives Improve) that organizes reliable RSI into seven milestones from output refinement and harness/environment evolution to verifiable recursive self-improvement."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-27",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.37168",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-27"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-27"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2611.37168",
+          "institution_id": "jilin-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.37168v1",
+          "evidence": "HTML affiliation block: 1] Jilin University."
+        },
+        {
+          "record_id": "arxiv:2611.37168",
+          "institution_id": "xiamen-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.37168v1",
+          "evidence": "HTML affiliation block: 2] Xiamen University."
+        },
+        {
+          "record_id": "arxiv:2611.37168",
+          "institution_id": "the-hong-kong-polytechnic-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.37168v1",
+          "evidence": "HTML affiliation block: 3] The Hong Kong Polytechnic University."
+        },
+        {
+          "record_id": "arxiv:2611.37168",
+          "institution_id": "chinese-academy-of-medical-sciences-and-peking-union-medical-college",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.37168v1",
+          "evidence": "HTML affiliation block: 4] Chinese Academy of Medical Sciences and Peking Union Medical College."
+        }
+      ],
+      "institution_ids": [
+        "jilin-university",
+        "xiamen-university",
+        "the-hong-kong-polytechnic-university",
+        "chinese-academy-of-medical-sciences-and-peking-union-medical-college"
+      ],
+      "affiliation_reading_scope": "arXiv 2611.37168v1 HTML author affiliation block verified on 2026-12-14.",
+      "revision_date": null
+    },
+    {
+      "id": "arxiv:2611.39595",
+      "method": "GroundedRSI",
+      "title": "Grounded Recursive Self-Improvement of Robot Agents",
+      "date": "2026-11-29",
+      "first_public_date": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39595",
+      "source_doc": "https://arxiv.org/abs/2611.39595",
+      "families": [
+        "D",
+        "E",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "E2",
+      "mechanism": "在六轴仿真机械臂上检验冻结 LLM 仅改写文本 Harness 的物理 RSI 六级量表（L0–L5）：通过基于实测事实的重写、静态门控与配对验证，在未见任务族上达到 L3（+18 至 +42/99 回合，主要习得请求经济性），L4 优势跨轮未决，L5 未成立且暴露出未上报碰撞风险。",
+      "significance_and_limits": "把物理具身 RSI 分级变为可检验协议，并给出宝贵的安全反例：所有留出测试中的桌面碰撞均来自“改进后”的 Harness 与工具未上报的指部几何。",
+      "limitations": [
+        "Evaluated in a simulated six-axis arm with a frozen LLM and text-only harness edits; real-world hardware transfer and L5 safe recursive gain are not established.",
+        "The GitHub URL cited in the abstract (github.com/Fibonaccirabbit/GroundedRSI) returned HTTP 404 when checked on 2026-12-14.",
+        "v1 carried the title \"How Far Can a Robot Agent Recursively Improve Its Own Harness?\"; v2 (2026-12-02) updated the title and L4/L5 clarifications."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史与 v2 HTML 首页机构块及引言；所引代码链接检查返回 404。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Grades a harness-only frozen-LLM robot agent on a six-level physical RSI scale: reaches L3 (+18 to +42 of 99 unseen episodes, mostly via request economy), leaves L4 unresolved across runs, does not establish L5, and documents unseen-hazard table contacts caused by improved harnesses."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-12-02",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.39595",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-29"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-12-02"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2611.39595",
+          "institution_id": "shenzhen-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.39595v2",
+          "evidence": "Author affiliation header (Zhanjiang Yang): Shenzhen University."
+        },
+        {
+          "record_id": "arxiv:2611.39595",
+          "institution_id": "university-of-science-and-technology-of-china",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2611.39595v2",
+          "evidence": "Author affiliation header (Xinan Xu): University of Science and Technology of China."
+        }
+      ],
+      "institution_ids": [
+        "shenzhen-university",
+        "university-of-science-and-technology-of-china"
+      ],
+      "affiliation_reading_scope": "arXiv 2611.39595v2 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": "2026-12-02"
+    },
+    {
+      "id": "arxiv:2612.06167",
+      "method": "Waiting for Gödel",
+      "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+      "date": "2026-12-03",
+      "first_public_date": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.06167",
+      "source_doc": "https://arxiv.org/abs/2612.06167",
+      "families": [
+        "D",
+        "E",
+        "F"
+      ],
+      "kind": "benchmark",
+      "growth_route": "E4",
+      "mechanism": "将自改进智能体拆分为“编辑器（editor）”与“被改目标（target）”，在相同目标上配对比较初始与自修改后编辑器的改进能力；跨 5 个模型和 3 个基准发现验证任务分数上升，但演化后的编辑器并未稳定产生更好的修改（仅减少每次编辑 token）。",
+      "significance_and_limits": "直指 RSI 评测的核心盲区——任务分数上升不等于“更会改进”，并复查先前声称元改进优势的实验，发现简单提示词改动即可大幅缩小差距。",
+      "limitations": [
+        "Evaluates harness self-modification with frozen model weights across five models and three benchmarks; does not rule out weight-updating meta-improvement.",
+        "Primary metadata, abstract and v1 HTML affiliation block verified on 2026-12-14; not an independent re-run."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及引言；非全文复现。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Separates the editor and target roles to test whether self-modified harnesses become better improvers on identical targets across five models and three benchmarks: validation task scores rise, but evolved editors do not consistently produce better edits (though they use fewer tokens per edit)."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-12-03",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2612.06167",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-12-03"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-12-03"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2612.06167",
+          "institution_id": "inherent-laboratories",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2612.06167v1",
+          "evidence": "Author affiliation header: Inherent Laboratories."
+        },
+        {
+          "record_id": "arxiv:2612.06167",
+          "institution_id": "epfl",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2612.06167v1",
+          "evidence": "Author affiliation header (Anja Surina): EPFL."
+        }
+      ],
+      "institution_ids": [
+        "inherent-laboratories",
+        "epfl"
+      ],
+      "affiliation_reading_scope": "arXiv 2612.06167v1 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": null
+    },
+    {
+      "id": "arxiv:2612.07676",
+      "method": "MinRSI",
+      "title": "Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits",
+      "date": "2026-12-04",
+      "first_public_date": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07676",
+      "source_doc": "https://arxiv.org/abs/2612.07676",
+      "families": [
+        "A",
+        "B"
+      ],
+      "kind": "method",
+      "growth_route": "A1",
+      "mechanism": "对比脚手架监督自训练（ScafRSI）与极简方案 MinRSI（直接从基座模型出发，仅用二值答案校验、rank-32 LoRA 与 Dr. GRPO）；记录了代码推理呈倒 U 型瞬态脚手架现象以及在线工具演化至第 17 轮时的准确率坍塌。",
+      "significance_and_limits": "证明持续数学自改进未必需要更重的训练脚手架或更长推理链，同时明确暴露了工具调用率上升但准确率下降的稳定性边界。",
+      "limitations": [
+        "Experiments center on Qwen2.5-Math-1.5B over a fixed K12 mathematics corpus with binary answer verification; not supervision-free or general-domain.",
+        "Extending live-Python online training to R17 exhibits a mirrored failure mode where tool invocation rises while accuracy falls in both modes.",
+        "Primary metadata, abstract, official code link and v2 HTML header verified on 2026-12-14; not an independent replication."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史、官方仓库链接与 v2 HTML 首页机构块；未运行训练复现。",
+      "chapter": "docs/zh/chapters/02_Training_Environments_and_AI_Research.md",
+      "en": {
+        "summary": "Contrasts scaffolded supervised self-training (ScafRSI) with minimalist binary-verified rank-32 LoRA + Dr. GRPO (MinRSI) directly from the base model, surpassing ScafRSI in ~1/10 native accelerator-hours while documenting transient programmatic reasoning and R17 online tool-use collapse."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-12-09",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2612.07676",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-12-04"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-12-09"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2612.07676",
+          "institution_id": "northeast-normal-university",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2612.07676v2",
+          "evidence": "Author affiliation header: Northeast Normal University, Changchun, China."
+        }
+      ],
+      "institution_ids": [
+        "northeast-normal-university"
+      ],
+      "affiliation_reading_scope": "arXiv 2612.07676v2 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": "2026-12-09"
+    },
+    {
+      "id": "arxiv:2612.14864",
+      "method": "RSI Meta-Analysis",
+      "title": "Recursive Self-Improvement of Large Language Models: A Meta-Analysis",
+      "date": "2026-12-09",
+      "first_public_date": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14864",
+      "source_doc": "https://arxiv.org/abs/2612.14864",
+      "families": [
+        "A",
+        "E"
+      ],
+      "kind": "survey",
+      "growth_route": "E1",
+      "mechanism": "对 55 项可验证数学与编程权重更新 RSI 研究（720 条结果序列）进行配对对数优势比统计元分析：多轮自训练平均 +0.35 log-odds、在线 RL +0.63，但所有预测区间均包含负收益，且三轮增量递减未见加速。",
+      "significance_and_limits": "首次跨研究配对统计元分析，量化权重更新 RSI 的收益幅度、波动与边际递减；同时指出算力匹配对照普遍缺失。",
+      "limitations": [
+        "Meta-analysis aggregates reported outcomes on verifiable math and coding benchmarks; it does not cover harness-only or open-ended agent RSI.",
+        "Authors note few primary studies report compute-matched controls, leaving new capability vs. extra sampling compute unresolved.",
+        "Primary metadata, abstract and HTML first-page affiliation verified on 2026-12-14; not an independent re-extraction of the 55 studies."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及引言；非全文复算。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Systematic review and paired log-odds meta-analysis of 55 weight-updating RSI studies (720 series) on verifiable math and coding benchmarks: multi-round loops average +0.35 log-odds and online RL +0.63, yet every prediction interval includes losses and 3-round increments shrink without acceleration."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-12-09",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2612.14864",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-12-09"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-12-09"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "arxiv:2612.14864",
+          "institution_id": "universidad-pontificia-comillas",
+          "relation": "author_affiliation",
+          "source_url": "https://arxiv.org/html/2612.14864v1",
+          "evidence": "Author affiliation header: Universidad Pontificia Comillas, Madrid, Spain."
+        }
+      ],
+      "institution_ids": [
+        "universidad-pontificia-comillas"
+      ],
+      "affiliation_reading_scope": "arXiv 2612.14864v1 HTML author affiliation header verified on 2026-12-14.",
+      "revision_date": null
     }
   ],
   "dynamics": {
@@ -6964,14 +7845,92 @@
     ]
   },
   "verification": {
-    "checked_on": "2026-11-05",
-    "window_start": "2025-11-05",
-    "cutoff": "2026-11-05",
+    "checked_on": "2026-12-14",
+    "window_start": "2025-12-14",
+    "cutoff": "2026-12-14",
     "scope": "selected_primary_sources_not_exhaustive",
     "verification_method": "direct_arxiv_abstract_and_submission_history; selected_method_sections",
-    "latest_verified_first_submission": "2026-11-02",
+    "latest_verified_first_submission": "2026-12-09",
     "independent_experiments_reproduced": false,
     "papers": [
+      {
+        "id": "arxiv:2612.14864",
+        "date": "2026-12-09",
+        "version": "v1",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2612.07676",
+        "date": "2026-12-04",
+        "version": "v2",
+        "version_date": "2026-12-09",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2612.06167",
+        "date": "2026-12-03",
+        "version": "v1",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2611.39595",
+        "date": "2026-11-29",
+        "version": "v2",
+        "version_date": "2026-12-02",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2611.37168",
+        "date": "2026-11-27",
+        "version": "v1",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2611.31098",
+        "date": "2026-11-23",
+        "version": "v2",
+        "version_date": "2026-11-26",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2611.29513",
+        "date": "2026-11-22",
+        "version": "v1",
+        "level": "date_abstract_and_page1_check"
+      },
+      {
+        "id": "arxiv:2611.28244",
+        "date": "2026-11-20",
+        "version": "v1",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2611.22299",
+        "date": "2026-11-17",
+        "version": "v1",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2610.36077",
+        "date": "2026-10-26",
+        "version": "v2",
+        "version_date": "2026-10-30",
+        "level": "date_abstract_and_publisher_check"
+      },
+      {
+        "id": "arxiv:2610.32813",
+        "date": "2026-10-23",
+        "version": "v3",
+        "version_date": "2026-11-28",
+        "level": "date_abstract_and_affiliations"
+      },
+      {
+        "id": "arxiv:2610.16491",
+        "date": "2026-10-12",
+        "version": "v2",
+        "version_date": "2026-11-02",
+        "level": "date_abstract_and_affiliations"
+      },
       {
         "id": "arxiv:2611.03178",
         "date": "2026-11-02",
@@ -7087,7 +8046,8 @@
       "Primary candidate discovery used existing dated topical evidence and web searches.",
       "Searches for 2026-10-24 through 2026-11-05 did not establish any later first submission than 2026-11-02.",
       "Failure to discover later papers is not evidence that no such papers exist.",
-      "Inherited full-text reading notes retain their original scope and are not counted as new full-text reviews."
+      "Inherited full-text reading notes retain their original scope and are not counted as new full-text reviews.",
+      "Autonomous update on 2026-12-14 verified 12 additional arXiv papers (first submissions from 2026-10-12 through 2026-12-09) directly via arXiv submission histories and HTML/PDF first-page headers."
     ]
   },
   "family_architectures": [
@@ -9811,6 +10771,12 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "arxiv:2610.16491",
+      "method": "SpecRSI",
+      "primary_url": "https://arxiv.org/abs/2610.16491",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2610.18083",
       "method": "AReaL-RSI",
       "primary_url": "https://arxiv.org/abs/2610.18083",
@@ -9855,6 +10821,12 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "arxiv:2610.32813",
+      "method": "HarnessMM (HarnessMinusMinus)",
+      "primary_url": "https://arxiv.org/abs/2610.32813",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2610.32026",
       "method": "RSI-Opt",
       "primary_url": "https://arxiv.org/abs/2610.32026",
@@ -9870,6 +10842,12 @@
       "id": "arxiv:2610.34386",
       "method": "ParetoRSI-Gym",
       "primary_url": "https://arxiv.org/abs/2610.34386",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2610.36077",
+      "method": "The Trinity",
+      "primary_url": "https://arxiv.org/abs/2610.36077",
       "status": "link_only_not_reviewed"
     },
     {
@@ -9900,6 +10878,60 @@
       "id": "arxiv:2611.02797",
       "method": "SelfImprove-Bench",
       "primary_url": "https://arxiv.org/abs/2611.02797",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.22299",
+      "method": "Modular Gated Harness Evolution",
+      "primary_url": "https://arxiv.org/abs/2611.22299",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.28244",
+      "method": "MLEvolver",
+      "primary_url": "https://arxiv.org/abs/2611.28244",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.29513",
+      "method": "SELFWRITE",
+      "primary_url": "https://arxiv.org/abs/2611.29513",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.31098",
+      "method": "Real2Worlds2Real",
+      "primary_url": "https://arxiv.org/abs/2611.31098",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.37168",
+      "method": "What Improves, Who Drives It",
+      "primary_url": "https://arxiv.org/abs/2611.37168",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2611.39595",
+      "method": "GroundedRSI",
+      "primary_url": "https://arxiv.org/abs/2611.39595",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.06167",
+      "method": "Waiting for Gödel",
+      "primary_url": "https://arxiv.org/abs/2612.06167",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.07676",
+      "method": "MinRSI",
+      "primary_url": "https://arxiv.org/abs/2612.07676",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.14864",
+      "method": "RSI Meta-Analysis",
+      "primary_url": "https://arxiv.org/abs/2612.14864",
       "status": "link_only_not_reviewed"
     }
   ],
@@ -10101,6 +11133,19 @@
       ]
     },
     {
+      "id": "beihang-university",
+      "name": "Beihang University",
+      "name_zh": "北京航空航天大学",
+      "type": "university",
+      "aliases": [
+        "Beihang University",
+        "CCSE lab, Beihang University"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
       "id": "beijing-institute-for-general-artificial-intelligence",
       "name": "Beijing Institute for General Artificial Intelligence",
       "name_zh": "Beijing Institute for General Artificial Intelligence",
@@ -10265,6 +11310,18 @@
       ]
     },
     {
+      "id": "chinese-academy-of-medical-sciences-and-peking-union-medical-college",
+      "name": "Chinese Academy of Medical Sciences and Peking Union Medical College",
+      "name_zh": "中国医学科学院北京协和医学院",
+      "type": "research_institute",
+      "aliases": [
+        "Chinese Academy of Medical Sciences and Peking Union Medical College"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
+      ]
+    },
+    {
       "id": "city-university-of-hong-kong",
       "name": "City University of Hong Kong",
       "name_zh": "City University of Hong Kong",
@@ -10407,6 +11464,19 @@
       ],
       "sources": [
         "https://arxiv.org/html/2606.01770v3"
+      ]
+    },
+    {
+      "id": "epfl",
+      "name": "EPFL",
+      "name_zh": "洛桑联邦理工学院（EPFL）",
+      "type": "university",
+      "aliases": [
+        "EPFL",
+        "École Polytechnique Fédérale de Lausanne"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.06167v1"
       ]
     },
     {
@@ -10719,6 +11789,30 @@
       ]
     },
     {
+      "id": "infrec-cardinal-ai-lab",
+      "name": "InfRec Cardinal AI Lab",
+      "name_zh": "InfRec Cardinal AI Lab",
+      "type": "lab",
+      "aliases": [
+        "InfRec Cardinal AI Lab"
+      ],
+      "sources": [
+        "https://github.com/InfRec-Cardinal/The-Trinity"
+      ]
+    },
+    {
+      "id": "inherent-laboratories",
+      "name": "Inherent Laboratories",
+      "name_zh": "Inherent Laboratories",
+      "type": "lab",
+      "aliases": [
+        "Inherent Laboratories"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.06167v1"
+      ]
+    },
+    {
       "id": "institute-for-law-ai",
       "name": "Institute for Law & AI",
       "name_zh": "Institute for Law & AI",
@@ -10728,6 +11822,18 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2609.36054v2#page=1"
+      ]
+    },
+    {
+      "id": "jilin-university",
+      "name": "Jilin University",
+      "name_zh": "吉林大学",
+      "type": "university",
+      "aliases": [
+        "Jilin University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
       ]
     },
     {
@@ -11044,6 +12150,18 @@
       ]
     },
     {
+      "id": "national-taiwan-university",
+      "name": "National Taiwan University",
+      "name_zh": "台湾大学",
+      "type": "university",
+      "aliases": [
+        "National Taiwan University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.28244v1"
+      ]
+    },
+    {
       "id": "national-university-of-singapore",
       "name": "National University of Singapore",
       "name_zh": "National University of Singapore",
@@ -11084,6 +12202,18 @@
       "sources": [
         "https://arxiv.org/pdf/2401.10020v3#page=1",
         "https://arxiv.org/pdf/2603.19461v2#page=1"
+      ]
+    },
+    {
+      "id": "northeast-normal-university",
+      "name": "Northeast Normal University",
+      "name_zh": "东北师范大学",
+      "type": "university",
+      "aliases": [
+        "Northeast Normal University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.07676v2"
       ]
     },
     {
@@ -11136,6 +12266,18 @@
         "https://arxiv.org/pdf/2305.16291v1#page=1",
         "https://arxiv.org/pdf/2303.17651v2#page=1",
         "https://arxiv.org/pdf/2609.20519v1#page=1"
+      ]
+    },
+    {
+      "id": "nvidia-ai-technology-center",
+      "name": "NVIDIA AI Technology Center",
+      "name_zh": "NVIDIA AI Technology Center",
+      "type": "lab",
+      "aliases": [
+        "NVIDIA AI Technology Center"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.28244v1"
       ]
     },
     {
@@ -11371,6 +12513,18 @@
       ]
     },
     {
+      "id": "shenzhen-university",
+      "name": "Shenzhen University",
+      "name_zh": "深圳大学",
+      "type": "university",
+      "aliases": [
+        "Shenzhen University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.39595v2"
+      ]
+    },
+    {
       "id": "simple-agent-lab",
       "name": "Simple Agent Lab",
       "name_zh": "Simple Agent Lab",
@@ -11442,6 +12596,30 @@
       ]
     },
     {
+      "id": "tencent-ams",
+      "name": "Tencent AMS",
+      "name_zh": "腾讯 AMS",
+      "type": "company",
+      "aliases": [
+        "Tencent AMS"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
+      "id": "tencent-hunyuan",
+      "name": "Tencent Hunyuan",
+      "name_zh": "腾讯混元",
+      "type": "lab",
+      "aliases": [
+        "Tencent Hunyuan"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
       "id": "the-chinese-university-of-hong-kong",
       "name": "The Chinese University of Hong Kong",
       "name_zh": "The Chinese University of Hong Kong",
@@ -11463,6 +12641,18 @@
       ],
       "sources": [
         "https://arxiv.org/html/2610.22740v2"
+      ]
+    },
+    {
+      "id": "the-hong-kong-polytechnic-university",
+      "name": "The Hong Kong Polytechnic University",
+      "name_zh": "香港理工大学",
+      "type": "university",
+      "aliases": [
+        "The Hong Kong Polytechnic University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
       ]
     },
     {
@@ -11500,6 +12690,18 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2610.34386v1#page=1"
+      ]
+    },
+    {
+      "id": "the-university-of-tokyo",
+      "name": "The University of Tokyo",
+      "name_zh": "东京大学",
+      "type": "university",
+      "aliases": [
+        "The University of Tokyo"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.28244v1"
       ]
     },
     {
@@ -11635,6 +12837,18 @@
       ]
     },
     {
+      "id": "universidad-pontificia-comillas",
+      "name": "Universidad Pontificia Comillas",
+      "name_zh": "科米利亚斯宗座大学",
+      "type": "university",
+      "aliases": [
+        "Universidad Pontificia Comillas"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.14864v1"
+      ]
+    },
+    {
       "id": "universite-de-montreal",
       "name": "Université de Montréal",
       "name_zh": "Université de Montréal",
@@ -11689,19 +12903,6 @@
       ]
     },
     {
-      "id": "university-of-california-san-diego",
-      "name": "University of California San Diego",
-      "name_zh": "University of California San Diego",
-      "type": "university",
-      "aliases": [
-        "University of California San Diego"
-      ],
-      "sources": [
-        "https://arxiv.org/pdf/2609.15364v2#page=1",
-        "https://arxiv.org/pdf/2303.17651v2#page=1"
-      ]
-    },
-    {
       "id": "university-of-california-berkeley",
       "name": "University of California, Berkeley",
       "name_zh": "University of California, Berkeley",
@@ -11742,6 +12943,19 @@
       ],
       "sources": [
         "https://arxiv.org/html/2609.30652v1"
+      ]
+    },
+    {
+      "id": "university-of-california-san-diego",
+      "name": "University of California San Diego",
+      "name_zh": "University of California San Diego",
+      "type": "university",
+      "aliases": [
+        "University of California San Diego"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2609.15364v2#page=1",
+        "https://arxiv.org/pdf/2303.17651v2#page=1"
       ]
     },
     {
@@ -12094,6 +13308,30 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2605.06130v3#page=1"
+      ]
+    },
+    {
+      "id": "xiamen-university",
+      "name": "Xiamen University",
+      "name_zh": "厦门大学",
+      "type": "university",
+      "aliases": [
+        "Xiamen University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
+      ]
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "Xiaohongshu",
+      "name_zh": "小红书",
+      "type": "company",
+      "aliases": [
+        "Xiaohongshu"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
       ]
     },
     {
@@ -15001,7 +16239,9 @@
       "workbook_active_count": 54,
       "numeric_policy": "workbook_cached_values_checked_against_rows; stars_may_be_rounded_from_k; missing_values_are_null",
       "evidence_scope": "user_workbook_read_and_crosschecked_not_independent_repo_audit_or_replication",
-      "raw_file_published": false
+      "raw_file_published": false,
+      "updated_on": "2026-12-14",
+      "curated_additions": 11
     },
     "categories": [
       {
@@ -19531,6 +20771,325 @@
           "row": 149,
           "category_sheet": "3-进化式算法发现",
           "category_row": 18
+        }
+      },
+      {
+        "id": "eelbaz/recursive-self-improving-loopers",
+        "repository": "eelbaz/Recursive-Self-Improving-Loopers",
+        "url": "https://github.com/eelbaz/Recursive-Self-Improving-Loopers",
+        "category_id": "c04",
+        "stars": 665,
+        "forks": 88,
+        "commits": 1,
+        "summary_zh": "面向循环 MoE Transformer 的无反向传播闭式循环控制权重编辑与多代自验证改进工具（rse_looper）。",
+        "summary_en": "Implements local loop-dynamics editing for looped MoE transformers by solving for loop-control weights via closed-form Cholesky updates followed by self-verified multi-generation refinement without updating quantized expert weights.",
+        "target_zh": "循环控制权重（门控、路由、短卷积、注意力输出投影）",
+        "mechanism_zh": "先以闭式 Cholesky 求解稳定循环深度，再运行多代无外部教师的自验证权重迭代",
+        "implementation_zh": "Python 包与 CLI（rse_looper，含测试、论文 PDF 与结果目录）",
+        "attribution_zh": "Eric E. (Tensorbend.ai Research)",
+        "reference_zh": "仓库内 paper/main.pdf 与 Ex0bit/Inkblot-2-mini",
+        "stack_zh": "Python",
+        "license_zh": "未声明",
+        "last_commit_zh": "2026-11-27（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "仓库未声明开源许可证且为单次发布提交；报告的基准增益来自作者小样本评测，未经独立复现或完整代码审计。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 1,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "infini-ai-lab/hermit",
+        "repository": "Infini-AI-Lab/hermit",
+        "url": "https://github.com/Infini-AI-Lab/hermit",
+        "category_id": "c01",
+        "stars": 560,
+        "forks": 48,
+        "commits": 390,
+        "summary_zh": "通过 Harness Adapter 持续演化实现持续学习与递归自改进的开源 Python 框架。",
+        "summary_en": "Open-source Python framework for continual learning and recursive self-improvement centered on evolving harness adapters around agents, packaged with CLI, Docker setup, documentation and automated tests.",
+        "target_zh": "Harness Adapter 与持续学习执行层",
+        "mechanism_zh": "通过可插拔 Harness Adapter 演化把任务经验转化为跨轮保留的执行改进",
+        "implementation_zh": "完整 Python 工程（390 次提交，含 tests、docker、docs 与 CI）",
+        "attribution_zh": "Infini-AI-Lab",
+        "reference_zh": "https://infini-ai-lab.github.io/hermit/",
+        "stack_zh": "Python",
+        "license_zh": "Apache-2.0",
+        "last_commit_zh": "2026-12-10（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "仅核验 GitHub API 元数据与目录结构；Adapter 演化不自动等同于底层模型权重更新或无界递归加速。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 2,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "brucewang123456789/voder",
+        "repository": "brucewang123456789/Voder",
+        "url": "https://github.com/brucewang123456789/Voder",
+        "category_id": "c10",
+        "stars": 425,
+        "forks": 23,
+        "commits": 163,
+        "summary_zh": "基于 VeriLoop 治理递归（VGR）的开源软件工程智能体，将修改提议与独立验证及提交授权分离。",
+        "summary_en": "Evidence-governed autonomous coding agent implementing VeriLoop-Governed Recurrence, explicitly separating modification proposals from independent verification and commit authorization to study safe recursive self-improvement.",
+        "target_zh": "软件工程修改闭环、验证闸门与提交授权边界",
+        "mechanism_zh": "分离提议者与独立验证/授权环节，要求所有代码变更附带可核查证据后方可合入",
+        "implementation_zh": "多语言完整工程（TypeScript / Rust crates / VS Code 扩展，163 次提交）",
+        "attribution_zh": "VeriLoop Team（清华大学深圳国际研究生院支持）",
+        "reference_zh": "Voder / VeriLoop-Governed Recurrence",
+        "stack_zh": "TypeScript / Rust",
+        "license_zh": "Apache-2.0",
+        "last_commit_zh": "2026-11-25（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "仅核验公开仓库元数据与顶层目录；治理机制提供安全闸门，不代表已证明开放世界安全递归加速。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 3,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "yuhuajiang2002/harnessmm",
+        "repository": "YuhuaJiang2002/HarnessMM",
+        "url": "https://github.com/YuhuaJiang2002/HarnessMM",
+        "category_id": "c01",
+        "stars": 324,
+        "forks": 30,
+        "commits": 59,
+        "summary_zh": "HarnessMinusMinus（arXiv:2610.32813）实现：基于可执行决策图（EDG）与 RSI 降低 Harness Token 开销。",
+        "summary_en": "Implementation of HarnessMinusMinus (arXiv:2610.32813), modeling agent harnesses as Executable Decision Graphs with guarded decision reuse and certified callback substitution refined by RSI to cut token overhead.",
+        "target_zh": "Agent Harness 可执行决策图（EDG）与回调控制规则",
+        "mechanism_zh": "通过守卫决策复用与认证回调替换跳过冗余推理回调，并用验证反馈迭代优化规则",
+        "implementation_zh": "Python 工程与复现脚本（含 Codex / DeepSeek Harness 集成与 tests）",
+        "attribution_zh": "清华大学 · 微软亚洲研究院（另见 microsoft/HarnessMinusMinus）",
+        "reference_zh": "arXiv:2610.32813 (HarnessMinusMinus)",
+        "stack_zh": "Python",
+        "license_zh": "Apache-2.0",
+        "last_commit_zh": "2026-12-11（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "Actor 权重保持冻结；离线图优化开销需与部署期 token 节省一并核算，本次未运行复现实验。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 4,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "real2worlds2real/real2worlds2real",
+        "repository": "real2worlds2real/real2worlds2real",
+        "url": "https://github.com/real2worlds2real/real2worlds2real",
+        "category_id": "c08",
+        "stars": 323,
+        "forks": 19,
+        "commits": 22,
+        "summary_zh": "Real2Worlds2Real（arXiv:2611.31098）官方代码：面向机器人操作的自改进 Agentic Real2Sim2Real 管线。",
+        "summary_en": "Official codebase for Real2Worlds2Real (arXiv:2611.31098), combining agentic digital-twin/cousin world construction, simulation policy development and reusable skill distillation for robotic manipulation.",
+        "target_zh": "仿真世界构建流程、机器人操作策略与可复用技能",
+        "mechanism_zh": "ASTRA 编排真实到仿真世界构建与策略训练，并依据视觉/执行反馈迭代改进与沉淀技能",
+        "implementation_zh": "端到端 Python 工程（real2sim、policy_development、end_to_end 与 configs）",
+        "attribution_zh": "UC Berkeley · NVIDIA · UIUC · CMU",
+        "reference_zh": "arXiv:2611.31098 (Real2Worlds2Real)",
+        "stack_zh": "Python",
+        "license_zh": "MIT",
+        "last_commit_zh": "2026-12-14（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "依赖外部仿真与机器人环境配置；本次仅核验仓库元数据与模块结构，未在仿真或真机执行。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 5,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "deepneuron/open-recursion",
+        "repository": "DeepNeuron/open-recursion",
+        "url": "https://github.com/DeepNeuron/open-recursion",
+        "category_id": "c10",
+        "stars": 269,
+        "forks": 45,
+        "commits": 48,
+        "summary_zh": "强调宪法边界、预注册假设、独立验证与权限隔离的可验证递归智能演化治理框架。",
+        "summary_en": "Open governance and verification framework for bounded recursive self-improvement featuring constitutional boundaries, preregistered hypotheses, authorization schemas, calibration records and automated verification tests.",
+        "target_zh": "RSI 治理协议、授权边界、预注册与独立验证流程",
+        "mechanism_zh": "以显式宪法约束、权限授权单、异议记录与自动化校验工具约束递归演化",
+        "implementation_zh": "Python 工具链、Schema、治理文档与测试套件（48 次提交）",
+        "attribution_zh": "DeepNeuron (Open Recursion)",
+        "reference_zh": "Open Recursion Initiative",
+        "stack_zh": "Python",
+        "license_zh": "Apache-2.0",
+        "last_commit_zh": "2026-12-13（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "处于基础建设阶段的治理与验证框架，不是已证明可自主提升前沿模型能力的端到端训练系统。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 6,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "wenyiwu0111/rsigame",
+        "repository": "WenyiWU0111/RSIGame",
+        "url": "https://github.com/WenyiWU0111/RSIGame",
+        "category_id": "c08",
+        "stars": 182,
+        "forks": 16,
+        "commits": 16,
+        "summary_zh": "RSIGame（arXiv:2609.39045）官方仓库：以“游玩—验证—演化”闭环驱动自主智能体游戏开发。",
+        "summary_en": "Official repository for RSIGame (arXiv:2609.39045), closing a play-verify-evolve loop for autonomous agentic game development with runnable source code, patches, configurations and tests.",
+        "target_zh": "游戏代码资产、可玩性验证与迭代演化管线",
+        "mechanism_zh": "智能体生成并试玩游戏，通过自动验证反馈诊断缺陷并多轮演化游戏实现",
+        "implementation_zh": "Python 工程（src、scripts、configs、patches 与 tests）",
+        "attribution_zh": "RSIGame Authors",
+        "reference_zh": "arXiv:2609.39045 (RSIGame)",
+        "stack_zh": "Python",
+        "license_zh": "Apache-2.0",
+        "last_commit_zh": "2026-10-30（GitHub API）",
+        "activity_zh": "一般",
+        "activity": "moderate",
+        "caveat_zh": "聚焦游戏开发任务闭环，不代表通用跨领域元改进；本次仅核验仓库结构与元数据。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 7,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "evolvent-ai/rsigym",
+        "repository": "evolvent-ai/RSIGym",
+        "url": "https://github.com/evolvent-ai/RSIGym",
+        "category_id": "c09",
+        "stars": 151,
+        "forks": 7,
+        "commits": 11,
+        "summary_zh": "面向递归自改进评测与训练的多服务灵活环境，内置 rollout、benchmark、沙箱代理与训练服务。",
+        "summary_en": "Flexible multi-server environment for recursive self-improvement evaluation and training, shipping dedicated benchmark, rollout, E2B sandbox proxy, model and training servers alongside RSI task definitions.",
+        "target_zh": "RSI 评测/训练环境、沙箱执行与任务接口",
+        "mechanism_zh": "通过解耦的 benchmark/rollout/train/proxy 服务支持不同 RSI 智能体在隔离环境中评测与迭代",
+        "implementation_zh": "模块化 Python 服务端工程（benchmark_server、rollout_server、train_server、e2b_proxy）",
+        "attribution_zh": "Evolvent AI",
+        "reference_zh": "Evolvent AI RSIGym",
+        "stack_zh": "Python",
+        "license_zh": "自定义许可（见 LICENSE）",
+        "last_commit_zh": "2026-11-03（GitHub API）",
+        "activity_zh": "一般",
+        "activity": "moderate",
+        "caveat_zh": "仓库使用非标准 LICENSE（GitHub API 标记为 NOASSERTION），商用或再分发前需自行审阅条款。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 8,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "infrec-cardinal/the-trinity",
+        "repository": "InfRec-Cardinal/The-Trinity",
+        "url": "https://github.com/InfRec-Cardinal/The-Trinity",
+        "category_id": "c01",
+        "stars": 146,
+        "forks": 10,
+        "commits": 29,
+        "summary_zh": "The Trinity（arXiv:2610.36077）官方开源实现（v2）：含 Trinity Studio、能力树、可运行 Harness 与路由器。",
+        "summary_en": "Official v2 open-source implementation of The Trinity (arXiv:2610.36077), providing Trinity Studio, runnable iter4 Harness modules, Capability-Aware Harness Router, 34 benchmark integrations and 44 simulation instances.",
+        "target_zh": "多模态能力树、模拟世界与特化 Harness 路由系统",
+        "mechanism_zh": "Creator/Explorer/Evolver 协同生成可验证模拟世界并沿能力树继承演化 Harness 模块",
+        "implementation_zh": "完整 JS/Python 工程（cli.mjs、harness、trinity-studio、environments 与 level-api-44）",
+        "attribution_zh": "InfRec Cardinal AI Lab (The Trinity Research Team)",
+        "reference_zh": "arXiv:2610.36077 (The Trinity)",
+        "stack_zh": "JavaScript / Python",
+        "license_zh": "MIT",
+        "last_commit_zh": "2026-12-04（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "论文报告的多基准提升未在本机复现；不同外部基准仍需按需安装各自依赖与数据集。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 9,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "fibonaai/fibona-agent",
+        "repository": "FibonaAI/fibona-agent",
+        "url": "https://github.com/FibonaAI/fibona-agent",
+        "category_id": "c02",
+        "stars": 108,
+        "forks": 11,
+        "commits": 155,
+        "summary_zh": "极简通用自修改智能体，从最小核心出发在运行期间自主编写扩展自身代码并在出错后自我修复。",
+        "summary_en": "Minimal general-purpose self-modifying agent that starts from a small core, writes its own runtime code and extensions as tasks unfold, and autonomously repairs broken states.",
+        "target_zh": "智能体自身运行时代码、工具扩展与故障恢复逻辑",
+        "mechanism_zh": "由极小核心引导任务执行，动态生成并持久化自身组件，遇到运行异常时回退或自我修复",
+        "implementation_zh": "Python / JS 工程（core、bootstraps、eval、experiments 与 fibona.py，155 次提交）",
+        "attribution_zh": "FibonaAI",
+        "reference_zh": "https://fibona.ai/projects/fibona-agent",
+        "stack_zh": "Python / JavaScript",
+        "license_zh": "MIT",
+        "last_commit_zh": "2026-12-11（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "运行时自写代码与故障自修仅说明可变性，不等同于跨基准严格受控的递归能力增益。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 10,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
+        }
+      },
+      {
+        "id": "lisresearchgroup/math-rsi",
+        "repository": "lisresearchgroup/math-rsi",
+        "url": "https://github.com/lisresearchgroup/math-rsi",
+        "category_id": "c07",
+        "stars": 76,
+        "forks": 10,
+        "commits": 175,
+        "summary_zh": "面向数学发现与形式化证明的自改进智能体 Harness，集成五阶段研究闭环、研究 Wiki 与 Lean 4 / DRAT 验证器。",
+        "summary_en": "Self-improving agent harness for mathematical discovery and formal proof pairing a shared five-stage research loop, domain plugins, per-problem workspace wiki and formal verifiers (Lean 4, DRAT) for Claude Code and Codex.",
+        "target_zh": "数学研究工作流、领域技能插件与形式化证明验证闭环",
+        "mechanism_zh": "利用 Lean 4 / DRAT 形式化验证结果和诊断失败反哺更新工作流规则与领域插件",
+        "implementation_zh": "Lean / Markdown 技能与 MCP 工具链工程（base、plugins、mcp-servers、case-studies，175 次提交）",
+        "attribution_zh": "SII MathRSI Team (lisresearchgroup)",
+        "reference_zh": "https://lisresearchgroup.github.io/math-rsi/",
+        "stack_zh": "Lean / Python / Markdown",
+        "license_zh": "MIT",
+        "last_commit_zh": "2026-12-06（GitHub API）",
+        "activity_zh": "活跃",
+        "activity": "active",
+        "caveat_zh": "依赖外部编码智能体（Claude Code / Codex）与 Lean 4 校验环境；工作流自优化不改变底座模型权重。",
+        "evidence": "curated_web_update_not_full_source_audit",
+        "source": {
+          "sheet": "curated-update-2026-12-14",
+          "row": 11,
+          "collected_on": "2026-12-14",
+          "verified_via": "github_api"
         }
       }
     ],

@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-06",
+  "checked_on": "2026-12-14",
   "scope": "user_requested_primary_updates_plus_bounded_foundational_attributions; no_experiments_reproduced",
   "requested_ids": [
     "arxiv:2611.03178",
@@ -1998,6 +1998,581 @@
       "affiliation_status": "primary_verified",
       "selection_role": "requested_update",
       "first_public_date": "2026-10-20"
+    },
+    {
+      "id": "arxiv:2612.14864",
+      "method": "RSI Meta-Analysis",
+      "title": "Recursive Self-Improvement of Large Language Models: A Meta-Analysis",
+      "date": "2026-12-09",
+      "first_public_date": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14864",
+      "source_doc": "https://arxiv.org/abs/2612.14864",
+      "families": [
+        "A",
+        "E"
+      ],
+      "kind": "survey",
+      "growth_route": "E1",
+      "mechanism": "对 55 项可验证数学与编程权重更新 RSI 研究（720 条结果序列）进行配对对数优势比统计元分析：多轮自训练平均 +0.35 log-odds、在线 RL +0.63，但所有预测区间均包含负收益，且三轮增量递减未见加速。",
+      "significance_and_limits": "首次跨研究配对统计元分析，量化权重更新 RSI 的收益幅度、波动与边际递减；同时指出算力匹配对照普遍缺失。",
+      "limitations": [
+        "Meta-analysis aggregates reported outcomes on verifiable math and coding benchmarks; it does not cover harness-only or open-ended agent RSI.",
+        "Authors note few primary studies report compute-matched controls, leaving new capability vs. extra sampling compute unresolved.",
+        "Primary metadata, abstract and HTML first-page affiliation verified on 2026-12-14; not an independent re-extraction of the 55 studies."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及引言；非全文复算。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Systematic review and paired log-odds meta-analysis of 55 weight-updating RSI studies (720 series) on verifiable math and coding benchmarks: multi-round loops average +0.35 log-odds and online RL +0.63, yet every prediction interval includes losses and 3-round increments shrink without acceleration."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-12-09",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2612.14864",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-12-09"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-12-09"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2612.07676",
+      "method": "MinRSI",
+      "title": "Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits",
+      "date": "2026-12-04",
+      "first_public_date": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07676",
+      "source_doc": "https://arxiv.org/abs/2612.07676",
+      "families": [
+        "A",
+        "B"
+      ],
+      "kind": "method",
+      "growth_route": "A1",
+      "mechanism": "对比脚手架监督自训练（ScafRSI）与极简方案 MinRSI（直接从基座模型出发，仅用二值答案校验、rank-32 LoRA 与 Dr. GRPO）；记录了代码推理呈倒 U 型瞬态脚手架现象以及在线工具演化至第 17 轮时的准确率坍塌。",
+      "significance_and_limits": "证明持续数学自改进未必需要更重的训练脚手架或更长推理链，同时明确暴露了工具调用率上升但准确率下降的稳定性边界。",
+      "limitations": [
+        "Experiments center on Qwen2.5-Math-1.5B over a fixed K12 mathematics corpus with binary answer verification; not supervision-free or general-domain.",
+        "Extending live-Python online training to R17 exhibits a mirrored failure mode where tool invocation rises while accuracy falls in both modes.",
+        "Primary metadata, abstract, official code link and v2 HTML header verified on 2026-12-14; not an independent replication."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史、官方仓库链接与 v2 HTML 首页机构块；未运行训练复现。",
+      "chapter": "docs/zh/chapters/02_Training_Environments_and_AI_Research.md",
+      "en": {
+        "summary": "Contrasts scaffolded supervised self-training (ScafRSI) with minimalist binary-verified rank-32 LoRA + Dr. GRPO (MinRSI) directly from the base model, surpassing ScafRSI in ~1/10 native accelerator-hours while documenting transient programmatic reasoning and R17 online tool-use collapse."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-12-09",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2612.07676",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-12-04"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-12-09"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2612.06167",
+      "method": "Waiting for Gödel",
+      "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+      "date": "2026-12-03",
+      "first_public_date": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.06167",
+      "source_doc": "https://arxiv.org/abs/2612.06167",
+      "families": [
+        "D",
+        "E",
+        "F"
+      ],
+      "kind": "benchmark",
+      "growth_route": "E4",
+      "mechanism": "将自改进智能体拆分为“编辑器（editor）”与“被改目标（target）”，在相同目标上配对比较初始与自修改后编辑器的改进能力；跨 5 个模型和 3 个基准发现验证任务分数上升，但演化后的编辑器并未稳定产生更好的修改（仅减少每次编辑 token）。",
+      "significance_and_limits": "直指 RSI 评测的核心盲区——任务分数上升不等于“更会改进”，并复查先前声称元改进优势的实验，发现简单提示词改动即可大幅缩小差距。",
+      "limitations": [
+        "Evaluates harness self-modification with frozen model weights across five models and three benchmarks; does not rule out weight-updating meta-improvement.",
+        "Primary metadata, abstract and v1 HTML affiliation block verified on 2026-12-14; not an independent re-run."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及引言；非全文复现。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Separates the editor and target roles to test whether self-modified harnesses become better improvers on identical targets across five models and three benchmarks: validation task scores rise, but evolved editors do not consistently produce better edits (though they use fewer tokens per edit)."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-12-03",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2612.06167",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-12-03"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-12-03"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2611.39595",
+      "method": "GroundedRSI",
+      "title": "Grounded Recursive Self-Improvement of Robot Agents",
+      "date": "2026-11-29",
+      "first_public_date": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39595",
+      "source_doc": "https://arxiv.org/abs/2611.39595",
+      "families": [
+        "D",
+        "E",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "E2",
+      "mechanism": "在六轴仿真机械臂上检验冻结 LLM 仅改写文本 Harness 的物理 RSI 六级量表（L0–L5）：通过基于实测事实的重写、静态门控与配对验证，在未见任务族上达到 L3（+18 至 +42/99 回合，主要习得请求经济性），L4 优势跨轮未决，L5 未成立且暴露出未上报碰撞风险。",
+      "significance_and_limits": "把物理具身 RSI 分级变为可检验协议，并给出宝贵的安全反例：所有留出测试中的桌面碰撞均来自“改进后”的 Harness 与工具未上报的指部几何。",
+      "limitations": [
+        "Evaluated in a simulated six-axis arm with a frozen LLM and text-only harness edits; real-world hardware transfer and L5 safe recursive gain are not established.",
+        "The GitHub URL cited in the abstract (github.com/Fibonaccirabbit/GroundedRSI) returned HTTP 404 when checked on 2026-12-14.",
+        "v1 carried the title \"How Far Can a Robot Agent Recursively Improve Its Own Harness?\"; v2 (2026-12-02) updated the title and L4/L5 clarifications."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史与 v2 HTML 首页机构块及引言；所引代码链接检查返回 404。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Grades a harness-only frozen-LLM robot agent on a six-level physical RSI scale: reaches L3 (+18 to +42 of 99 unseen episodes, mostly via request economy), leaves L4 unresolved across runs, does not establish L5, and documents unseen-hazard table contacts caused by improved harnesses."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-12-02",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.39595",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-29"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-12-02"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2611.37168",
+      "method": "What Improves, Who Drives It",
+      "title": "What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement",
+      "date": "2026-11-27",
+      "first_public_date": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37168",
+      "source_doc": "https://arxiv.org/abs/2611.37168",
+      "families": [
+        "E",
+        "F"
+      ],
+      "kind": "survey",
+      "growth_route": "F1",
+      "mechanism": "提出“改进什么（What Improves）”与“谁驱动改进（Who Drives Improve）”双轴分类，把现有工作组织为输出修订、基础模型训练、Harness 演化、环境合成、反馈自动化、智能体-环境共演化和递归自改进七个里程碑。",
+      "significance_and_limits": "与本图谱的独立坐标视角高度互补，强调改进目标不当或反馈失真会引发能力退化与误差累积；属于综述与路线图而非独立验证算法。",
+      "limitations": [
+        "A survey and roadmap paper, not a newly implemented or independently benchmarked RSI algorithm.",
+        "Primary metadata, abstract and v1 HTML affiliation header verified on 2026-12-14; not a full-page reading."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构列表；非全文逐页精读。",
+      "chapter": "docs/zh/chapters/05_Surveys_Industry_and_Frontiers.md",
+      "en": {
+        "summary": "Survey and roadmap introducing a two-axis taxonomy (What Improves × Who Drives Improve) that organizes reliable RSI into seven milestones from output refinement and harness/environment evolution to verifiable recursive self-improvement."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-27",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.37168",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-27"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-27"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2611.31098",
+      "method": "Real2Worlds2Real",
+      "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+      "date": "2026-11-23",
+      "first_public_date": "2026-11-23",
+      "primary_url": "https://arxiv.org/abs/2611.31098",
+      "source_doc": "https://arxiv.org/abs/2611.31098",
+      "families": [
+        "B",
+        "C",
+        "D"
+      ],
+      "kind": "framework",
+      "growth_route": "B3",
+      "mechanism": "以工具编排 Harness（ASTRA）从有限真实观测构建数字孪生与多样化可物理执行“数字表亲”世界，再利用仿真回放反馈编排数据生成与策略学习，并把验证过的流程蒸馏为可复用技能加速后续任务。",
+      "significance_and_limits": "把具身操作中的环境构建、策略训练与技能积累串成自改进闭环，但底座模型权重与外层工具生态仍受限于仿真保真度与人工定义的工具原语。",
+      "limitations": [
+        "Relies on external simulation tooling, visual observations and execution verifiers; skill reuse is persistent procedural adaptation rather than unrestricted meta-improver rewriting.",
+        "Primary metadata, abstract, v1/v2 submission history, HTML affiliation block and official GitHub repo metadata verified on 2026-12-14; not independently executed."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史、HTML 首页机构块及官方 GitHub 仓库元数据。",
+      "chapter": "docs/zh/chapters/02_Training_Environments_and_AI_Research.md",
+      "en": {
+        "summary": "Self-improving agentic Real2Sim2Real framework that builds faithful digital twins and diverse physically executable digital cousins, orchestrates simulation policy learning from rollout feedback, and distills validated procedures into reusable skills for real-robot manipulation."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-11-26",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.31098",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-23"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-11-26"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2611.29513",
+      "method": "SELFWRITE",
+      "title": "Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement",
+      "date": "2026-11-22",
+      "first_public_date": "2026-11-22",
+      "primary_url": "https://arxiv.org/abs/2611.29513",
+      "source_doc": "https://arxiv.org/abs/2611.29513",
+      "families": [
+        "A",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "A2",
+      "mechanism": "无梯度白盒自权重编辑：每代模型在持久 Python 会话中检查自身权重与正误回答的激活差异，编写程序利用奇异方向、秩一投影等张量原语构造低秩权重编辑，经隐藏门控集严格筛选合并后，由编辑后的模型编写下一代权重修改。",
+      "significance_and_limits": "首次让语言模型直接编程构造自身权重更新而非委托 SGD，但仍依赖外部隐藏门控验证集、有限五代数学实验，且论文首页未披露作者机构与官方代码链接。",
+      "limitations": [
+        "Candidate acceptance depends on a hidden external gate set on DAPO-Math (Qwen3.8-27B, 5 generations); sustained open-ended scaling beyond 5 generations is not established.",
+        "PDF page 1 and HTML header list only author names (Linghua Zhang, Yunhe Li) with no institutional affiliation block; attribution remains explicitly unverified.",
+        "Primary metadata, abstract and v1 HTML/PDF first page verified on 2026-12-14; no official repository verified."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 PDF/HTML 首页及引言；未发现机构声明，未复现。",
+      "chapter": "docs/zh/chapters/02_Training_Environments_and_AI_Research.md",
+      "en": {
+        "summary": "Gradient-free recursive self-editing: each generation inspects its own weights and right/wrong activations in Python to program low-rank white-box weight edits, merges the best strictly improving edit on a hidden gate set, and hands off to the edited model to write the next edit."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-22",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.29513",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-22"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-22"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "unverified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2611.28244",
+      "method": "MLEvolver",
+      "title": "Demystifying the Autoresearch Harness: How Context and Skills Shape Self-Evolving Agents",
+      "date": "2026-11-20",
+      "first_public_date": "2026-11-20",
+      "primary_url": "https://arxiv.org/abs/2611.28244",
+      "source_doc": "https://arxiv.org/abs/2611.28244",
+      "families": [
+        "C",
+        "D",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "C3",
+      "mechanism": "在统一框架下系统消融自研究智能体 Harness 的上下文管理与技能管理：发现保留可逐条访问的历史尝试（context folding）优于滚动摘要，且选择性删除长期未用技能（skill deletion）优于合并或固化为常驻规则；两者组合成 MLEvolver。",
+      "significance_and_limits": "为长程自研究 Harness 提供了干净的控制变量设计原则，说明“学会遗忘无用经验”比堆砌技能更关键；骨干模型保持冻结，非元改进器自重写。",
+      "limitations": [
+        "Evaluated on MLE-Bench and KernelBench with frozen foundation models; context folding and skill deletion improve the harness loop without modifying model weights or meta-search rules.",
+        "Primary metadata, abstract and v1 HTML affiliation block verified on 2026-12-14; not independently reproduced."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及引言；非全文复现。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Controlled study of autoresearch harnesses isolating context and skill management across MLE-Bench and KernelBench: individually accessible context folding outperforms rolling summaries and deleting persistently unused skills outperforms consolidation, combined in MLEvolver."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-20",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.28244",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-20"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-20"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2611.22299",
+      "method": "Modular Gated Harness Evolution",
+      "title": "Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses",
+      "date": "2026-11-17",
+      "first_public_date": "2026-11-17",
+      "primary_url": "https://arxiv.org/abs/2611.22299",
+      "source_doc": "https://arxiv.org/abs/2611.22299",
+      "families": [
+        "D",
+        "E"
+      ],
+      "kind": "framework",
+      "growth_route": "D3",
+      "mechanism": "提出自改进 Agent Harness 的统一架构：把上下文/状态、控制循环、动作接口与停止前校验恢复四类可编辑组件，与“失败诊断→补丁提议→留出验证→部署路由”四阶段外循环配对；并在 SWE-bench Lite 上证明带门控的模块化演化在精度和 token 成本上均显著优于无约束全量重写。",
+      "significance_and_limits": "清晰界定了为什么无约束全量改写 Harness 会导致上下文膨胀与跨模型退化，同时梳理了反评测作弊与防提示词膨胀的工程防线。",
+      "limitations": [
+        "Experiments focus on SWE-bench Lite with frozen foundation models; harness self-modification does not update model weights.",
+        "Primary metadata, abstract and v1 HTML affiliation block verified on 2026-12-14; not independently reproduced."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、提交历史与 v1 HTML 首页机构块及核心摘要片段。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Unifying architectural framework pairing four editable runtime components with a four-stage failure-diagnosis/patch/validation/deployment loop; shows modular gated evolution outperforms prompt reflection and unconstrained full-harness rewrites across models at a fraction of the token cost."
+      },
+      "latest_version": "v1",
+      "version_date": "2026-11-17",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2611.22299",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-11-17"
+          },
+          "latest_submission": {
+            "version": "v1",
+            "date": "2026-11-17"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2610.36077",
+      "method": "The Trinity",
+      "title": "The Trinity: Capability-Driven Recursive Self-Improvement for Multimodal Agents",
+      "date": "2026-10-26",
+      "first_public_date": "2026-10-26",
+      "primary_url": "https://arxiv.org/abs/2610.36077",
+      "source_doc": "https://arxiv.org/abs/2610.36077",
+      "families": [
+        "B",
+        "D",
+        "F"
+      ],
+      "kind": "framework",
+      "growth_route": "B2",
+      "mechanism": "由 Creator、Explorer、Evolver 三角色耦合世界生成与 Harness 演化：Evolver 依据已验证轨迹将异构多模态任务重组为层级能力树，Creator 通过能力驱动 Real2Sim2Real 抽象可验证模拟世界，Explorer 沿能力树选择性继承并特化 Harness 模块，并配能力感知路由器。",
+      "significance_and_limits": "解决多模态长程任务中单一 Harness 互相干扰与按任务过拟合的问题，并于 2026-11-24 开源 v2（Trinity Studio）；但演化发生在固定拓扑之内，且作者报告的多基准增益未经独立复现。",
+      "limitations": [
+        "Paper lists the collective author name \"The Trinity Research Team\"; publisher attribution (InfRec Cardinal AI Lab) comes from the official linked GitHub repository, not individual author affiliations.",
+        "Validated updates accumulate within a fixed Harness tree topology and frozen multimodal backbones.",
+        "Primary metadata, abstract, v1/v2 submission history and official GitHub v2 release verified on 2026-12-14."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史、PDF 首页及官方仓库 InfRec-Cardinal/The-Trinity README。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Couples verifiable world generation with Harness evolution through Creator, Explorer and Evolver: reorganizes multimodal tasks into a hierarchical capability tree, evolves specialized modules via selective inheritance, and routes new tasks with a Capability-Aware Harness Router."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-10-30",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2610.36077",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-10-26"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-10-30"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "publisher_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2610.32813",
+      "method": "HarnessMM (HarnessMinusMinus)",
+      "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses",
+      "date": "2026-10-23",
+      "first_public_date": "2026-10-23",
+      "primary_url": "https://arxiv.org/abs/2610.32813",
+      "source_doc": "https://arxiv.org/abs/2610.32813",
+      "families": [
+        "D"
+      ],
+      "kind": "method",
+      "growth_route": "D4",
+      "mechanism": "以可执行决策图（EDG）绑定已解析的原生工具动作与显式守卫条件，利用守卫决策复用（GDR）与认证回调替换（CCS）跳过冗余模型回调，并通过 RSI 依据训练反馈与验证选择迭代优化建图和执行规则，同时保持 Actor 权重冻结。",
+      "significance_and_limits": "把 RSI 的优化目标显式扩展到 Harness Token 效率与延迟压缩（HumanEval 上报告 Codex 省 29.54%、DeepSeek Harness 省 87.93%）；但需要计入离线图搜索开销，且新语义分支仍回退原模型。",
+      "limitations": [
+        "Actor model weights remain fixed; RSI optimizes EDG construction and execution rules rather than unrestricted policy or meta-optimizer rewriting.",
+        "v1 was titled \"HarnessMM: Recursive Self-Improvement for Harness Token Efficiency\"; v3 (2026-11-28) consolidated the technical report.",
+        "Primary metadata, abstract, v1–v3 submission history and HTML affiliation block verified on 2026-12-14."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1–v3 提交历史、v1 HTML 机构块及官方开源仓库 README。",
+      "chapter": "docs/zh/chapters/03_Agent_Skills_and_Harness.md",
+      "en": {
+        "summary": "Models agent harnesses as Executable Decision Graphs with Guarded Decision Reuse and Certified Callback Substitution, using RSI over training feedback and validation selection to cut redundant reasoning callbacks and token cost while keeping actor weights fixed."
+      },
+      "latest_version": "v3",
+      "version_date": "2026-11-28",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2610.32813",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-10-23"
+          },
+          "latest_submission": {
+            "version": "v3",
+            "date": "2026-11-28"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "arxiv:2610.16491",
+      "method": "SpecRSI",
+      "title": "Drafting Agents, Not Just Tokens: Speculative Recursive Self-Improvement for Agentic Systems",
+      "date": "2026-10-12",
+      "first_public_date": "2026-10-12",
+      "primary_url": "https://arxiv.org/abs/2610.16491",
+      "source_doc": "https://arxiv.org/abs/2610.16491",
+      "families": [
+        "D",
+        "E",
+        "F"
+      ],
+      "kind": "method",
+      "growth_route": "F2",
+      "mechanism": "借鉴投机解码的“草拟-校验”分离，构建双层 SpecRSI：内层用验证感知树搜索（VATS）在父代尚未完全评估时提前草拟后继版本，但仅采纳完整验证合格的版本；外层在真实评估器冻结的前提下通过群体校验优化（GVO）从已完成搜索中更新改进器。",
+      "significance_and_limits": "针对评估调用预算瓶颈显著提升单位评估收益，但在单轮搜索内改进器冻结，外层真实评估契约仍保持固定。",
+      "limitations": [
+        "Real evaluator and verification contract remain fixed; improver updates happen between completed searches rather than continuously within a rollout.",
+        "Primary metadata, abstract, v1/v2 submission history and v2 PDF page-1 affiliation block verified on 2026-12-14; not independently reproduced."
+      ],
+      "reading_scope": "新增核验（2026-12-14）：arXiv 摘要、v1/v2 提交历史与 v2 PDF 首页机构块及官方仓库 README。",
+      "chapter": "docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md",
+      "en": {
+        "summary": "Two-level speculative RSI decoupling exploration from adoption: inner-loop Verification-Aware Tree Search drafts successors before full predecessor evaluation while adopting only fully verified versions, and outer-loop Group Verification Optimization updates the improver between searches under a fixed evaluator."
+      },
+      "latest_version": "v2",
+      "version_date": "2026-11-02",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "primary_metadata_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://arxiv.org/abs/2610.16491",
+          "first_submission": {
+            "version": "v1",
+            "date": "2026-10-12"
+          },
+          "latest_submission": {
+            "version": "v2",
+            "date": "2026-11-02"
+          },
+          "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
     }
   ],
   "unresolved_sources": [

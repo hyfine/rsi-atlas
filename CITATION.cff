@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use RSI Atlas or its structured datasets in research or engineering documentation, please cite it as below."
+title: "RSI Atlas: A Source-Grounded Research Map of Recursive Self-Improvement"
+type: dataset
+authors:
+  - alias: "hyfine"
+repository-code: "https://github.com/hyfine/rsi-atlas"
+url: "https://hyfine.github.io/rsi-atlas/"
+date-released: "2026-12-14"
+keywords:
+  - recursive self-improvement
+  - self-improving agents
+  - agent harness
+  - meta-improvement
+  - AI4AI
+  - research atlas
+abstract: "A bilingual, offline-buildable, primary-source-grounded research atlas, taxonomy, timeline, and open-source engineering catalog for recursive self-improvement (RSI)."

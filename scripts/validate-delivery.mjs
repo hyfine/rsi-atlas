@@ -12,7 +12,7 @@ dataNames.push('survey-fulltext-evidence.json');
 
 export function publicationFiles() {
   return [
-    ...['README.md', 'README.zh-CN.md', 'CONTRIBUTING.md', '.gitignore', '.nojekyll', 'THIRD_PARTY_NOTICES.md', 'index.html'].map(name => path.join(root, name)),
+    ...['README.md', 'README.zh-CN.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'CITATION.cff', '.gitignore', '.nojekyll', 'THIRD_PARTY_NOTICES.md', 'index.html'].map(name => path.join(root, name)),
     ...(fs.existsSync(path.join(root,'.github'))?walk(path.join(root,'.github')):[]),
     ...['docs', 'catalog', 'licenses'].flatMap(name => walk(path.join(root, name))).filter(file => !file.endsWith('.DS_Store')),
     ...walk(path.join(root, 'pics')).filter(file => /\.(?:svg|html|architecture\.json)$/.test(file) && !file.includes('.visual-check.')),

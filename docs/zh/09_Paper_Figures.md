@@ -153,6 +153,7 @@
 | Multi-Agent Self-Supervision (MASS) | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.12176) |
 | Evo² | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.13025) |
 | Harness² | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.14224) |
+| SpecRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.16491) |
 | AReaL-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.18083) |
 | SwarmRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.20431) |
 | R²Orch (R2Orch) | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.22740) |
@@ -160,11 +161,22 @@
 | Recursive Flint | 尚未逐图核验，仅链接 | [原文](https://recursive.com/updates/introducing-recursive-flint) |
 | HarnessPro | 已嵌入授权原图/明确局部 | [原文](https://arxiv.org/abs/2610.26770) · [所查许可](https://creativecommons.org/licenses/by/4.0/) |
 | OO-Harness | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.28380) |
+| HarnessMM (HarnessMinusMinus) | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.32813) |
 | RSI-Opt | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.32026) |
 | RSIHub | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.32253) |
 | ParetoRSI-Gym | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.34386) |
+| The Trinity | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.36077) |
 | Trustworthy RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2610.35193) |
 | RSI-Dojo / RSI-Craft | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.03698) |
 | CogRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.01113) |
 | CoworkOS | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.03178) |
 | SelfImprove-Bench | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.02797) |
+| Modular Gated Harness Evolution | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.22299) |
+| MLEvolver | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.28244) |
+| SELFWRITE | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.29513) |
+| Real2Worlds2Real | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.31098) |
+| What Improves, Who Drives It | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.37168) |
+| GroundedRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.39595) |
+| Waiting for Gödel | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.06167) |
+| MinRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.07676) |
+| RSI Meta-Analysis | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.14864) |

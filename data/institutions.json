@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-06",
+  "checked_on": "2026-12-14",
   "semantics": "primary_author_affiliations_of_cited_version_or_publisher; timeline_dates_are_v1; nonexclusive_not_employment_ownership_or_quality",
   "institutions": [
     {
@@ -199,6 +199,19 @@
       ]
     },
     {
+      "id": "beihang-university",
+      "name": "Beihang University",
+      "name_zh": "北京航空航天大学",
+      "type": "university",
+      "aliases": [
+        "Beihang University",
+        "CCSE lab, Beihang University"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
       "id": "beijing-institute-for-general-artificial-intelligence",
       "name": "Beijing Institute for General Artificial Intelligence",
       "name_zh": "Beijing Institute for General Artificial Intelligence",
@@ -363,6 +376,18 @@
       ]
     },
     {
+      "id": "chinese-academy-of-medical-sciences-and-peking-union-medical-college",
+      "name": "Chinese Academy of Medical Sciences and Peking Union Medical College",
+      "name_zh": "中国医学科学院北京协和医学院",
+      "type": "research_institute",
+      "aliases": [
+        "Chinese Academy of Medical Sciences and Peking Union Medical College"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
+      ]
+    },
+    {
       "id": "city-university-of-hong-kong",
       "name": "City University of Hong Kong",
       "name_zh": "City University of Hong Kong",
@@ -505,6 +530,19 @@
       ],
       "sources": [
         "https://arxiv.org/html/2606.01770v3"
+      ]
+    },
+    {
+      "id": "epfl",
+      "name": "EPFL",
+      "name_zh": "洛桑联邦理工学院（EPFL）",
+      "type": "university",
+      "aliases": [
+        "EPFL",
+        "École Polytechnique Fédérale de Lausanne"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.06167v1"
       ]
     },
     {
@@ -817,6 +855,30 @@
       ]
     },
     {
+      "id": "infrec-cardinal-ai-lab",
+      "name": "InfRec Cardinal AI Lab",
+      "name_zh": "InfRec Cardinal AI Lab",
+      "type": "lab",
+      "aliases": [
+        "InfRec Cardinal AI Lab"
+      ],
+      "sources": [
+        "https://github.com/InfRec-Cardinal/The-Trinity"
+      ]
+    },
+    {
+      "id": "inherent-laboratories",
+      "name": "Inherent Laboratories",
+      "name_zh": "Inherent Laboratories",
+      "type": "lab",
+      "aliases": [
+        "Inherent Laboratories"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.06167v1"
+      ]
+    },
+    {
       "id": "institute-for-law-ai",
       "name": "Institute for Law & AI",
       "name_zh": "Institute for Law & AI",
@@ -826,6 +888,18 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2609.36054v2#page=1"
+      ]
+    },
+    {
+      "id": "jilin-university",
+      "name": "Jilin University",
+      "name_zh": "吉林大学",
+      "type": "university",
+      "aliases": [
+        "Jilin University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
       ]
     },
     {
@@ -1142,6 +1216,18 @@
       ]
     },
     {
+      "id": "national-taiwan-university",
+      "name": "National Taiwan University",
+      "name_zh": "台湾大学",
+      "type": "university",
+      "aliases": [
+        "National Taiwan University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.28244v1"
+      ]
+    },
+    {
       "id": "national-university-of-singapore",
       "name": "National University of Singapore",
       "name_zh": "National University of Singapore",
@@ -1182,6 +1268,18 @@
       "sources": [
         "https://arxiv.org/pdf/2401.10020v3#page=1",
         "https://arxiv.org/pdf/2603.19461v2#page=1"
+      ]
+    },
+    {
+      "id": "northeast-normal-university",
+      "name": "Northeast Normal University",
+      "name_zh": "东北师范大学",
+      "type": "university",
+      "aliases": [
+        "Northeast Normal University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.07676v2"
       ]
     },
     {
@@ -1234,6 +1332,18 @@
         "https://arxiv.org/pdf/2305.16291v1#page=1",
         "https://arxiv.org/pdf/2303.17651v2#page=1",
         "https://arxiv.org/pdf/2609.20519v1#page=1"
+      ]
+    },
+    {
+      "id": "nvidia-ai-technology-center",
+      "name": "NVIDIA AI Technology Center",
+      "name_zh": "NVIDIA AI Technology Center",
+      "type": "lab",
+      "aliases": [
+        "NVIDIA AI Technology Center"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.28244v1"
       ]
     },
     {
@@ -1469,6 +1579,18 @@
       ]
     },
     {
+      "id": "shenzhen-university",
+      "name": "Shenzhen University",
+      "name_zh": "深圳大学",
+      "type": "university",
+      "aliases": [
+        "Shenzhen University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.39595v2"
+      ]
+    },
+    {
       "id": "simple-agent-lab",
       "name": "Simple Agent Lab",
       "name_zh": "Simple Agent Lab",
@@ -1540,6 +1662,30 @@
       ]
     },
     {
+      "id": "tencent-ams",
+      "name": "Tencent AMS",
+      "name_zh": "腾讯 AMS",
+      "type": "company",
+      "aliases": [
+        "Tencent AMS"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
+      "id": "tencent-hunyuan",
+      "name": "Tencent Hunyuan",
+      "name_zh": "腾讯混元",
+      "type": "lab",
+      "aliases": [
+        "Tencent Hunyuan"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
       "id": "the-chinese-university-of-hong-kong",
       "name": "The Chinese University of Hong Kong",
       "name_zh": "The Chinese University of Hong Kong",
@@ -1561,6 +1707,18 @@
       ],
       "sources": [
         "https://arxiv.org/html/2610.22740v2"
+      ]
+    },
+    {
+      "id": "the-hong-kong-polytechnic-university",
+      "name": "The Hong Kong Polytechnic University",
+      "name_zh": "香港理工大学",
+      "type": "university",
+      "aliases": [
+        "The Hong Kong Polytechnic University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
       ]
     },
     {
@@ -1598,6 +1756,18 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2610.34386v1#page=1"
+      ]
+    },
+    {
+      "id": "the-university-of-tokyo",
+      "name": "The University of Tokyo",
+      "name_zh": "东京大学",
+      "type": "university",
+      "aliases": [
+        "The University of Tokyo"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.28244v1"
       ]
     },
     {
@@ -1733,6 +1903,18 @@
       ]
     },
     {
+      "id": "universidad-pontificia-comillas",
+      "name": "Universidad Pontificia Comillas",
+      "name_zh": "科米利亚斯宗座大学",
+      "type": "university",
+      "aliases": [
+        "Universidad Pontificia Comillas"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.14864v1"
+      ]
+    },
+    {
       "id": "universite-de-montreal",
       "name": "Université de Montréal",
       "name_zh": "Université de Montréal",
@@ -1787,19 +1969,6 @@
       ]
     },
     {
-      "id": "university-of-california-san-diego",
-      "name": "University of California San Diego",
-      "name_zh": "University of California San Diego",
-      "type": "university",
-      "aliases": [
-        "University of California San Diego"
-      ],
-      "sources": [
-        "https://arxiv.org/pdf/2609.15364v2#page=1",
-        "https://arxiv.org/pdf/2303.17651v2#page=1"
-      ]
-    },
-    {
       "id": "university-of-california-berkeley",
       "name": "University of California, Berkeley",
       "name_zh": "University of California, Berkeley",
@@ -1840,6 +2009,19 @@
       ],
       "sources": [
         "https://arxiv.org/html/2609.30652v1"
+      ]
+    },
+    {
+      "id": "university-of-california-san-diego",
+      "name": "University of California San Diego",
+      "name_zh": "University of California San Diego",
+      "type": "university",
+      "aliases": [
+        "University of California San Diego"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2609.15364v2#page=1",
+        "https://arxiv.org/pdf/2303.17651v2#page=1"
       ]
     },
     {
@@ -2192,6 +2374,30 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2605.06130v3#page=1"
+      ]
+    },
+    {
+      "id": "xiamen-university",
+      "name": "Xiamen University",
+      "name_zh": "厦门大学",
+      "type": "university",
+      "aliases": [
+        "Xiamen University"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.37168v1"
+      ]
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "Xiaohongshu",
+      "name_zh": "小红书",
+      "type": "company",
+      "aliases": [
+        "Xiaohongshu"
+      ],
+      "sources": [
+        "https://arxiv.org/pdf/2610.16491v2#page=1"
       ]
     },
     {
@@ -4414,6 +4620,202 @@
       "relation": "author_affiliation",
       "source_url": "https://arxiv.org/pdf/2611.02797v1#page=1",
       "evidence": "Numbered affiliation 4 is Shanghai AI Lab."
+    },
+    {
+      "record_id": "arxiv:2612.14864",
+      "institution_id": "universidad-pontificia-comillas",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.14864v1",
+      "evidence": "Author affiliation header: Universidad Pontificia Comillas, Madrid, Spain."
+    },
+    {
+      "record_id": "arxiv:2612.07676",
+      "institution_id": "northeast-normal-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.07676v2",
+      "evidence": "Author affiliation header: Northeast Normal University, Changchun, China."
+    },
+    {
+      "record_id": "arxiv:2612.06167",
+      "institution_id": "inherent-laboratories",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06167v1",
+      "evidence": "Author affiliation header: Inherent Laboratories."
+    },
+    {
+      "record_id": "arxiv:2612.06167",
+      "institution_id": "epfl",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06167v1",
+      "evidence": "Author affiliation header (Anja Surina): EPFL."
+    },
+    {
+      "record_id": "arxiv:2611.39595",
+      "institution_id": "shenzhen-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.39595v2",
+      "evidence": "Author affiliation header (Zhanjiang Yang): Shenzhen University."
+    },
+    {
+      "record_id": "arxiv:2611.39595",
+      "institution_id": "university-of-science-and-technology-of-china",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.39595v2",
+      "evidence": "Author affiliation header (Xinan Xu): University of Science and Technology of China."
+    },
+    {
+      "record_id": "arxiv:2611.37168",
+      "institution_id": "jilin-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.37168v1",
+      "evidence": "HTML affiliation block: 1] Jilin University."
+    },
+    {
+      "record_id": "arxiv:2611.37168",
+      "institution_id": "xiamen-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.37168v1",
+      "evidence": "HTML affiliation block: 2] Xiamen University."
+    },
+    {
+      "record_id": "arxiv:2611.37168",
+      "institution_id": "the-hong-kong-polytechnic-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.37168v1",
+      "evidence": "HTML affiliation block: 3] The Hong Kong Polytechnic University."
+    },
+    {
+      "record_id": "arxiv:2611.37168",
+      "institution_id": "chinese-academy-of-medical-sciences-and-peking-union-medical-college",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.37168v1",
+      "evidence": "HTML affiliation block: 4] Chinese Academy of Medical Sciences and Peking Union Medical College."
+    },
+    {
+      "record_id": "arxiv:2611.31098",
+      "institution_id": "university-of-california-berkeley",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.31098v1",
+      "evidence": "Author affiliation header: University of California, Berkeley."
+    },
+    {
+      "record_id": "arxiv:2611.31098",
+      "institution_id": "nvidia",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.31098v1",
+      "evidence": "Author affiliation header: NVIDIA."
+    },
+    {
+      "record_id": "arxiv:2611.31098",
+      "institution_id": "university-of-illinois-urbana-champaign",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.31098v1",
+      "evidence": "Author affiliation header: University of Illinois Urbana-Champaign."
+    },
+    {
+      "record_id": "arxiv:2611.31098",
+      "institution_id": "carnegie-mellon-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.31098v1",
+      "evidence": "Author affiliation header: Carnegie Mellon University."
+    },
+    {
+      "record_id": "arxiv:2611.28244",
+      "institution_id": "the-hong-kong-university-of-science-and-technology",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.28244v1",
+      "evidence": "Author affiliation header: The Hong Kong University of Science and Technology."
+    },
+    {
+      "record_id": "arxiv:2611.28244",
+      "institution_id": "the-university-of-tokyo",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.28244v1",
+      "evidence": "Author affiliation header: The University of Tokyo."
+    },
+    {
+      "record_id": "arxiv:2611.28244",
+      "institution_id": "national-taiwan-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.28244v1",
+      "evidence": "Author affiliation header: National Taiwan University."
+    },
+    {
+      "record_id": "arxiv:2611.28244",
+      "institution_id": "nvidia-ai-technology-center",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.28244v1",
+      "evidence": "Author affiliation header: NVIDIA AI Technology Center."
+    },
+    {
+      "record_id": "arxiv:2611.22299",
+      "institution_id": "google",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.22299v1",
+      "evidence": "Author affiliation header (Deep Shah, Nehal Kathrotia): Google."
+    },
+    {
+      "record_id": "arxiv:2610.36077",
+      "institution_id": "infrec-cardinal-ai-lab",
+      "relation": "publisher",
+      "source_url": "https://github.com/InfRec-Cardinal/The-Trinity",
+      "evidence": "Official GitHub repository linked from arXiv 2610.36077v2 displays InfRec Cardinal AI Lab as publisher for The Trinity Research Team."
+    },
+    {
+      "record_id": "arxiv:2610.32813",
+      "institution_id": "tsinghua-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2610.32813v1",
+      "evidence": "Author affiliation header: Tsinghua University."
+    },
+    {
+      "record_id": "arxiv:2610.32813",
+      "institution_id": "microsoft-research-asia",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2610.32813v1",
+      "evidence": "Author affiliation header: Microsoft Research Asia (MSRA)."
+    },
+    {
+      "record_id": "arxiv:2610.16491",
+      "institution_id": "tencent-ams",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+      "evidence": "PDF page 1 affiliation 1: Tencent AMS, Beijing, China."
+    },
+    {
+      "record_id": "arxiv:2610.16491",
+      "institution_id": "xiaohongshu",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+      "evidence": "PDF page 1 affiliation 2: Xiaohongshu."
+    },
+    {
+      "record_id": "arxiv:2610.16491",
+      "institution_id": "university-of-chinese-academy-of-sciences",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+      "evidence": "PDF page 1 affiliation 3: University of Chinese Academy of Sciences."
+    },
+    {
+      "record_id": "arxiv:2610.16491",
+      "institution_id": "peking-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+      "evidence": "PDF page 1 affiliation 4: State Key Laboratory of General Artificial Intelligence, School of Intelligence Science and Technology, Peking University."
+    },
+    {
+      "record_id": "arxiv:2610.16491",
+      "institution_id": "tencent-hunyuan",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+      "evidence": "PDF page 1 affiliation 5: Tencent Hunyuan."
+    },
+    {
+      "record_id": "arxiv:2610.16491",
+      "institution_id": "beihang-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
+      "evidence": "PDF page 1 affiliation 6: CCSE lab, Beihang University."
     }
   ],
   "attribution_reviews": [
@@ -4662,6 +5064,67 @@
       "record_id": "arxiv:2611.02797",
       "affiliation_status": "primary_verified",
       "reading_scope": "PDF page 1 author block only."
+    },
+    {
+      "record_id": "arxiv:2612.14864",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.14864v1 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2612.07676",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.07676v2 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2612.06167",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.06167v1 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2611.39595",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2611.39595v2 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2611.37168",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2611.37168v1 HTML author affiliation block verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2611.31098",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2611.31098v1 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2611.29513",
+      "affiliation_status": "unverified",
+      "reading_scope": "arXiv 2611.29513v1 PDF page 1 and HTML header verified on 2026-12-14.",
+      "unresolved_reason": "PDF page 1 and HTML header list only author names (Linghua Zhang, Yunhe Li) without an explicit institutional affiliation block."
+    },
+    {
+      "record_id": "arxiv:2611.28244",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2611.28244v1 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2611.22299",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2611.22299v1 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2610.36077",
+      "affiliation_status": "publisher_verified",
+      "reading_scope": "arXiv 2610.36077v2 collective team header and linked official GitHub repository publisher banner verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2610.32813",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2610.32813v1 HTML author affiliation header verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2610.16491",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2610.16491v2 PDF page 1 author affiliation block verified on 2026-12-14."
     }
   ],
   "excluded_author_credits": [
