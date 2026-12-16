@@ -177,6 +177,13 @@
 | Real2Worlds2Real | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.31098) |
 | What Improves, Who Drives It | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.37168) |
 | GroundedRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.39595) |
+| WB-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2611.41697) |
+| LoopEngine | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.06147) |
 | Waiting for Gödel | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.06167) |
+| CoEvo-RSI (Long-Horizon) | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.06756) |
 | MinRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.07676) |
+| PESCO-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.11856) |
 | RSI Meta-Analysis | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.14864) |
+| ErrorBook-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.16674) |
+| MDL-Gate + RSI-Verifier | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.19209) |
+| RSI-Compass | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.18769) |

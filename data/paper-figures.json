@@ -853,9 +853,27 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "arxiv:2611.41697",
+      "method": "WB-RSI",
+      "primary_url": "https://arxiv.org/abs/2611.41697",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.06147",
+      "method": "LoopEngine",
+      "primary_url": "https://arxiv.org/abs/2612.06147",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2612.06167",
       "method": "Waiting for Gödel",
       "primary_url": "https://arxiv.org/abs/2612.06167",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.06756",
+      "method": "CoEvo-RSI (Long-Horizon)",
+      "primary_url": "https://arxiv.org/abs/2612.06756",
       "status": "link_only_not_reviewed"
     },
     {
@@ -865,9 +883,33 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "arxiv:2612.11856",
+      "method": "PESCO-RSI",
+      "primary_url": "https://arxiv.org/abs/2612.11856",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2612.14864",
       "method": "RSI Meta-Analysis",
       "primary_url": "https://arxiv.org/abs/2612.14864",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.16674",
+      "method": "ErrorBook-RSI",
+      "primary_url": "https://arxiv.org/abs/2612.16674",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.19209",
+      "method": "MDL-Gate + RSI-Verifier",
+      "primary_url": "https://arxiv.org/abs/2612.19209",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.18769",
+      "method": "RSI-Compass",
+      "primary_url": "https://arxiv.org/abs/2612.18769",
       "status": "link_only_not_reviewed"
     }
   ]

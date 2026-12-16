@@ -1,124 +1,122 @@
-<p align="center"><a href="README.md"><strong>English</strong></a> · <a href="README.zh-CN.md">简体中文 →</a></p>
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文 →</a></p>
 
-<a href="https://hyfine.github.io/rsi-atlas/"><img src="pics/project-hero.svg" alt="RSI Atlas — source-grounded recursive self-improvement research map"></a>
+<a href="https://hyfine.github.io/rsi-atlas/"><img src="pics/project-hero.svg" alt="RSI Atlas — Beyond a better answer, a better improver: nested double-loop recursive self-improvement research and engineering atlas"></a>
+
+<p align="center">
+  <a href="https://hyfine.github.io/rsi-atlas/"><strong>🌐 Live Interactive Atlas</strong></a> ·
+  <a href="https://hyfine.github.io/rsi-atlas/#timeline"><strong>📅 Family &amp; Institution Timelines</strong></a> ·
+  <a href="https://hyfine.github.io/rsi-atlas/#loops"><strong>🔁 10 Playable RSI Loops</strong></a> ·
+  <a href="https://hyfine.github.io/rsi-atlas/#implementations"><strong>🛠️ 163 Open-Source Repos</strong></a> ·
+  <a href="CHANGELOG.md"><strong>📝 Changelog (2026-12-16)</strong></a>
+</p>
 
 # RSI Atlas
 
-**One source of truth for recursive self-improvement: mechanisms, institutions, timelines and inspectable implementations.**
+> **One primary-source map for Recursive Self-Improvement (RSI):** separating *better outputs* (`L0`), *persistent state* (`L1`), *feedback reuse* (`L2`), and *a stronger improver* (`L3`) across **107 verified papers**, **163 open-source repositories**, **201 institutions**, and **6 source-pinned codebases** — built 100% offline with zero external runtime dependencies.
 
-[Explore the live atlas](https://hyfine.github.io/rsi-atlas/) · [Family timeline](https://hyfine.github.io/rsi-atlas/#timeline) · [Institutions](https://hyfine.github.io/rsi-atlas/#institutions) · [Engineering catalog](https://hyfine.github.io/rsi-atlas/#implementations) · [Changelog](CHANGELOG.md) · [中文切换](README.zh-CN.md)
+### Start here in 10 seconds
 
-## Start with a real research synthesis
+| If you want to… | Go directly to | What you get |
+|---|---|---|
+| **Grasp RSI core principles** | [Interactive Survey Portal](https://hyfine.github.io/rsi-atlas/#survey) · [Cross-Survey Synthesis (ZH)](docs/zh/12_RSI_Research_Synthesis.md) | 5 independent coordinates, 10 algorithm templates, 29-method matrix, negative results & lifecycle cost |
+| **Track frontier papers & timelines** | [Live Timeline](https://hyfine.github.io/rsi-atlas/#timeline) · [Latest-Year Frontier (ZH)](docs/zh/06_Latest_Year_Research.md) | 107 records (73 in last 12 months), `v1` submission dates separated from revisions, institution lanes |
+| **Choose an open-source codebase** | [Engineering Catalog (163 repos)](https://hyfine.github.io/rsi-atlas/#implementations) · [Comparison Guide (ZH)](docs/zh/13_Open_Source_Engineering.md) | 10 purpose categories, live search/filters, licenses, caveats & 44 retained exclusions |
+| **Inspect real RSI source code** | [6 Pinned Code Deep Dives](docs/repo_deepdive/README.md) · [Interactive Walkthroughs](docs/repo_deepdive/implementation-atlas.html) | Commit-pinned anatomy of GenericAgent, GEPA, SoL-Pi, HyperAgents, RRSI & OpenRSI (72 modules) |
 
-[Read the cross-survey synthesis · Chinese](docs/zh/12_RSI_Research_Synthesis.md) · [Explore the survey portal](https://hyfine.github.io/rsi-atlas/#survey)
+---
 
-A problem-driven synthesis of AI4AI, Genuine RSI and Self-Developing Agents: definitions, ten algorithm templates, 29 comparative methods, feedback assumptions, frozen layers, negative results, lifecycle cost and open research questions. The A–F object families are not autonomy rankings.
+## 1. The Core Essence of RSI: Two Loops, Four Depths, Six Objects
 
-![Independent survey coordinates](pics/rsi-survey-map-en.svg)
+Most "self-improving AI" claims blur four very different mechanisms. RSI Atlas forces every paper and repo through two crisp axes:
 
-## See the whole field grow
+- **Loop Depth (`L0 → L3`)**: **L0** refines a single answer → **L1** retains persistent state under a fixed updater → **L2** feeds upgraded artifacts back into subsequent improvement → **L3** modifies the *improver itself* and proves successor advantage under matched budgets.
+- **Persistent Object Families (`A–F`, non-exclusive)**:
 
-[Grow the RSI development tree](https://hyfine.github.io/rsi-atlas/#panorama) · [Unfold the method-family fan](https://hyfine.github.io/rsi-atlas/#survey) · [Survey fulltext review](docs/zh/14_RSI_Survey_Fulltext_Update.md)
+| Family | What changes & persists | Interactive architecture | Representative flow |
+|---|---|---|---|
+| **A · Models & training** | Weights, LoRA adapters & training recipes | [Architecture](pics/family-a-architecture.html) | [Play flow](pics/family-a-flow.html) |
+| **B · Data & environments** | Synthetic tasks, curricula & simulated worlds | [Architecture](pics/family-b-architecture.html) | [Play flow](pics/family-b-flow.html) |
+| **C · Memory & skills** | Episodic reflections, skill libraries & error books | [Architecture](pics/family-c-architecture.html) | [Play flow](pics/family-c-flow.html) |
+| **D · Harness & workflows** | Control loops, tools, context folding & routers | [Architecture](pics/family-d-architecture.html) | [Play flow](pics/family-d-flow.html) |
+| **E · Evaluation & gating** | Judges, statistical martingales & anti-overfitting gates | [Architecture](pics/family-e-architecture.html) | [Play flow](pics/family-e-flow.html) |
+| **F · Meta-improvement** | Search operators, meta-agents & successor handoff | [Architecture](pics/family-f-architecture.html) | [Play flow](pics/family-f-flow.html) |
 
-Pan, zoom and replay an organic tree of theoretical roots, family routes and dated method leaves generated directly from the public dataset. The horizontal timeline distinguishes first-public evidence from its explicitly compressed early-history segment. The six-sector fan opens to 180° and compares classics with recent methods. Branches express analytical membership, not verified technical ancestry; animation is explanatory, not experimental traffic.
+![Actual non-exclusive family counts](pics/project-charts.svg)
+
+---
+
+## 2. Visual Panorama: Growth Tree & Independent Coordinates
+
+Explore the [living growth tree](https://hyfine.github.io/rsi-atlas/#panorama) (24 analytical reading routes generated directly from `data/atlas-methods.json`) and the [180° folding method fan](https://hyfine.github.io/rsi-atlas/#survey).
 
 ![RSI development tree · complete explanatory canopy](pics/rsi-growth-tree.svg)
 
-## Start with the questions that matter
+![Independent survey coordinates](pics/rsi-survey-map-en.svg)
 
-What changes? What persists? Does the successor actually participate in the next improvement? Who independently checks the result?
+---
 
-The site opens in **English**, with a visible **中文 / English** switch. Browse chronological, **family-lane** and **institution-lane** timelines; choose an inclusive start/end interval, a last-12-month window, a family, an institution and an organization type. Revisions never move a paper's first-submission node. Missing affiliations and ambiguous release dates stay visible.
+## 3. Frontier Pulse (2026-12-16) & Harness Deep Focus
 
-| Public snapshot | Coverage |
-|---|---:|
-| Curated research and related release records | 100 |
-| Records dated within 2025-12-14—2026-12-14 | 66 |
-| Records with primary affiliation/publisher attribution | 99 |
-| Searchable open-source engineering entries | 158 |
-| Operational improvement families | 6 |
-| Playable mechanism scenarios | 10 |
-| Source-pinned open implementation case studies | 6 |
-| Snapshot cutoff | 2026-12-14 |
+### Latest verified papers & empirical reality checks
 
-These are evidence and collection counts, **not counts of replicated algorithms**. Institutions reflect the cited author block or release publisher, not ownership, endorsement, current employment or capability rankings. Assignment is non-exclusive; unverified records remain labelled.
+| First Public (`v1`) | Method / Work | Families | Core contribution |
+|---|---|---|---|
+| 2026-12-11 | **[MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209)** | D, E | Distinguishes information-inefficient memorization from compact verification-skipping shortcuts in harness RSI, introducing a zero-extra-rollout two-stage cascade (MDL-Gate Shannon prior + calibrated LoRA RSI-Verifier with 1-pass LOHO pruning) that lifts compact-shortcut rejection and OOD resolve rates. |
+| 2026-12-11 | **[RSI-Compass](https://arxiv.org/abs/2612.18769)** | E, F | Leakage-free containerized evaluation framework separating self-improvement depth (Tier 0 static, Tier 1 single-round SI, Tier 2 held-out RSI acceleration) from cross-task generalization across ten long-horizon research tasks; finds outer-loop SI lifts mid-tier agents yet naive evolution triggers negative transfer. |
+| 2026-12-10 | **[ErrorBook-RSI](https://arxiv.org/abs/2612.16674)** | C, D, E, F | Audits HyperAgents under same-start controls to expose uncontrolled collateral regressions, then introduces ErrorBook-RSI—compiling parent-candidate diffs into a two-ledger Error Book (regressions to fix vs. gains to keep) with surgical repair and noise-calibrated gating across task (EB-Task) and meta (EB-Meta) levels. |
+| 2026-12-09 | **[RSI Meta-Analysis](https://arxiv.org/abs/2612.14864)** | A, E | Systematic review and paired log-odds meta-analysis of 55 weight-updating RSI studies (720 series) on verifiable math and coding benchmarks: multi-round loops average +0.35 log-odds and online RL +0.63, yet every prediction interval includes losses and 3-round increments shrink without acceleration. |
+| 2026-12-07 | **[PESCO-RSI](https://arxiv.org/abs/2612.11856)** | D, E, F | Constitutional multi-order RSI separating an immutable SHA-256-pinned Ring 0 verification kernel from mutable task policies (Order 1), evolutionary archives/patch synthesizers (Order 2) and meta-optimizers (Order 3), governed by single-exposure holdouts, ONS betting martingales, SAFFRON online FDR and fail-closed kill-switches. |
+| 2026-12-04 | **[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)** | A, D | Long-horizon (40-round) model-harness co-evolution framework (distinct from arxiv:2610.25078) that dynamically routes tasks to model vs. harness updates using null-corrected counterpart update effects and intervention-weighted failure attribution to prevent collapse and saturation. |
+| 2026-12-04 | **[MinRSI](https://arxiv.org/abs/2612.07676)** | A, B | Contrasts scaffolded supervised self-training (ScafRSI) with minimalist binary-verified rank-32 LoRA + Dr. GRPO (MinRSI) directly from the base model, surpassing ScafRSI in ~1/10 native accelerator-hours while documenting transient programmatic reasoning and R17 online tool-use collapse. |
+| 2026-12-03 | **[LoopEngine](https://arxiv.org/abs/2612.06147)** | A, B | Recursive post-training loop for generalist robot policies using only binary rollout outcomes: combines self-imitation on successes with cross-round group-relative feedback on failures (without a value model) and redeploys updated policies to gather the next round. |
 
-## Focus: four ways to improve a harness — or its improver
+### Deep focus: four ways to improve a harness — or its improver
 
 - **[Harness²](https://arxiv.org/abs/2610.14224)** — Task-level recursion performs contrastive Propose–Probe–Compose over executable harness edits. Invariant and domain-specific candidates are executed on the current task; their behavioral contrasts guide selective composition. After the task, an improvement library retains the adopted executable harness and supported lessons. Subsequent tasks restart from the common execution harness but use the updated library to guide refinement. Model weights, stage instructions and decision rules remain fixed.
 - **[Evo²](https://arxiv.org/abs/2610.13025)** — A shared-parameter policy acts as both Proposer and Reflector. Harness tree search produces autonomous edits, feedback-directed revisions and cross-branch strategy transfers. Evaluated modifications supply training experience for EvoTIDE: trajectory recovery through edit extraction and prefix continuation, an SFT warm start, then interleaved GRPO for both roles. Updated evolver weights guide subsequent search, while the task executor remains fixed.
 - **[RRSI](https://arxiv.org/abs/2609.24972)** — RRSI leaves the harness edit space open while regularizing proposal and selection. It anneals the number of independent edits, conditions proposals on an evidence ledger and redirects stalled search toward untried components. A pre-evaluation critic screens leakage; admissibility combines a best-ever noise-adjusted floor, gain-dependent token-cost control, a separate within-noise-band rule and domain guards. Unproductive components become pruning targets.
 - **[OO-Harness](https://arxiv.org/abs/2610.28380)** — OO-Harness evolves a hierarchy of executable harness classes on discovery tasks. An evolution agent clusters execution needs, selects a parent and creates subclasses through inheritance, overrides and new methods. Cluster-local evaluations determine acceptance and supply design/routing lessons. Deployment freezes the hierarchy and lessons. A router uses the task and observable base execution to choose one complete specialized class or reuse the base result; ancestor classes are not separately executed agents.
 
-[Detailed focus review, flow diagrams and evidence limits](docs/zh/10_Harness_Focus.md) · [All updates and institutional sources](docs/zh/11_Institutions_and_Updates.md) · [Latest-year frontier notes](docs/zh/06_Latest_Year_Research.md)
+[Four-method focus guide & Mermaid flows (ZH)](docs/zh/10_Harness_Focus.md) · [All 201 institutions & update log (ZH)](docs/zh/11_Institutions_and_Updates.md) · [Latest-year frontier notes (ZH)](docs/zh/06_Latest_Year_Research.md)
 
-Evo² here is **weight–harness co-evolution of an evolver**, not the genomic Evo 2 model and not CoEvo-RSI. New code availability is not assumed where no official implementation was verified.
+---
 
-## Explore the landscape
+## 4. Open-Source Engineering Ecosystem (163 Repos + 6 Pinned Deep Dives)
 
-![Actual non-exclusive family counts](pics/project-charts.svg)
+![Open-source engineering category breakdown](pics/engineering-ecosystem.svg)
 
-| Improvement object | Category architecture | Representative flow |
-|---|---|---|
-| A. Models & training | [Open architecture](pics/family-a-architecture.html) | [Play flow](pics/family-a-flow.html) |
-| B. Data & environments | [Open architecture](pics/family-b-architecture.html) | [Play flow](pics/family-b-flow.html) |
-| C. Memory & skills | [Open architecture](pics/family-c-architecture.html) | [Play flow](pics/family-c-flow.html) |
-| D. Harness & workflows | [Open architecture](pics/family-d-architecture.html) | [Play flow](pics/family-d-flow.html) |
-| E. Evaluation | [Open architecture](pics/family-e-architecture.html) | [Play flow](pics/family-e-flow.html) |
-| F. Meta-improvement | [Open architecture](pics/family-f-architecture.html) | [Play flow](pics/family-f-flow.html) |
+- **Searchable Catalog**: [163 open-source repositories](https://hyfine.github.io/rsi-atlas/#implementations) across 10 engineering categories (2026-11-06 workbook baseline of 147 + 16 GitHub-API verified additions through 2026-12-16, plus 44 preserved exclusions).
+- **Source-Pinned Deep Dives**: [GenericAgent](docs/repo_deepdive/cases/genericagent.md) · [GEPA](docs/repo_deepdive/cases/gepa.md) · [SoL-Pi](docs/repo_deepdive/cases/sol-pi.md) · [HyperAgents](docs/repo_deepdive/cases/hyperagents.md) · [RRSI](docs/repo_deepdive/cases/rrsi.md) · [OpenRSI](docs/repo_deepdive/cases/openrsi.md) — 72 pinned module mappings and [interactive execution walkthroughs](docs/repo_deepdive/implementation-atlas.html).
 
-Family diagrams are **project-authored conceptual architectures**, not universal algorithms or copied paper figures. [Six family explanations](docs/zh/08_Family_Architectures.md) and [six explicitly licensed paper figures/details](docs/zh/09_Paper_Figures.md) are kept separate.
+---
 
-## Open-source engineering navigation
+## 5. Autonomous Daily Update & Refactor Skill
 
-[Explore 158 engineering projects](https://hyfine.github.io/rsi-atlas/#implementations) · [Full comparison guide](docs/zh/13_Open_Source_Engineering.md)
+This repository ships a reusable AI agent skill at [.github/skills/rsi-atlas-updater/SKILL.md](.github/skills/rsi-atlas-updater/SKILL.md) (schema & invariants: [schema-and-invariants.md](.github/skills/rsi-atlas-updater/references/schema-and-invariants.md)).
 
-10 purpose categories, 44 retained workbook exclusion decisions, bilingual summaries and search/filter controls (2026-11-06 workbook snapshot (147) + 2026-12-14 GitHub API curated additions (11)). Counts, popularity and completeness claims are separated from the six source-pinned reviews and are not full source audits or replications.
-
-## From papers to code
-
-[Six implementation deep dives](docs/repo_deepdive/README.md) · [Interactive source walkthroughs](docs/repo_deepdive/implementation-atlas.html)
-
-GenericAgent · GEPA · SoL-Pi · HyperAgents · RRSI · OpenRSI. Fixed commits, 72 module mappings, architecture and branching workflows, setup requirements, limitations and practical comparisons. Source-available/non-commercial licenses are distinguished from permissive open source. These reviews did not execute paid research experiments.
-
-## Autonomous daily update & refactor skill
-
-This repository ships a reusable AI agent skill at [.github/skills/rsi-atlas-updater/SKILL.md](.github/skills/rsi-atlas-updater/SKILL.md) (with schema & invariant references in [.github/skills/rsi-atlas-updater/references/schema-and-invariants.md](.github/skills/rsi-atlas-updater/references/schema-and-invariants.md)) so any AI coding agent can autonomously keep RSI Atlas current and architecturally clean.
-
-**How to use it (VS Code Copilot / Copilot CLI / Claude Code / Codex):**
-
-1. Open this repository in your AI coding assistant (or copy `.github/skills/rsi-atlas-updater` to `~/.copilot/skills/rsi-atlas-updater` for global availability).
-2. Trigger the skill with a direct prompt:
+1. Open this repository in VS Code Copilot / Copilot CLI / Claude Code / Codex (or copy `.github/skills/rsi-atlas-updater` to `~/.copilot/skills/rsi-atlas-updater`).
+2. Run with one prompt:
 
 ```text
-Use the rsi-atlas-updater skill to search for the latest RSI papers and open-source repositories since the current cutoff, verify primary sources and affiliations, update the dataset and docs, audit for any needed refactoring, and run the full build + browser + math validation suite.
+Use the rsi-atlas-updater skill to search for the latest RSI papers and open-source repositories since the current cutoff, verify primary sources and affiliations, update the dataset and docs, audit for any needed refactoring, run the full build + browser + math validation suite, and commit + git push origin main.
 ```
 
-**What the skill automates with strict guardrails:**
-
-- **Discovery & primary verification**: Searches arXiv and GitHub since `data/collection.json`'s `as_of` date, verifies `v1` submission history, latest revision, HTML/PDF author-affiliation blocks, and live GitHub repository metadata (rejecting 404 links, pure lists, and unverified claims).
-- **Schema-safe incremental updates**: Updates `data/collection.json`, `data/research-updates.json`, `data/institutions.json`, `data/primary-verification.json`, `data/engineering-projects.json`, `docs/zh/06_Latest_Year_Research.md`, and `CHANGELOG.md` without altering historical workbook rows or moving existing `v1` dates.
-- **Holistic refactor audit**: Checks for hardcoded counts, dead code, stale generated assets, broken offline guarantees, or UX/accessibility regressions.
-- **Zero-compromise verification & publish**: Runs `build-atlas.mjs`, `validate-delivery.mjs`, the full real-Chrome regression suite (`scripts/*.test.mjs`), GitHub Markdown math API checks, and idempotency checks, then commits and runs `git push origin main`.
+- **Discovery & primary verification**: Queries arXiv and GitHub since `data/collection.json`'s `as_of` date, checking `v1` history, HTML/PDF author-affiliation blocks, and live repo structure.
+- **Schema-safe updates & refactor audit**: Updates canonical JSON/docs without altering historical workbook rows or moving `v1` dates, and audits scripts/visuals for technical debt.
+- **Zero-compromise verification & publish**: Runs `build-atlas.mjs`, `validate-delivery.mjs`, real-Chrome regressions (`scripts/*.test.mjs`), and GitHub Markdown math API checks, then commits and runs `git push origin main`.
 
 Community submissions are also welcome via the [paper/repo submission issue template](.github/ISSUE_TEMPLATE/submit-paper-or-repo.yml).
 
-## Read deeper
+---
 
-The interface and summaries are bilingual; the comprehensive technical chapters remain in Chinese and link to original papers.
+## 6. Deep Reading Chapters & Offline Rebuild
 
-| Topic | Guide |
+| Topic | Chinese Technical Chapters & Primary Data |
 |---|---|
-| Landscape and chronology | [Panorama](docs/zh/01_RSI_Technical_Panorama.md) · [Method map](docs/zh/03_Method_Map_and_Timeline.md) |
-| Theory, mechanisms and implementation choices | [Algorithm handbook](docs/zh/04_Algorithm_Handbook.md) |
-| Training and task/environment evolution | [Training and environments](docs/zh/chapters/02_Training_Environments_and_AI_Research.md) |
-| Memory, skills and harnesses | [Agent systems](docs/zh/chapters/03_Agent_Skills_and_Harness.md) |
-| Meta-improvement, evaluation and safety | [Evidence and evaluation](docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
-| Industry and surveys | [Sources and frontiers](docs/zh/chapters/05_Surveys_Industry_and_Frontiers.md) |
-| Original source inventory | [Full catalog](catalog/index.md) · [Classic reading list](catalog/classics.md) |
-| Maintenance, citation and history | [Contributing](CONTRIBUTING.md) · [Consolidation](docs/maintenance/CONSOLIDATION.md) · [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) |
-
-## Rebuild locally — no runtime dependencies
+| Panorama & algorithm templates | [Panorama](docs/zh/01_RSI_Technical_Panorama.md) · [Method map](docs/zh/03_Method_Map_and_Timeline.md) · [Algorithm handbook](docs/zh/04_Algorithm_Handbook.md) |
+| Core thematic chapters | [Training & environments](docs/zh/chapters/02_Training_Environments_and_AI_Research.md) · [Memory, skills & harness](docs/zh/chapters/03_Agent_Skills_and_Harness.md) · [Meta-RSI, eval & safety](docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md) · [Surveys & industry](docs/zh/chapters/05_Surveys_Industry_and_Frontiers.md) |
+| Diagrams & licensed figures | [Six family architectures](docs/zh/08_Family_Architectures.md) · [Six CC BY 4.0 paper figures](docs/zh/09_Paper_Figures.md) · [Survey fulltext review](docs/zh/14_RSI_Survey_Fulltext_Update.md) |
+| Data, catalog & governance | [Public JSON dataset](data/atlas-methods.json) · [Full catalog](catalog/index.md) · [Classics](catalog/classics.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) |
 
 ```sh
 node scripts/build-atlas.mjs
@@ -127,15 +125,12 @@ npm --prefix scripts ci --ignore-scripts
 node --test --test-concurrency=2 scripts/*.test.mjs
 ```
 
-Node.js 22+; Chrome/Chromium enables real-browser checks. Builds use local source data: no CDN, telemetry, translation requests, model calls or paper downloads. The standalone HTML views can be opened offline. Skipped browser checks are never called a visual pass.
+<details>
+<summary><strong>Evidence discipline, snapshot boundaries & third-party notices</strong></summary>
 
-**Only this repository is maintained.** Former external notebooks were moved into a verified, local-only immutable archive; richer public prose was integrated here. Raw PDFs, private engineering cases, original logs and old acquisition tools remain ignored under local storage and are not published. See [the consolidation protocol](docs/maintenance/CONSOLIDATION.md).
+- **Snapshot**: 2026-12-16 (107 curated records, 73 within 2025-12-16—2026-12-16, 106 with primary affiliation/publisher attribution, 163 engineering repos). Counts reflect curated evidence, **not replicated algorithms or capability rankings**.
+- **Dates & unknowns**: Paper dates follow `v1` submission history; revisions never overwrite first-public nodes. Unresolved dates (e.g., Recursive Flint), missing affiliations (e.g., SELFWRITE v1), and access-challenged references stay explicitly marked rather than invented.
+- **Offline & single-source**: Builds require Node.js 22+ and zero runtime npm dependencies or network calls; Chrome/Chromium enables real-browser checks; test-only Markdown/TeX tools validate all published formulas. Former external notebooks are archived locally outside Git ([consolidation protocol](docs/maintenance/CONSOLIDATION.md)).
+- **Attribution**: Family diagrams are project-authored analytical views; [third-party notices](THIRD_PARTY_NOTICES.md) preserve Archify MIT terms and six CC BY 4.0 figure credits.
 
-## Evidence, reuse and limits
-
-- First submissions, revisions, corporate display dates and collection dates are distinct. The official Flint page has an explicitly retained date conflict; a supplied OpenReview reference and WeChat article remain access-challenged rather than substituted or invented.
-- Better output, persistent adaptation, recursive reuse and a more effective improver are different claims. An upward score curve is not proof of open-ended acceleration.
-- [Third-party notices](THIRD_PARTY_NOTICES.md) preserve runtime/icon terms and six CC BY 4.0 figure attributions. Paper links do not grant redistribution rights.
-- All method-level reading scopes, source URLs and caveats are inspectable in [the public dataset](data/atlas-methods.json).
-
-The offline build has no package dependencies; test-only Markdown/TeX tools validate all published formulas.
+</details>

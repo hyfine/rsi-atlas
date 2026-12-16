@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-14",
+  "checked_on": "2026-12-16",
   "semantics": "primary_author_affiliations_of_cited_version_or_publisher; timeline_dates_are_v1; nonexclusive_not_employment_ownership_or_quality",
   "institutions": [
     {
@@ -225,6 +225,19 @@
       ]
     },
     {
+      "id": "beijing-university-of-posts-and-telecommunications",
+      "name": "Beijing University of Posts and Telecommunications",
+      "name_zh": "北京邮电大学",
+      "type": "university",
+      "aliases": [
+        "Beijing University of Posts and Telecommunications",
+        "BUPT"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.06147v1"
+      ]
+    },
+    {
       "id": "berkeley-ai-research-bair",
       "name": "Berkeley AI Research (BAIR)",
       "name_zh": "Berkeley AI Research (BAIR)",
@@ -397,6 +410,18 @@
       ],
       "sources": [
         "https://arxiv.org/html/2606.05922v3"
+      ]
+    },
+    {
+      "id": "classic-mate",
+      "name": "Classic Mate",
+      "name_zh": "Classic Mate",
+      "type": "unknown",
+      "aliases": [
+        "Classic Mate"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.11856v1"
       ]
     },
     {
@@ -649,6 +674,18 @@
       ]
     },
     {
+      "id": "gigaai",
+      "name": "GigaAI",
+      "name_zh": "GigaAI",
+      "type": "company",
+      "aliases": [
+        "GigaAI"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.06147v1"
+      ]
+    },
+    {
       "id": "good-start-labs",
       "name": "Good Start Labs",
       "name_zh": "Good Start Labs",
@@ -758,6 +795,18 @@
       ]
     },
     {
+      "id": "harbin-institute-of-technology-beijing-research-institute",
+      "name": "Harbin Institute of Technology Beijing Research Institute",
+      "name_zh": "哈尔滨工业大学北京研究院",
+      "type": "research_institute",
+      "aliases": [
+        "Harbin Institute of Technology Beijing Research Institute"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.16674v1"
+      ]
+    },
+    {
       "id": "horizon-research",
       "name": "Horizon Research",
       "name_zh": "Horizon Research",
@@ -804,6 +853,20 @@
       "sources": [
         "https://arxiv.org/pdf/2609.11873v3#page=1",
         "https://arxiv.org/pdf/2611.02797v1#page=1"
+      ]
+    },
+    {
+      "id": "hypervolve",
+      "name": "Hypervolve",
+      "name_zh": "Hypervolve",
+      "type": "lab",
+      "aliases": [
+        "Hypervolve Team",
+        "Hypervolve"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.18769v1",
+        "https://github.com/hypervolve-ai/rsi-compass"
       ]
     },
     {
@@ -1461,6 +1524,19 @@
       ]
     },
     {
+      "id": "rightway-ai-research",
+      "name": "RightWay AI Research (RightWayAI, Inc.)",
+      "name_zh": "RightWay AI Research",
+      "type": "company",
+      "aliases": [
+        "RightWay AI Research",
+        "RightWayAI, Inc."
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.19209v1"
+      ]
+    },
+    {
       "id": "sakana-ai",
       "name": "Sakana AI",
       "name_zh": "Sakana AI",
@@ -1521,6 +1597,19 @@
         "https://arxiv.org/pdf/2609.11873v3#page=1",
         "https://arxiv.org/pdf/2504.16084v3#page=1",
         "https://arxiv.org/pdf/2611.02797v1#page=1"
+      ]
+    },
+    {
+      "id": "shanghai-artificial-intelligence-laboratory",
+      "name": "Shanghai Artificial Intelligence Laboratory",
+      "name_zh": "上海人工智能实验室",
+      "type": "lab",
+      "aliases": [
+        "Shanghai Artificial Intelligence Laboratory",
+        "Shanghai AI Lab"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2611.41697v1"
       ]
     },
     {
@@ -1650,6 +1739,19 @@
       ]
     },
     {
+      "id": "technical-university-of-munich",
+      "name": "Technical University of Munich",
+      "name_zh": "慕尼黑工业大学",
+      "type": "university",
+      "aliases": [
+        "Technical University of Munich",
+        "TUM"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.06756v1"
+      ]
+    },
+    {
       "id": "tehran-polytechnic",
       "name": "Tehran Polytechnic",
       "name_zh": "Tehran Polytechnic",
@@ -1659,6 +1761,18 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2212.10560v2#page=1"
+      ]
+    },
+    {
+      "id": "tencent",
+      "name": "Tencent",
+      "name_zh": "腾讯",
+      "type": "company",
+      "aliases": [
+        "Tencent"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2612.16674v1"
       ]
     },
     {
@@ -4816,6 +4930,167 @@
       "relation": "author_affiliation",
       "source_url": "https://arxiv.org/pdf/2610.16491v2#page=1",
       "evidence": "PDF page 1 affiliation 6: CCSE lab, Beihang University."
+    },
+    {
+      "record_id": "arxiv:2612.19209",
+      "institution_id": "rightway-ai-research",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.19209v1",
+      "evidence": "Author affiliation header: RightWay AI Research, RightWayAI, Inc."
+    },
+    {
+      "record_id": "arxiv:2612.18769",
+      "institution_id": "hypervolve",
+      "relation": "publisher",
+      "source_url": "https://arxiv.org/html/2612.18769v1",
+      "evidence": "Collective team header (Hypervolve Team) and official linked repo github.com/hypervolve-ai/rsi-compass."
+    },
+    {
+      "record_id": "arxiv:2612.16674",
+      "institution_id": "harbin-institute-of-technology",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.16674v1",
+      "evidence": "Author affiliation header: Harbin Institute of Technology."
+    },
+    {
+      "record_id": "arxiv:2612.16674",
+      "institution_id": "harbin-institute-of-technology-beijing-research-institute",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.16674v1",
+      "evidence": "Author affiliation header (Yao Zhu): Harbin Institute of Technology Beijing Research Institute."
+    },
+    {
+      "record_id": "arxiv:2612.16674",
+      "institution_id": "tencent",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.16674v1",
+      "evidence": "Author affiliation header (Qingbin Liu): Tencent."
+    },
+    {
+      "record_id": "arxiv:2612.11856",
+      "institution_id": "classic-mate",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.11856v1",
+      "evidence": "Author affiliation header (Geunbin Yu, Inho Choi): Classic Mate."
+    },
+    {
+      "record_id": "arxiv:2612.06756",
+      "institution_id": "university-of-oxford",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06756v1",
+      "evidence": "Author affiliation header: University of Oxford."
+    },
+    {
+      "record_id": "arxiv:2612.06756",
+      "institution_id": "technical-university-of-munich",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06756v1",
+      "evidence": "Author affiliation header (Weixiang Shen): Technical University of Munich."
+    },
+    {
+      "record_id": "arxiv:2612.06756",
+      "institution_id": "stanford-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06756v1",
+      "evidence": "Author affiliation header: Stanford University."
+    },
+    {
+      "record_id": "arxiv:2612.06756",
+      "institution_id": "mohamed-bin-zayed-university-of-artificial-intelligence",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06756v1",
+      "evidence": "Author affiliation header: Mohamed bin Zayed University of Artificial Intelligence."
+    },
+    {
+      "record_id": "arxiv:2612.06756",
+      "institution_id": "carnegie-mellon-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06756v1",
+      "evidence": "Author affiliation header: Carnegie Mellon University."
+    },
+    {
+      "record_id": "arxiv:2612.06147",
+      "institution_id": "nanyang-technological-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06147v1",
+      "evidence": "Author affiliation block 1: Nanyang Technological University."
+    },
+    {
+      "record_id": "arxiv:2612.06147",
+      "institution_id": "fudan-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06147v1",
+      "evidence": "Author affiliation block 2: Fudan University."
+    },
+    {
+      "record_id": "arxiv:2612.06147",
+      "institution_id": "beijing-university-of-posts-and-telecommunications",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06147v1",
+      "evidence": "Author affiliation block 3: Beijing University of Posts and Telecommunications."
+    },
+    {
+      "record_id": "arxiv:2612.06147",
+      "institution_id": "national-university-of-singapore",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06147v1",
+      "evidence": "Author affiliation block 4: National University of Singapore."
+    },
+    {
+      "record_id": "arxiv:2612.06147",
+      "institution_id": "tsinghua-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06147v1",
+      "evidence": "Author affiliation block 5: Tsinghua University."
+    },
+    {
+      "record_id": "arxiv:2612.06147",
+      "institution_id": "gigaai",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2612.06147v1",
+      "evidence": "Author affiliation block 6: GigaAI."
+    },
+    {
+      "record_id": "arxiv:2611.41697",
+      "institution_id": "zhejiang-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.41697v1",
+      "evidence": "Author affiliation header: Zhejiang University."
+    },
+    {
+      "record_id": "arxiv:2611.41697",
+      "institution_id": "tsinghua-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.41697v1",
+      "evidence": "Author affiliation header: Tsinghua University."
+    },
+    {
+      "record_id": "arxiv:2611.41697",
+      "institution_id": "the-hong-kong-university-of-science-and-technology",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.41697v1",
+      "evidence": "Author affiliation header (Fenghua Zhang): The Hong Kong University of Science and Technology."
+    },
+    {
+      "record_id": "arxiv:2611.41697",
+      "institution_id": "university-of-southern-california",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.41697v1",
+      "evidence": "Author affiliation header (Fenghua Zhang): University of Southern California."
+    },
+    {
+      "record_id": "arxiv:2611.41697",
+      "institution_id": "shanghai-jiao-tong-university",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.41697v1",
+      "evidence": "Author affiliation header (Qiaojun Yu): Shanghai Jiao Tong University."
+    },
+    {
+      "record_id": "arxiv:2611.41697",
+      "institution_id": "shanghai-artificial-intelligence-laboratory",
+      "relation": "author_affiliation",
+      "source_url": "https://arxiv.org/html/2611.41697v1",
+      "evidence": "Author affiliation header (Qiaojun Yu): Shanghai Artificial Intelligence Laboratory."
     }
   ],
   "attribution_reviews": [
@@ -5125,6 +5400,41 @@
       "record_id": "arxiv:2610.16491",
       "affiliation_status": "primary_verified",
       "reading_scope": "arXiv 2610.16491v2 PDF page 1 author affiliation block verified on 2026-12-14."
+    },
+    {
+      "record_id": "arxiv:2612.19209",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.19209v1 HTML author affiliation header verified on 2026-12-16."
+    },
+    {
+      "record_id": "arxiv:2612.18769",
+      "affiliation_status": "publisher_verified",
+      "reading_scope": "arXiv 2612.18769v1 collective team header and linked official GitHub repo verified on 2026-12-16."
+    },
+    {
+      "record_id": "arxiv:2612.16674",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.16674v1 HTML author affiliation header verified on 2026-12-16."
+    },
+    {
+      "record_id": "arxiv:2612.11856",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.11856v1 HTML author affiliation header verified on 2026-12-16."
+    },
+    {
+      "record_id": "arxiv:2612.06756",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.06756v1 HTML author affiliation header verified on 2026-12-16."
+    },
+    {
+      "record_id": "arxiv:2612.06147",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2612.06147v1 HTML author affiliation block verified on 2026-12-16."
+    },
+    {
+      "record_id": "arxiv:2611.41697",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "arXiv 2611.41697v1 HTML author affiliation header verified on 2026-12-16."
     }
   ],
   "excluded_author_credits": [

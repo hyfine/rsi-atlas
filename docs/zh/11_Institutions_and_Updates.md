@@ -2,7 +2,7 @@
 
 [返回首页](../../README.md) · [四篇 Harness 精读](10_Harness_Focus.md) · [机构时间轴](../../index.html#institutions)
 
-核验截点 2026-12-14。机构依据论文首页/作者块或官方发布者；同一作品可以有多个归属。**不是排他所有权、当前雇佣关系、机构认可或科研质量排名。** 类型是功能性工作分类，不是法人资格认定；无法确定的类型保留 unknown。
+核验截点 2026-12-16。机构依据论文首页/作者块或官方发布者；同一作品可以有多个归属。**不是排他所有权、当前雇佣关系、机构认可或科研质量排名。** 类型是功能性工作分类，不是法人资格认定；无法确定的类型保留 unknown。
 
 ## 所给更新的核验表
 
@@ -40,7 +40,7 @@
 | 2026-09-21 | [RRSI](https://arxiv.org/abs/2609.24972) | Google Cloud AI Research；University of North Carolina at Chapel Hill；Stanford University；Washington University in St. Louis | v3 / 2026-10-04 |
 | 2026-10-20 | [OO-Harness](https://arxiv.org/abs/2610.28380) | University of Illinois Urbana-Champaign；Google Cloud AI Research | v1 / 2026-10-20 |
 
-## 后续全网自主核验更新（12 条）
+## 后续全网自主核验更新（19 条）
 
 以下条目通过 arXiv 提交历史与 HTML/PDF 首页作者机构块直接核验，保持首发日与修订日分离；未列出机构块的论文保留“未核验机构”，不按作者姓名或邮箱域名反推。
 
@@ -58,6 +58,13 @@
 | 2026-10-26 | [The Trinity](https://arxiv.org/abs/2610.36077) | InfRec Cardinal AI Lab | v2 / 2026-10-30 |
 | 2026-10-23 | [HarnessMM (HarnessMinusMinus)](https://arxiv.org/abs/2610.32813) | Tsinghua University；Microsoft Research Asia | v3 / 2026-11-28 |
 | 2026-10-12 | [SpecRSI](https://arxiv.org/abs/2610.16491) | Tencent AMS；Xiaohongshu；University of Chinese Academy of Sciences；Peking University；Tencent Hunyuan；Beihang University | v2 / 2026-11-02 |
+| 2026-12-11 | [MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209) | RightWay AI Research (RightWayAI, Inc.) | v1 / 2026-12-11 |
+| 2026-12-11 | [RSI-Compass](https://arxiv.org/abs/2612.18769) | Hypervolve | v1 / 2026-12-11 |
+| 2026-12-10 | [ErrorBook-RSI](https://arxiv.org/abs/2612.16674) | Harbin Institute of Technology；Harbin Institute of Technology Beijing Research Institute；Tencent | v1 / 2026-12-10 |
+| 2026-12-07 | [PESCO-RSI](https://arxiv.org/abs/2612.11856) | Classic Mate | v1 / 2026-12-07 |
+| 2026-12-04 | [CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756) | University of Oxford；Technical University of Munich；Stanford University；Mohamed bin Zayed University of Artificial Intelligence；Carnegie Mellon University | v1 / 2026-12-04 |
+| 2026-12-03 | [LoopEngine](https://arxiv.org/abs/2612.06147) | Nanyang Technological University；Fudan University；Beijing University of Posts and Telecommunications；National University of Singapore；Tsinghua University；GigaAI | v1 / 2026-12-03 |
+| 2026-11-30 | [WB-RSI](https://arxiv.org/abs/2611.41697) | Zhejiang University；Tsinghua University；The Hong Kong University of Science and Technology；University of Southern California；Shanghai Jiao Tong University；Shanghai Artificial Intelligence Laboratory | v1 / 2026-11-30 |
 
 ## 日期与访问限制
 
@@ -83,6 +90,7 @@
 - **Databricks**：[GEPA](https://arxiv.org/abs/2507.19457)。[机构依据](https://arxiv.org/pdf/2507.19457v1#page=1)。
 - **DeepWisdom**：[AFlow](https://arxiv.org/abs/2410.10762)。[机构依据](https://arxiv.org/html/2410.10762v4)。
 - **Douyin Group**：[RSIHub](https://arxiv.org/abs/2610.32253)。[机构依据](https://arxiv.org/pdf/2610.32253v1#page=1)。
+- **GigaAI**：[LoopEngine](https://arxiv.org/abs/2612.06147)。[机构依据](https://arxiv.org/html/2612.06147v1)。
 - **Google**：[Dream-RSI](https://arxiv.org/abs/2609.14858)；[Agent0](https://arxiv.org/abs/2511.16043)；[SAHOO](https://arxiv.org/abs/2603.06333)；[ParetoRSI-Gym](https://arxiv.org/abs/2610.34386)；[Modular Gated Harness Evolution](https://arxiv.org/abs/2611.22299)。[机构依据](https://arxiv.org/pdf/2609.14858v2#page=1)。
 - **Huawei Technologies Co., Ltd.**：[SwarmRSI](https://arxiv.org/abs/2610.20431)。[机构依据](https://arxiv.org/html/2610.20431v3)。
 - **Kuaishou Technology**：[HarnessPro](https://arxiv.org/abs/2610.26770)。[机构依据](https://arxiv.org/html/2610.26770v1)。
@@ -93,10 +101,12 @@
 - **NVIDIA**：[Voyager](https://arxiv.org/abs/2305.16291)；[Self-Refine](https://arxiv.org/abs/2303.17651)；[SoL-Pi](https://arxiv.org/abs/2609.20519)；[Real2Worlds2Real](https://arxiv.org/abs/2611.31098)。[机构依据](https://arxiv.org/pdf/2305.16291v1#page=1)。
 - **OpenAI**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)；[Self-Taught Optimizer (STOP)](https://arxiv.org/abs/2310.02304)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
 - **Recursive**：[Recursive Flint](https://recursive.com/updates/introducing-recursive-flint)。[机构依据](https://recursive.com/updates/introducing-recursive-flint)。
+- **RightWay AI Research (RightWayAI, Inc.)**：[MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209)。[机构依据](https://arxiv.org/html/2612.19209v1)。
 - **Sakana AI**：[Multi-Agent Self-Supervision (MASS)](https://arxiv.org/abs/2610.12176)；[DGM](https://arxiv.org/abs/2505.22954)。[机构依据](https://arxiv.org/html/2610.12176v1)。
 - **SenseTime Group Inc.**：[CoEvo-RSI](https://arxiv.org/abs/2610.25078)。[机构依据](https://arxiv.org/pdf/2610.25078v1#page=1)。
 - **Shanghai Qiji Zhifeng Co., Ltd.**：[Agentic Harness Engineering (AHE)](https://arxiv.org/abs/2604.25850)。[机构依据](https://arxiv.org/html/2604.25850v4)。
 - **Super Intelligence Team, Xiaohongshu Inc.**：[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)。[机构依据](https://arxiv.org/pdf/2609.11873v3#page=1)。
+- **Tencent**：[ErrorBook-RSI](https://arxiv.org/abs/2612.16674)。[机构依据](https://arxiv.org/html/2612.16674v1)。
 - **Tencent AMS**：[SpecRSI](https://arxiv.org/abs/2610.16491)。[机构依据](https://arxiv.org/pdf/2610.16491v2#page=1)。
 - **Two Sigma Investments**：[DSPy](https://arxiv.org/abs/2310.03714)。[机构依据](https://arxiv.org/pdf/2310.03714v1#page=1)。
 - **Weco AI**：[AIDE² (AIDE2)](https://arxiv.org/abs/2609.26457)。[机构依据](https://arxiv.org/html/2609.26457v1)。
@@ -107,16 +117,17 @@
 
 - **Arizona State University**：[Voyager](https://arxiv.org/abs/2305.16291)；[Self-Instruct](https://arxiv.org/abs/2212.10560)。[机构依据](https://arxiv.org/pdf/2305.16291v1#page=1)。
 - **Beihang University**：[SpecRSI](https://arxiv.org/abs/2610.16491)。[机构依据](https://arxiv.org/pdf/2610.16491v2#page=1)。
+- **Beijing University of Posts and Telecommunications**：[LoopEngine](https://arxiv.org/abs/2612.06147)。[机构依据](https://arxiv.org/html/2612.06147v1)。
 - **Brown University**：[Designer-RSI](https://arxiv.org/abs/2609.22086)。[机构依据](https://arxiv.org/html/2609.22086v1)。
 - **California Institute of Technology**：[Voyager](https://arxiv.org/abs/2305.16291)。[机构依据](https://arxiv.org/pdf/2305.16291v1#page=1)。
-- **Carnegie Mellon University**：[RSI-Master](https://arxiv.org/abs/2609.35561)；[DSPy](https://arxiv.org/abs/2310.03714)；[Self-Refine](https://arxiv.org/abs/2303.17651)；[RewardHarness](https://arxiv.org/abs/2605.08703)；[Real2Worlds2Real](https://arxiv.org/abs/2611.31098)。[机构依据](https://arxiv.org/html/2609.35561v2)。
+- **Carnegie Mellon University**：[RSI-Master](https://arxiv.org/abs/2609.35561)；[DSPy](https://arxiv.org/abs/2310.03714)；[Self-Refine](https://arxiv.org/abs/2303.17651)；[RewardHarness](https://arxiv.org/abs/2605.08703)；[Real2Worlds2Real](https://arxiv.org/abs/2611.31098)；[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)。[机构依据](https://arxiv.org/html/2609.35561v2)。
 - **City University of Hong Kong**：[Retrospective Harness Optimization (RHO)](https://arxiv.org/abs/2606.05922)。[机构依据](https://arxiv.org/html/2606.05922v3)。
 - **East China Normal University**：[CoworkOS](https://arxiv.org/abs/2611.03178)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
 - **Emory University**：[Adaptive Auto-Harness](https://arxiv.org/abs/2606.01770)。[机构依据](https://arxiv.org/html/2606.01770v3)。
 - **EPFL**：[Waiting for Gödel](https://arxiv.org/abs/2612.06167)。[机构依据](https://arxiv.org/html/2612.06167v1)。
-- **Fudan University**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740)；[Agentic Harness Engineering (AHE)](https://arxiv.org/abs/2604.25850)；[AFlow](https://arxiv.org/abs/2410.10762)；[GenericAgent](https://arxiv.org/abs/2604.17091)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
+- **Fudan University**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740)；[Agentic Harness Engineering (AHE)](https://arxiv.org/abs/2604.25850)；[AFlow](https://arxiv.org/abs/2410.10762)；[GenericAgent](https://arxiv.org/abs/2604.17091)；[LoopEngine](https://arxiv.org/abs/2612.06147)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
 - **Georgia Institute of Technology**：[RewardHarness](https://arxiv.org/abs/2605.08703)；[HarnessDev](https://arxiv.org/abs/2609.01437)。[机构依据](https://arxiv.org/pdf/2605.08703v2#page=1)。
-- **Harbin Institute of Technology**：[Yunjue Agent](https://arxiv.org/abs/2601.18226)。[机构依据](https://arxiv.org/pdf/2601.18226v2#page=1)。
+- **Harbin Institute of Technology**：[Yunjue Agent](https://arxiv.org/abs/2601.18226)；[ErrorBook-RSI](https://arxiv.org/abs/2612.16674)。[机构依据](https://arxiv.org/pdf/2601.18226v2#page=1)。
 - **Huazhong University of Science and Technology**：[SwarmRSI](https://arxiv.org/abs/2610.20431)。[机构依据](https://arxiv.org/html/2610.20431v3)。
 - **IIT Bombay**：[DSPy](https://arxiv.org/abs/2310.03714)。[机构依据](https://arxiv.org/pdf/2310.03714v1#page=1)。
 - **Illinois Institute of Technology**：[Bounded Refinement to Research Loops (survey)](https://arxiv.org/abs/2607.07663)。[机构依据](https://arxiv.org/pdf/2607.07663v2#page=1)。
@@ -127,11 +138,11 @@
 - **King's College London**：[SkillMOO](https://arxiv.org/abs/2604.09297)。[机构依据](https://arxiv.org/html/2604.09297v3)。
 - **Leiden University**：[SwarmRSI](https://arxiv.org/abs/2610.20431)。[机构依据](https://arxiv.org/html/2610.20431v3)。
 - **Massachusetts Institute of Technology**：[GEPA](https://arxiv.org/abs/2507.19457)；[SEAL](https://arxiv.org/abs/2506.10943)；[DreamCoder](https://arxiv.org/abs/2006.08381)；[Reflexion](https://arxiv.org/abs/2303.11366)；[SoL-Pi](https://arxiv.org/abs/2609.20519)。[机构依据](https://arxiv.org/pdf/2507.19457v1#page=1)。
-- **Mohamed bin Zayed University of Artificial Intelligence**：[COS-PLAY](https://arxiv.org/abs/2604.20987)。[机构依据](https://arxiv.org/pdf/2604.20987v1#page=1)。
+- **Mohamed bin Zayed University of Artificial Intelligence**：[COS-PLAY](https://arxiv.org/abs/2604.20987)；[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)。[机构依据](https://arxiv.org/pdf/2604.20987v1#page=1)。
 - **Nanjing University**：[SkillMOO](https://arxiv.org/abs/2604.09297)；[AFlow](https://arxiv.org/abs/2410.10762)。[机构依据](https://arxiv.org/html/2604.09297v3)。
-- **Nanyang Technological University**：[CogRSI](https://arxiv.org/abs/2611.01113)；[MemSkill](https://arxiv.org/abs/2602.02474)。[机构依据](https://arxiv.org/html/2611.01113v1)。
+- **Nanyang Technological University**：[CogRSI](https://arxiv.org/abs/2611.01113)；[MemSkill](https://arxiv.org/abs/2602.02474)；[LoopEngine](https://arxiv.org/abs/2612.06147)。[机构依据](https://arxiv.org/html/2611.01113v1)。
 - **National Taiwan University**：[MLEvolver](https://arxiv.org/abs/2611.28244)。[机构依据](https://arxiv.org/html/2611.28244v1)。
-- **National University of Singapore**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[CoEvo-RSI](https://arxiv.org/abs/2610.25078)；[R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740)；[MemRL](https://arxiv.org/abs/2601.03192)；[Meta-TTL](https://arxiv.org/abs/2604.00830)；[Skill1](https://arxiv.org/abs/2605.06130)；[RSIBench-Data](https://arxiv.org/abs/2607.25886)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
+- **National University of Singapore**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[CoEvo-RSI](https://arxiv.org/abs/2610.25078)；[R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740)；[MemRL](https://arxiv.org/abs/2601.03192)；[Meta-TTL](https://arxiv.org/abs/2604.00830)；[Skill1](https://arxiv.org/abs/2605.06130)；[RSIBench-Data](https://arxiv.org/abs/2607.25886)；[LoopEngine](https://arxiv.org/abs/2612.06147)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
 - **New York University**：[Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020)；[Hyperagents / DGM-H](https://arxiv.org/abs/2603.19461)。[机构依据](https://arxiv.org/pdf/2401.10020v3#page=1)。
 - **Northeast Normal University**：[MinRSI](https://arxiv.org/abs/2612.07676)。[机构依据](https://arxiv.org/html/2612.07676v2)。
 - **Northeastern University**：[Reflexion](https://arxiv.org/abs/2303.11366)；[SAHOO](https://arxiv.org/abs/2603.06333)；[Adaptive Auto-Harness](https://arxiv.org/abs/2606.01770)。[机构依据](https://arxiv.org/pdf/2303.11366v4#page=1)。
@@ -142,20 +153,21 @@
 - **Purdue University**：[REUSE: Risk-controlled Evaluation Under Sequential Evolution](https://arxiv.org/abs/2609.33180)；[RSI-Opt](https://arxiv.org/abs/2610.32026)。[机构依据](https://arxiv.org/pdf/2609.33180v2#page=1)。
 - **Queen's University Belfast**：[SkillMOO](https://arxiv.org/abs/2604.09297)。[机构依据](https://arxiv.org/html/2604.09297v3)。
 - **Renmin University of China**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[Trustworthy RSI](https://arxiv.org/abs/2610.35193)；[AFlow](https://arxiv.org/abs/2410.10762)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
-- **Shanghai Jiao Tong University**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[RSIHub](https://arxiv.org/abs/2610.32253)；[HarnessPro](https://arxiv.org/abs/2610.26770)；[RSI-Master](https://arxiv.org/abs/2609.35561)；[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[MemRL](https://arxiv.org/abs/2601.03192)；[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)；[SelfImprove-Bench](https://arxiv.org/abs/2611.02797)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
+- **Shanghai Jiao Tong University**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[RSIHub](https://arxiv.org/abs/2610.32253)；[HarnessPro](https://arxiv.org/abs/2610.26770)；[RSI-Master](https://arxiv.org/abs/2609.35561)；[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[MemRL](https://arxiv.org/abs/2601.03192)；[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)；[SelfImprove-Bench](https://arxiv.org/abs/2611.02797)；[WB-RSI](https://arxiv.org/abs/2611.41697)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
 - **Shenzhen University**：[GroundedRSI](https://arxiv.org/abs/2611.39595)。[机构依据](https://arxiv.org/html/2611.39595v2)。
 - **Singapore University of Technology and Design**：[Aspire](https://arxiv.org/abs/2608.31111)；[HarnessDev](https://arxiv.org/abs/2609.01437)。[机构依据](https://arxiv.org/pdf/2608.31111v1#page=1)。
-- **Stanford University**：[CogRSI](https://arxiv.org/abs/2611.01113)；[STaR](https://arxiv.org/abs/2203.14465)；[DSPy](https://arxiv.org/abs/2310.03714)；[GEPA](https://arxiv.org/abs/2507.19457)；[Voyager](https://arxiv.org/abs/2305.16291)；[RRSI](https://arxiv.org/abs/2609.24972)；[Self-Taught Optimizer (STOP)](https://arxiv.org/abs/2310.02304)；[TextGrad](https://arxiv.org/abs/2406.07496)；[Agent0](https://arxiv.org/abs/2511.16043)；[SAHOO](https://arxiv.org/abs/2603.06333)。[机构依据](https://arxiv.org/html/2611.01113v1)。
+- **Stanford University**：[CogRSI](https://arxiv.org/abs/2611.01113)；[STaR](https://arxiv.org/abs/2203.14465)；[DSPy](https://arxiv.org/abs/2310.03714)；[GEPA](https://arxiv.org/abs/2507.19457)；[Voyager](https://arxiv.org/abs/2305.16291)；[RRSI](https://arxiv.org/abs/2609.24972)；[Self-Taught Optimizer (STOP)](https://arxiv.org/abs/2310.02304)；[TextGrad](https://arxiv.org/abs/2406.07496)；[Agent0](https://arxiv.org/abs/2511.16043)；[SAHOO](https://arxiv.org/abs/2603.06333)；[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)。[机构依据](https://arxiv.org/html/2611.01113v1)。
+- **Technical University of Munich**：[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)。[机构依据](https://arxiv.org/html/2612.06756v1)。
 - **Tehran Polytechnic**：[Self-Instruct](https://arxiv.org/abs/2212.10560)。[机构依据](https://arxiv.org/pdf/2212.10560v2#page=1)。
 - **The Chinese University of Hong Kong**：[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)。[机构依据](https://arxiv.org/pdf/2611.03698v1#page=1)。
 - **The Chinese University of Hong Kong, Shenzhen**：[R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740)。[机构依据](https://arxiv.org/html/2610.22740v2)。
 - **The Hong Kong Polytechnic University**：[What Improves, Who Drives It](https://arxiv.org/abs/2611.37168)。[机构依据](https://arxiv.org/html/2611.37168v1)。
-- **The Hong Kong University of Science and Technology**：[AReaL-RSI](https://arxiv.org/abs/2610.18083)；[AFlow](https://arxiv.org/abs/2410.10762)；[MLEvolver](https://arxiv.org/abs/2611.28244)。[机构依据](https://arxiv.org/html/2610.18083v1)。
+- **The Hong Kong University of Science and Technology**：[AReaL-RSI](https://arxiv.org/abs/2610.18083)；[AFlow](https://arxiv.org/abs/2410.10762)；[MLEvolver](https://arxiv.org/abs/2611.28244)；[WB-RSI](https://arxiv.org/abs/2611.41697)。[机构依据](https://arxiv.org/html/2610.18083v1)。
 - **The Hong Kong University of Science and Technology (Guangzhou)**：[AFlow](https://arxiv.org/abs/2410.10762)。[机构依据](https://arxiv.org/html/2410.10762v4)。
 - **The Ohio State University**：[ParetoRSI-Gym](https://arxiv.org/abs/2610.34386)。[机构依据](https://arxiv.org/pdf/2610.34386v1#page=1)。
 - **The University of Tokyo**：[MLEvolver](https://arxiv.org/abs/2611.28244)。[机构依据](https://arxiv.org/html/2611.28244v1)。
 - **Tongji University**：[RSIHub](https://arxiv.org/abs/2610.32253)。[机构依据](https://arxiv.org/pdf/2610.32253v1#page=1)。
-- **Tsinghua University**：[HarnessPro](https://arxiv.org/abs/2610.26770)；[R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740)；[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[Absolute Zero](https://arxiv.org/abs/2505.03335)；[Frontis-MA1](https://arxiv.org/abs/2607.28568)；[TTRL](https://arxiv.org/abs/2504.16084)；[MemSkill](https://arxiv.org/abs/2602.02474)；[RewardHarness](https://arxiv.org/abs/2605.08703)；[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)；[HarnessMM (HarnessMinusMinus)](https://arxiv.org/abs/2610.32813)。[机构依据](https://arxiv.org/html/2610.26770v1)。
+- **Tsinghua University**：[HarnessPro](https://arxiv.org/abs/2610.26770)；[R²Orch (R2Orch)](https://arxiv.org/abs/2610.22740)；[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[Absolute Zero](https://arxiv.org/abs/2505.03335)；[Frontis-MA1](https://arxiv.org/abs/2607.28568)；[TTRL](https://arxiv.org/abs/2504.16084)；[MemSkill](https://arxiv.org/abs/2602.02474)；[RewardHarness](https://arxiv.org/abs/2605.08703)；[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)；[HarnessMM (HarnessMinusMinus)](https://arxiv.org/abs/2610.32813)；[LoopEngine](https://arxiv.org/abs/2612.06147)；[WB-RSI](https://arxiv.org/abs/2611.41697)。[机构依据](https://arxiv.org/html/2610.26770v1)。
 - **TU München**：[Goedel Machine](https://arxiv.org/abs/cs/0309048)。[机构依据](https://arxiv.org/pdf/cs/0309048v5#page=1)。
 - **Universidad Pontificia Comillas**：[RSI Meta-Analysis](https://arxiv.org/abs/2612.14864)。[机构依据](https://arxiv.org/html/2612.14864v1)。
 - **Université de Montréal**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)；[AFlow](https://arxiv.org/abs/2410.10762)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
@@ -177,9 +189,9 @@
 - **University of Massachusetts Amherst**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
 - **University of North Carolina at Chapel Hill**：[RRSI](https://arxiv.org/abs/2609.24972)；[Agent0](https://arxiv.org/abs/2511.16043)；[EvoHarnessBench](https://arxiv.org/abs/2609.04280)。[机构依据](https://arxiv.org/pdf/2609.24972v3#page=1)。
 - **University of Notre Dame**：[GEPA](https://arxiv.org/abs/2507.19457)。[机构依据](https://arxiv.org/pdf/2507.19457v1#page=1)。
-- **University of Oxford**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
+- **University of Oxford**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)；[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
 - **University of Science and Technology of China**：[RSIHub](https://arxiv.org/abs/2610.32253)；[MemRL](https://arxiv.org/abs/2601.03192)；[Yunjue Agent](https://arxiv.org/abs/2601.18226)；[Skill1](https://arxiv.org/abs/2605.06130)；[GroundedRSI](https://arxiv.org/abs/2611.39595)。[机构依据](https://arxiv.org/pdf/2610.32253v1#page=1)。
-- **University of Southern California**：[COS-PLAY](https://arxiv.org/abs/2604.20987)。[机构依据](https://arxiv.org/pdf/2604.20987v1#page=1)。
+- **University of Southern California**：[COS-PLAY](https://arxiv.org/abs/2604.20987)；[WB-RSI](https://arxiv.org/abs/2611.41697)。[机构依据](https://arxiv.org/pdf/2604.20987v1#page=1)。
 - **University of Texas at Austin**：[Voyager](https://arxiv.org/abs/2305.16291)。[机构依据](https://arxiv.org/pdf/2305.16291v1#page=1)。
 - **University of Toronto**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
 - **University of Tübingen**：[PostTrainBench](https://arxiv.org/abs/2603.08640)。[机构依据](https://arxiv.org/pdf/2603.08640v2#page=1)。
@@ -193,7 +205,7 @@
 - **Wuhan University**：[Skill1](https://arxiv.org/abs/2605.06130)。[机构依据](https://arxiv.org/pdf/2605.06130v3#page=1)。
 - **Xiamen University**：[What Improves, Who Drives It](https://arxiv.org/abs/2611.37168)。[机构依据](https://arxiv.org/html/2611.37168v1)。
 - **Xidian University**：[MemRL](https://arxiv.org/abs/2601.03192)。[机构依据](https://arxiv.org/pdf/2601.03192v2#page=1)。
-- **Zhejiang University**：[AReaL-RSI](https://arxiv.org/abs/2610.18083)；[Skill1](https://arxiv.org/abs/2605.06130)。[机构依据](https://arxiv.org/html/2610.18083v1)。
+- **Zhejiang University**：[AReaL-RSI](https://arxiv.org/abs/2610.18083)；[Skill1](https://arxiv.org/abs/2605.06130)；[WB-RSI](https://arxiv.org/abs/2611.41697)。[机构依据](https://arxiv.org/html/2610.18083v1)。
 
 ### lab
 
@@ -213,6 +225,7 @@
 - **Google Cloud AI Research**：[Harness²](https://arxiv.org/abs/2610.14224)；[RRSI](https://arxiv.org/abs/2609.24972)；[OO-Harness](https://arxiv.org/abs/2610.28380)。[机构依据](https://arxiv.org/pdf/2610.14224v1#page=1)。
 - **Google DeepMind**：[Dream-RSI](https://arxiv.org/abs/2609.14858)；[Evo²](https://arxiv.org/abs/2610.13025)；[ReST](https://arxiv.org/abs/2308.08998)；[Promptbreeder](https://arxiv.org/abs/2309.16797)；[ReST-EM](https://arxiv.org/abs/2312.06585)；[AlphaEvolve](https://arxiv.org/abs/2506.13131)。[机构依据](https://arxiv.org/pdf/2609.14858v2#page=1)。
 - **Google Research**：[STaR](https://arxiv.org/abs/2203.14465)；[PAIRED](https://arxiv.org/abs/2012.02096)；[Self-Refine](https://arxiv.org/abs/2303.17651)；[ReST](https://arxiv.org/abs/2308.08998)。[机构依据](https://arxiv.org/pdf/2203.14465v1#page=1)。
+- **Hypervolve**：[RSI-Compass](https://arxiv.org/abs/2612.18769)。[机构依据](https://arxiv.org/html/2612.18769v1)。
 - **InfRec Cardinal AI Lab**：[The Trinity](https://arxiv.org/abs/2610.36077)。[机构依据](https://github.com/InfRec-Cardinal/The-Trinity)。
 - **Inherent Laboratories**：[Waiting for Gödel](https://arxiv.org/abs/2612.06167)。[机构依据](https://arxiv.org/html/2612.06167v1)。
 - **KlingAI Research**：[RewardHarness](https://arxiv.org/abs/2605.08703)。[机构依据](https://arxiv.org/pdf/2605.08703v2#page=1)。
@@ -226,6 +239,7 @@
 - **Salesforce Research**：[EvoHarnessBench](https://arxiv.org/abs/2609.04280)。[机构依据](https://arxiv.org/pdf/2609.04280v3#page=1)。
 - **Samsung SAIL Montréal**：[TRM](https://arxiv.org/abs/2510.04871)。[机构依据](https://arxiv.org/pdf/2510.04871v1#page=1)。
 - **Shanghai AI Lab**：[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[TTRL](https://arxiv.org/abs/2504.16084)；[SelfImprove-Bench](https://arxiv.org/abs/2611.02797)。[机构依据](https://arxiv.org/pdf/2609.11873v3#page=1)。
+- **Shanghai Artificial Intelligence Laboratory**：[WB-RSI](https://arxiv.org/abs/2611.41697)。[机构依据](https://arxiv.org/html/2611.41697v1)。
 - **Simple Agent Lab**：[RSIHub](https://arxiv.org/abs/2610.32253)。[机构依据](https://arxiv.org/pdf/2610.32253v1#page=1)。
 - **Tencent Hunyuan**：[SpecRSI](https://arxiv.org/abs/2610.16491)。[机构依据](https://arxiv.org/pdf/2610.16491v2#page=1)。
 - **Theseus Labs**：[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[SelfImprove-Bench](https://arxiv.org/abs/2611.02797)。[机构依据](https://arxiv.org/pdf/2609.11873v3#page=1)。
@@ -240,6 +254,7 @@
 - **Chan Zuckerberg Biohub**：[TextGrad](https://arxiv.org/abs/2406.07496)。[机构依据](https://arxiv.org/pdf/2406.07496v1#page=1)。
 - **Chinese Academy of Medical Sciences and Peking Union Medical College**：[What Improves, Who Drives It](https://arxiv.org/abs/2611.37168)。[机构依据](https://arxiv.org/html/2611.37168v1)。
 - **ELLIS Institute Tübingen**：[Recurrent Depth](https://arxiv.org/abs/2502.05171)；[PostTrainBench](https://arxiv.org/abs/2603.08640)。[机构依据](https://arxiv.org/pdf/2502.05171v2#page=1)。
+- **Harbin Institute of Technology Beijing Research Institute**：[ErrorBook-RSI](https://arxiv.org/abs/2612.16674)。[机构依据](https://arxiv.org/html/2612.16674v1)。
 - **IDSIA**：[Goedel Machine](https://arxiv.org/abs/cs/0309048)。[机构依据](https://arxiv.org/pdf/cs/0309048v5#page=1)。
 - **Max Planck Institute for Intelligent Systems**：[Recurrent Depth](https://arxiv.org/abs/2502.05171)；[PostTrainBench](https://arxiv.org/abs/2603.08640)。[机构依据](https://arxiv.org/pdf/2502.05171v2#page=1)。
 - **NeuroSpin**：[DreamCoder](https://arxiv.org/abs/2006.08381)。[机构依据](https://arxiv.org/pdf/2006.08381v1#page=1)。
@@ -261,6 +276,7 @@
 - **BespokeLabs.ai**：[GEPA](https://arxiv.org/abs/2507.19457)。[机构依据](https://arxiv.org/pdf/2507.19457v1#page=1)。
 - **Cambridge AI Safety Hub (CAISH)**：[SAHOO](https://arxiv.org/abs/2603.06333)。[机构依据](https://arxiv.org/pdf/2603.06333v1#page=1)。
 - **CASP**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
+- **Classic Mate**：[PESCO-RSI](https://arxiv.org/abs/2612.11856)。[机构依据](https://arxiv.org/html/2612.11856v1)。
 - **CosmosMind**：[MetaRSI / RSI2](https://arxiv.org/abs/2609.06396)。[机构依据](https://cosmosmind.ai/research/metarsi-v1)。
 - **DeepGrounding**：[Bounded Refinement to Research Loops (survey)](https://arxiv.org/abs/2607.07663)。[机构依据](https://arxiv.org/pdf/2607.07663v2#page=1)。
 - **Etude AI**：[RewardHarness](https://arxiv.org/abs/2605.08703)。[机构依据](https://arxiv.org/pdf/2605.08703v2#page=1)。
@@ -282,7 +298,7 @@
 
 ## 归属覆盖与复核
 
-当前方法表 100 条，99 条具有一手归属链接；其余显示“机构未核验”，不当作“没有机构”。机构与归属数量不可直接相加当论文数，也不替代精读或复现。
+当前方法表 107 条，106 条具有一手归属链接；其余显示“机构未核验”，不当作“没有机构”。机构与归属数量不可直接相加当论文数，也不替代精读或复现。
 
 [机器可读机构与逐条来源](../../data/institutions.json) · [所给更新及访问状态](../../data/research-updates.json)。
 
@@ -389,6 +405,13 @@
 | [Real2Worlds2Real](https://arxiv.org/abs/2611.31098) | University of California, Berkeley（author_affiliation，[依据](https://arxiv.org/html/2611.31098v1)）<br>NVIDIA（author_affiliation，[依据](https://arxiv.org/html/2611.31098v1)）<br>University of Illinois Urbana-Champaign（author_affiliation，[依据](https://arxiv.org/html/2611.31098v1)）<br>Carnegie Mellon University（author_affiliation，[依据](https://arxiv.org/html/2611.31098v1)） |
 | [What Improves, Who Drives It](https://arxiv.org/abs/2611.37168) | Jilin University（author_affiliation，[依据](https://arxiv.org/html/2611.37168v1)）<br>Xiamen University（author_affiliation，[依据](https://arxiv.org/html/2611.37168v1)）<br>The Hong Kong Polytechnic University（author_affiliation，[依据](https://arxiv.org/html/2611.37168v1)）<br>Chinese Academy of Medical Sciences and Peking Union Medical College（author_affiliation，[依据](https://arxiv.org/html/2611.37168v1)） |
 | [GroundedRSI](https://arxiv.org/abs/2611.39595) | Shenzhen University（author_affiliation，[依据](https://arxiv.org/html/2611.39595v2)）<br>University of Science and Technology of China（author_affiliation，[依据](https://arxiv.org/html/2611.39595v2)） |
+| [WB-RSI](https://arxiv.org/abs/2611.41697) | Zhejiang University（author_affiliation，[依据](https://arxiv.org/html/2611.41697v1)）<br>Tsinghua University（author_affiliation，[依据](https://arxiv.org/html/2611.41697v1)）<br>The Hong Kong University of Science and Technology（author_affiliation，[依据](https://arxiv.org/html/2611.41697v1)）<br>University of Southern California（author_affiliation，[依据](https://arxiv.org/html/2611.41697v1)）<br>Shanghai Jiao Tong University（author_affiliation，[依据](https://arxiv.org/html/2611.41697v1)）<br>Shanghai Artificial Intelligence Laboratory（author_affiliation，[依据](https://arxiv.org/html/2611.41697v1)） |
+| [LoopEngine](https://arxiv.org/abs/2612.06147) | Nanyang Technological University（author_affiliation，[依据](https://arxiv.org/html/2612.06147v1)）<br>Fudan University（author_affiliation，[依据](https://arxiv.org/html/2612.06147v1)）<br>Beijing University of Posts and Telecommunications（author_affiliation，[依据](https://arxiv.org/html/2612.06147v1)）<br>National University of Singapore（author_affiliation，[依据](https://arxiv.org/html/2612.06147v1)）<br>Tsinghua University（author_affiliation，[依据](https://arxiv.org/html/2612.06147v1)）<br>GigaAI（author_affiliation，[依据](https://arxiv.org/html/2612.06147v1)） |
 | [Waiting for Gödel](https://arxiv.org/abs/2612.06167) | Inherent Laboratories（author_affiliation，[依据](https://arxiv.org/html/2612.06167v1)）<br>EPFL（author_affiliation，[依据](https://arxiv.org/html/2612.06167v1)） |
+| [CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756) | University of Oxford（author_affiliation，[依据](https://arxiv.org/html/2612.06756v1)）<br>Technical University of Munich（author_affiliation，[依据](https://arxiv.org/html/2612.06756v1)）<br>Stanford University（author_affiliation，[依据](https://arxiv.org/html/2612.06756v1)）<br>Mohamed bin Zayed University of Artificial Intelligence（author_affiliation，[依据](https://arxiv.org/html/2612.06756v1)）<br>Carnegie Mellon University（author_affiliation，[依据](https://arxiv.org/html/2612.06756v1)） |
 | [MinRSI](https://arxiv.org/abs/2612.07676) | Northeast Normal University（author_affiliation，[依据](https://arxiv.org/html/2612.07676v2)） |
+| [PESCO-RSI](https://arxiv.org/abs/2612.11856) | Classic Mate（author_affiliation，[依据](https://arxiv.org/html/2612.11856v1)） |
 | [RSI Meta-Analysis](https://arxiv.org/abs/2612.14864) | Universidad Pontificia Comillas（author_affiliation，[依据](https://arxiv.org/html/2612.14864v1)） |
+| [ErrorBook-RSI](https://arxiv.org/abs/2612.16674) | Harbin Institute of Technology（author_affiliation，[依据](https://arxiv.org/html/2612.16674v1)）<br>Harbin Institute of Technology Beijing Research Institute（author_affiliation，[依据](https://arxiv.org/html/2612.16674v1)）<br>Tencent（author_affiliation，[依据](https://arxiv.org/html/2612.16674v1)） |
+| [MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209) | RightWay AI Research (RightWayAI, Inc.)（author_affiliation，[依据](https://arxiv.org/html/2612.19209v1)） |
+| [RSI-Compass](https://arxiv.org/abs/2612.18769) | Hypervolve（publisher，[依据](https://arxiv.org/html/2612.18769v1)） |

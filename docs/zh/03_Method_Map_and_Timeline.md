@@ -2,7 +2,7 @@
 
 [技术全景](01_RSI_Technical_Panorama.md) · [算法手册](04_Algorithm_Handbook.md) · [最新研究](06_Latest_Year_Research.md) · [动态图](../../index.html#timeline)
 
-截至 2026-12-14，精选 100 条研究与相关发布记录，其中 66 条日期落在 2025-12-14—2026-12-14。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
+截至 2026-12-16，精选 107 条研究与相关发布记录，其中 73 条日期落在 2025-12-16—2026-12-16。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
 
 ![分类关系，不是技术继承](../../pics/rsi-family.svg)
 
@@ -111,9 +111,16 @@
 | 2026-11-23 | [Real2Worlds2Real](https://arxiv.org/abs/2611.31098) | B, C, D | 框架 | 以工具编排 Harness（ASTRA）从有限真实观测构建数字孪生与多样化可物理执行“数字表亲”世界，再利用仿真回放反馈编排数据生成与策略学习，并把验证过的流程蒸馏为可复用技能加速后续任务。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
 | 2026-11-27 | [What Improves, Who Drives It](https://arxiv.org/abs/2611.37168) | E, F | 综述 | 提出“改进什么（What Improves）”与“谁驱动改进（Who Drives Improve）”双轴分类，把现有工作组织为输出修订、基础模型训练、Harness 演化、环境合成、反馈自动化、智能体-环境共演化和递归自改进七个里程碑。 | [详解](chapters/05_Surveys_Industry_and_Frontiers.md) |
 | 2026-11-29 | [GroundedRSI](https://arxiv.org/abs/2611.39595) | D, E, F | 方法 | 在六轴仿真机械臂上检验冻结 LLM 仅改写文本 Harness 的物理 RSI 六级量表（L0–L5）：通过基于实测事实的重写、静态门控与配对验证，在未见任务族上达到 L3（+18 至 +42/99 回合，主要习得请求经济性），L4 优势跨轮未决，L5 未成立且暴露出未上报碰撞风险。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-11-30 | [WB-RSI](https://arxiv.org/abs/2611.41697) | B, C, D | 框架 | 人形机器人全身操作自演化 Harness：在冻结基础模型、世界模型与全身控制器的前提下，通过世界模型本地预测规划与全身主动感知完成交互，并在部署轮次之间将验证过的成功经验、恢复策略和失败守卫沉淀进持久记忆与可复用技能库，逐步摊销昂贵的在线模型调用。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
+| 2026-12-03 | [LoopEngine](https://arxiv.org/abs/2612.06147) | A, B | 方法 | 面向通用机器人策略的递归后训练框架：仅依赖二值任务成败信号，每轮先对成功部署轨迹执行自模仿，再通过引入跨轮参考的组内相对反馈从失败轨迹学习，免去噪声较大的独立价值模型或打分器，并将更新后策略重新部署采集下一轮数据。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
 | 2026-12-03 | [Waiting for Gödel](https://arxiv.org/abs/2612.06167) | D, E, F | 基准/环境 | 将自改进智能体拆分为“编辑器（editor）”与“被改目标（target）”，在相同目标上配对比较初始与自修改后编辑器的改进能力；跨 5 个模型和 3 个基准发现验证任务分数上升，但演化后的编辑器并未稳定产生更好的修改（仅减少每次编辑 token）。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-04 | [CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756) | A, D | 方法 | 针对长达 40 轮的模型—Harness 共演化中“全量轨迹互喂导致噪声坍塌、固定归因规则中途失配”问题，依据另一方最新更新的零校正效应和由历史干预结果加权的失败归因，动态为模型和 Harness 分配各自最该学习的任务。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
 | 2026-12-04 | [MinRSI](https://arxiv.org/abs/2612.07676) | A, B | 方法 | 对比脚手架监督自训练（ScafRSI）与极简方案 MinRSI（直接从基座模型出发，仅用二值答案校验、rank-32 LoRA 与 Dr. GRPO）；记录了代码推理呈倒 U 型瞬态脚手架现象以及在线工具演化至第 17 轮时的准确率坍塌。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
+| 2026-12-07 | [PESCO-RSI](https://arxiv.org/abs/2612.11856) | D, E, F | 框架 | 宪法式多阶 RSI 架构：以不可变 SHA-256 锁定验证内核（Ring 0）隔离可变任务策略（Order 1）、演化提议档案与多文件补丁合成器（Order 2）及遥测驱动元优化器（Order 3），并用单次暴露留出账本、ONS 投注鞅、SAFFRON 在线 FDR 与七道故障闭锁急停控制晋级。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-12-09 | [RSI Meta-Analysis](https://arxiv.org/abs/2612.14864) | A, E | 综述 | 对 55 项可验证数学与编程权重更新 RSI 研究（720 条结果序列）进行配对对数优势比统计元分析：多轮自训练平均 +0.35 log-odds、在线 RL +0.63，但所有预测区间均包含负收益，且三轮增量递减未见加速。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-10 | [ErrorBook-RSI](https://arxiv.org/abs/2612.16674) | C, D, E, F | 方法 | 同起点审计 HyperAgents（DGM-H）发现非对称双通道失效：演化后的元智能体提高了新解出题比例，却未抑制附带退化导致留出净收益为负；为此提出 ErrorBook-RSI，将父子差异编译为“待修复退化 / 待保留收益”双账本 Error Book，执行定点外科修复与噪声校准门控，并可在元层级（EB-Meta）零样本迁移。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-11 | [MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209) | D, E | 方法 | 把 Harness 过拟合拆为“信息低效记忆”与“信息紧凑捷径（绕过校验/前置条件）”两类，在单个冻结 Qwen3-1.7B 底座上构建零额外 rollout 的两阶段验证级联：阶段一 MDL-Gate 计算无参 Shannon 先验与非退化界，阶段二 RSI-Verifier 以校准 LoRA 头加单次批量 LOHO 剪枝拦截捷径修改。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-11 | [RSI-Compass](https://arxiv.org/abs/2612.18769) | E, F | 基准/环境 | 构建无泄漏容器化评测套件，将“改进轮数（Tier 0 静态研究 / Tier 1 单轮自改进 / Tier 2 留出受控递归加速）”与“配对任务泛化跨度”解耦，覆盖后训练、多模态配方、Harness 工程与 AI4S 十项长程研究任务；实测表明外循环自改进可令中档智能体追平强静态模型，但激进演化会在放大目标模型时触发负迁移。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 
 ## 证据与导出
 

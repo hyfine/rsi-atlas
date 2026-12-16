@@ -8,30 +8,30 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const xml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
 const FAMILY_COLORS={A:'#8a6433',B:'#537744',C:'#377f78',D:'#aa5745',E:'#78708d',F:'#42768b'};
 const ROUTE_SPECS=[
-  {id:'A1',family:'A',zh:'自训练与推理',en:'Self-training',x:104,y:684,maxH:176,seedIds:['arxiv:2401.01335','arxiv:2312.06585','arxiv:2308.08998','arxiv:2203.14465']},
-  {id:'A2',family:'A',zh:'权重与适应',en:'Weights & adaptation',x:383,y:684,maxH:176,seedIds:['arxiv:2609.30652','arxiv:2605.06130','arxiv:2506.10943','arxiv:2504.16084']},
-  {id:'A3',family:'A',zh:'推理边界',en:'Reasoning boundaries',x:104,y:894,maxH:176,seedIds:['arxiv:2510.04871','arxiv:2502.05171']},
-  {id:'A4',family:'A',zh:'训练协同',en:'Training coordination',x:383,y:894,maxH:176,seedIds:['arxiv:2610.25078','arxiv:2610.13025','arxiv:2610.12176','arxiv:2512.17102']},
-  {id:'B1',family:'B',zh:'自博弈与课程',en:'Self-play & curricula',x:99,y:209,maxH:176,seedIds:['arxiv:2012.02096','arxiv:1901.01753','arxiv:1712.01815']},
-  {id:'B2',family:'B',zh:'合成任务',en:'Task generation',x:378,y:209,maxH:176,seedIds:['arxiv:2511.16043','arxiv:2505.03335','arxiv:2212.10560']},
-  {id:'B3',family:'B',zh:'演化与模拟',en:'Evolution & simulation',x:99,y:419,maxH:176,seedIds:['arxiv:2611.03698','arxiv:2609.14858','arxiv:2511.10395']},
-  {id:'B4',family:'B',zh:'环境基准',en:'Environment benchmarks',x:378,y:419,maxH:176,seedIds:['arxiv:2611.02797','arxiv:2610.34386','arxiv:2608.31100']},
-  {id:'C1',family:'C',zh:'反思与经验',en:'Reflection & experience',x:729,y:171,maxH:176,seedIds:['arxiv:2601.03192','arxiv:2303.17651','arxiv:2303.11366']},
-  {id:'C2',family:'C',zh:'技能与程序',en:'Skills & programs',x:1008,y:171,maxH:176,seedIds:['arxiv:2602.02474','arxiv:2305.16291','arxiv:2006.08381']},
-  {id:'C3',family:'C',zh:'持续适应',en:'Persistent adaptation',x:729,y:381,maxH:176,seedIds:['arxiv:2604.20987','arxiv:2604.17091','arxiv:2604.09297','arxiv:2601.18226']},
-  {id:'C4',family:'C',zh:'技能编排',en:'Skill orchestration',x:1008,y:381,maxH:176,seedIds:['arxiv:2611.03178','arxiv:2611.01113','arxiv:2610.28380','arxiv:2609.22086']},
-  {id:'D1',family:'D',zh:'提示与图优化',en:'Prompts & graph search',x:1344,y:221,maxH:176,seedIds:['arxiv:2507.19457','arxiv:2410.10762','arxiv:2406.07496','arxiv:2310.03714']},
-  {id:'D2',family:'D',zh:'自修改控制',en:'Self-modifying control',x:1623,y:221,maxH:176,seedIds:['arxiv:2609.24972','arxiv:2511.13646','arxiv:2505.22954','arxiv:2504.15228']},
-  {id:'D3',family:'D',zh:'Harness 优化',en:'Harness optimization',x:1344,y:431,maxH:176,seedIds:['arxiv:2610.26770','arxiv:2606.05922','arxiv:2606.01770','arxiv:2604.25850']},
-  {id:'D4',family:'D',zh:'协作与路由',en:'Collaboration & routing',x:1623,y:431,maxH:176,seedIds:['arxiv:2610.22740','arxiv:2610.20431','arxiv:2610.14224','arxiv:2609.20519']},
-  {id:'E1',family:'E',zh:'奖励与评价器',en:'Rewards & judges',x:1344,y:703,maxH:176,seedIds:['arxiv:2605.08703','arxiv:2512.05145','arxiv:2401.10020','arxiv:2212.08073']},
-  {id:'E2',family:'E',zh:'检查与晋级',en:'Checks & promotion',x:1623,y:703,maxH:176,seedIds:['arxiv:2609.33180','arxiv:2609.15364','arxiv:2603.06333']},
-  {id:'E3',family:'E',zh:'训练与环境测量',en:'Training & environment tests',x:1344,y:913,maxH:176,seedIds:['arxiv:2609.33295','arxiv:2608.31111','arxiv:2607.25886','arxiv:2603.08640']},
-  {id:'E4',family:'E',zh:'Harness 测量',en:'Harness tests',x:1623,y:913,maxH:176,seedIds:['arxiv:2609.04280','arxiv:2609.01437']},
-  {id:'F1',family:'F',zh:'理论与边界',en:'Theory & boundaries',x:724,y:726,maxH:142,seedIds:['arxiv:2610.35193','arxiv:2609.36054','arxiv:2609.11873','arxiv:2607.07663','arxiv:cs/0309048']},
-  {id:'F2',family:'F',zh:'改进器搜索',en:'Improver search',x:1003,y:726,maxH:142,seedIds:['arxiv:2506.13131','arxiv:2408.08435','arxiv:2310.02304','arxiv:2309.16797']},
-  {id:'F3',family:'F',zh:'研究闭环',en:'Research loops',x:724,y:936,maxH:176,seedIds:['arxiv:2610.32026','arxiv:2609.26457','arxiv:2604.00830','arxiv:2603.19461']},
-  {id:'F4',family:'F',zh:'元改进系统',en:'Meta-improvement systems',x:1003,y:936,maxH:190,seedIds:['arxiv:2610.32253','arxiv:2610.18083','arxiv:2609.35561','arxiv:2609.06396','arxiv:2607.28568','recursive:flint']},
+  {id:'A1',family:'A',zh:'自训练与推理',en:'Self-training',x:104,y:684,maxH:128,seedIds:['arxiv:2401.01335','arxiv:2312.06585','arxiv:2308.08998','arxiv:2203.14465']},
+  {id:'A2',family:'A',zh:'权重与适应',en:'Weights & adaptation',x:383,y:684,maxH:128,seedIds:['arxiv:2609.30652','arxiv:2605.06130','arxiv:2506.10943','arxiv:2504.16084']},
+  {id:'A3',family:'A',zh:'推理边界',en:'Reasoning boundaries',x:104,y:894,maxH:156,seedIds:['arxiv:2510.04871','arxiv:2502.05171']},
+  {id:'A4',family:'A',zh:'训练协同',en:'Training coordination',x:383,y:894,maxH:156,seedIds:['arxiv:2610.25078','arxiv:2610.13025','arxiv:2610.12176','arxiv:2512.17102']},
+  {id:'B1',family:'B',zh:'自博弈与课程',en:'Self-play & curricula',x:99,y:209,maxH:128,seedIds:['arxiv:2012.02096','arxiv:1901.01753','arxiv:1712.01815']},
+  {id:'B2',family:'B',zh:'合成任务',en:'Task generation',x:378,y:209,maxH:128,seedIds:['arxiv:2511.16043','arxiv:2505.03335','arxiv:2212.10560']},
+  {id:'B3',family:'B',zh:'演化与模拟',en:'Evolution & simulation',x:99,y:419,maxH:156,seedIds:['arxiv:2611.03698','arxiv:2609.14858','arxiv:2511.10395']},
+  {id:'B4',family:'B',zh:'环境基准',en:'Environment benchmarks',x:378,y:419,maxH:156,seedIds:['arxiv:2611.02797','arxiv:2610.34386','arxiv:2608.31100']},
+  {id:'C1',family:'C',zh:'反思与经验',en:'Reflection & experience',x:729,y:171,maxH:128,seedIds:['arxiv:2601.03192','arxiv:2303.17651','arxiv:2303.11366']},
+  {id:'C2',family:'C',zh:'技能与程序',en:'Skills & programs',x:1008,y:171,maxH:128,seedIds:['arxiv:2602.02474','arxiv:2305.16291','arxiv:2006.08381']},
+  {id:'C3',family:'C',zh:'持续适应',en:'Persistent adaptation',x:729,y:381,maxH:156,seedIds:['arxiv:2604.20987','arxiv:2604.17091','arxiv:2604.09297','arxiv:2601.18226']},
+  {id:'C4',family:'C',zh:'技能编排',en:'Skill orchestration',x:1008,y:381,maxH:156,seedIds:['arxiv:2611.03178','arxiv:2611.01113','arxiv:2610.28380','arxiv:2609.22086']},
+  {id:'D1',family:'D',zh:'提示与图优化',en:'Prompts & graph search',x:1344,y:221,maxH:128,seedIds:['arxiv:2507.19457','arxiv:2410.10762','arxiv:2406.07496','arxiv:2310.03714']},
+  {id:'D2',family:'D',zh:'自修改控制',en:'Self-modifying control',x:1623,y:221,maxH:128,seedIds:['arxiv:2609.24972','arxiv:2511.13646','arxiv:2505.22954','arxiv:2504.15228']},
+  {id:'D3',family:'D',zh:'Harness 优化',en:'Harness optimization',x:1344,y:431,maxH:156,seedIds:['arxiv:2610.26770','arxiv:2606.05922','arxiv:2606.01770','arxiv:2604.25850']},
+  {id:'D4',family:'D',zh:'协作与路由',en:'Collaboration & routing',x:1623,y:431,maxH:156,seedIds:['arxiv:2610.22740','arxiv:2610.20431','arxiv:2610.14224','arxiv:2609.20519']},
+  {id:'E1',family:'E',zh:'奖励与评价器',en:'Rewards & judges',x:1344,y:703,maxH:128,seedIds:['arxiv:2605.08703','arxiv:2512.05145','arxiv:2401.10020','arxiv:2212.08073']},
+  {id:'E2',family:'E',zh:'检查与晋级',en:'Checks & promotion',x:1623,y:703,maxH:128,seedIds:['arxiv:2609.33180','arxiv:2609.15364','arxiv:2603.06333']},
+  {id:'E3',family:'E',zh:'训练与环境测量',en:'Training & environment tests',x:1344,y:913,maxH:156,seedIds:['arxiv:2609.33295','arxiv:2608.31111','arxiv:2607.25886','arxiv:2603.08640']},
+  {id:'E4',family:'E',zh:'Harness 测量',en:'Harness tests',x:1623,y:913,maxH:156,seedIds:['arxiv:2609.04280','arxiv:2609.01437']},
+  {id:'F1',family:'F',zh:'理论与边界',en:'Theory & boundaries',x:724,y:726,maxH:128,seedIds:['arxiv:2610.35193','arxiv:2609.36054','arxiv:2609.11873','arxiv:2607.07663','arxiv:cs/0309048']},
+  {id:'F2',family:'F',zh:'改进器搜索',en:'Improver search',x:1003,y:726,maxH:128,seedIds:['arxiv:2506.13131','arxiv:2408.08435','arxiv:2310.02304','arxiv:2309.16797']},
+  {id:'F3',family:'F',zh:'研究闭环',en:'Research loops',x:724,y:936,maxH:156,seedIds:['arxiv:2610.32026','arxiv:2609.26457','arxiv:2604.00830','arxiv:2603.19461']},
+  {id:'F4',family:'F',zh:'元改进系统',en:'Meta-improvement systems',x:1003,y:936,maxH:166,seedIds:['arxiv:2610.32253','arxiv:2610.18083','arxiv:2609.35561','arxiv:2609.06396','arxiv:2607.28568','recursive:flint']},
 ];
 const ROUTE_BY_ID=new Map(ROUTE_SPECS.map(spec=>[spec.id,spec]));
 const SEED_ROUTE=new Map(ROUTE_SPECS.flatMap(spec=>spec.seedIds.map(id=>[id,spec.id])));
@@ -123,8 +123,8 @@ export function renderGrowthTree(atlas){
       return b.date.localeCompare(a.date)||a.method.localeCompare(b.method);
     });
     const count=members.length;
-    const step=count<=1?31:Math.min(31,Math.max(22,Math.floor(spec.maxH/(count-1))));
-    const rectH=Math.min(31,Math.max(22,step));
+    const step=count<=1?31:Math.min(31,Math.max(20,Math.floor(spec.maxH/(count-1))));
+    const rectH=Math.min(31,Math.max(20,step));
     const color=FAMILY_COLORS[spec.family];
     members.forEach((record,position)=>{
       const idx=indexById.get(record.id);

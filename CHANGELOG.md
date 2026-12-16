@@ -2,6 +2,21 @@
 
 All notable dataset updates, architectural refactors and verification milestones in **RSI Atlas** are documented in this file.
 
+## [2026-12-16] — Frontier Methodology Update & Full Visual / UX Redesign
+
+### Research & Engineering Updates
+- Advanced public snapshot cutoff from `2026-12-14` to `2026-12-16` (`recent_window_start: 2025-12-16`).
+- Added **7 primary-source verified papers** (100 → **107** curated records; 30 → **37** directly verified arXiv records; 192 → **201** institutions):
+  - *MDL-Gate + RSI-Verifier* (`arxiv:2612.19209`), *RSI-Compass* (`arxiv:2612.18769`), *ErrorBook-RSI* (`arxiv:2612.16674`), *PESCO-RSI* (`arxiv:2612.11856`), *CoEvo-RSI (Long-Horizon)* (`arxiv:2612.06756`), *LoopEngine* (`arxiv:2612.06147`), and *WB-RSI* (`arxiv:2611.41697`).
+- Added **5 GitHub-API verified open-source repositories** (158 → **163** searchable entries):
+  - `Yanyin-Guo/EVoDSH`, `hypervolve-ai/rsi-compass`, `BofangJia/LoopEngine`, `Ytydt-Reuz/WB-RSI`, and `zampttt/rsi-recursion-audit`.
+
+### Visual Identity, Diagrams & GitHub Pages Refactor
+- **Iconic RSI Nested Double-Loop Cover (`pics/project-hero.svg`)**: Redesigned the repository banner to highlight the core essence of RSI at a glance—an inner Task Execution Loop ($S_t$) nested inside an outer Meta-Improvement Loop ($I_k$) with `L0 → L3` progression and live snapshot KPIs.
+- **Sharp, High-Signal Bilingual READMEs (`README.md` & `README.zh-CN.md`)**: Reorganized homepage narrative around an immediate one-sentence thesis, 4-path quick-start matrix, `L0–L3` + `A–F` core framework, December 2026 empirical frontier, engineering navigation, and consolidated evidence discipline.
+- **GitHub Pages (`index.html`) Information Architecture & Visual Overhaul**: Restored the Hero + Double-Loop schematic + KPI bar above the fold, unified dark/light theme synchronization across the Growth Tree and Method Fan (eliminating jarring bright-cream blocks on dark pages), upgraded typography/cards/charts, and redesigned the Live Loops Mechanism Theater.
+- **Elevated Architecture, Flow & Statistical Diagrams**: Upgraded all 6 family architecture SVGs, 6 family representative flow SVGs, standalone family viewers, survey coordinate maps, family bar chart, engineering ecosystem chart, and folding method fan with refined gradients, per-family palettes, edge pill badges, and cleaner visual hierarchy.
+
 ## [2026-12-14] — Autonomous Update, Data-Driven Refactor & Reusable Skill
 
 ### Research & Engineering Updates

@@ -6,7 +6,7 @@ authors:
   - alias: "hyfine"
 repository-code: "https://github.com/hyfine/rsi-atlas"
 url: "https://hyfine.github.io/rsi-atlas/"
-date-released: "2026-12-14"
+date-released: "2026-12-16"
 keywords:
   - recursive self-improvement
   - self-improving agents

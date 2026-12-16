@@ -1,1 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="490" viewBox="0 0 1440 490" role="img" aria-labelledby="title desc"><title id="title">RSI Atlas — beyond a better answer, a better improver</title><desc id="desc">Bilingual source-grounded research map, 100 curated records, six families and institution-aware timelines. Conceptual motion is not an experiment.</desc><defs><linearGradient id="background" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset="1" stop-color="#123335"/></linearGradient><radialGradient id="glow"><stop stop-color="#58d8c1" stop-opacity=".19"/><stop offset="1" stop-color="#58d8c1" stop-opacity="0"/></radialGradient><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#8ac4cc" stroke-opacity=".07"/></pattern></defs><style>@keyframes orbit{to{stroke-dashoffset:-96}}@keyframes pulse{50%{opacity:.55}}.orbit{animation:orbit 12s linear infinite}.pulse{animation:pulse 4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.orbit,.pulse{animation:none}}</style><rect width="1440" height="490" rx="26" fill="url(#background)"/><rect width="1440" height="490" rx="26" fill="url(#grid)"/><circle cx="1120" cy="230" r="290" fill="url(#glow)"/><g fill="none" stroke="#69d8c8"><circle cx="1130" cy="225" r="150" opacity=".25"/><circle class="orbit" cx="1130" cy="225" r="185" stroke-dasharray="7 17" opacity=".65"/><path d="M1075 193L1130 160L1185 193V257L1130 290L1075 257Z" fill="#122638"/><path d="M1050 179L1130 132L1210 179V272L1130 319L1050 272Z" opacity=".4"/></g><g font-family="system-ui,sans-serif"><text x="70" y="77" fill="#74dfca" font-size="16" letter-spacing="4">RESEARCH / SYSTEMS / EVIDENCE</text><text x="65" y="168" fill="#edf5ff" font-size="76" font-weight="750">RSI Atlas</text><text x="70" y="229" fill="#edf5ff" font-size="34">Beyond a better answer.</text><text x="70" y="277" fill="#74dfca" font-size="38" font-style="italic">A better improver.</text><text x="70" y="324" fill="#b9c9d9" font-size="20">Mechanisms, primary sources, persistent state — and the limits of evidence.</text><text x="1130" y="238" text-anchor="middle" fill="#edf5ff" font-size="34">RSI</text><text x="1130" y="43" text-anchor="middle" fill="#9eb8c9" font-size="13">CONCEPTUAL FEEDBACK / NOT A RUN</text><circle class="pulse" cx="1130" cy="61" r="4" fill="#74dfca"/><text x="1130" y="87" text-anchor="middle" fill="#b9c9d9" font-size="13">OBSERVE</text><circle class="pulse" cx="1310" cy="209" r="4" fill="#74dfca"/><text x="1310" y="235" text-anchor="middle" fill="#b9c9d9" font-size="13">PROPOSE</text><circle class="pulse" cx="1130" cy="370" r="4" fill="#74dfca"/><text x="1130" y="396" text-anchor="middle" fill="#b9c9d9" font-size="13">EVALUATE</text><circle class="pulse" cx="944" cy="209" r="4" fill="#74dfca"/><text x="944" y="235" text-anchor="middle" fill="#b9c9d9" font-size="13">RETAIN</text><path d="M70 357H1370" stroke="#2b485b"/><text x="70" y="408" fill="#edf5ff" font-size="30" font-weight="650">100</text><text x="70" y="440" fill="#9eb8c9" font-size="13" letter-spacing="1">CURATED RECORDS</text><text x="407" y="408" fill="#edf5ff" font-size="30" font-weight="650">66</text><text x="407" y="440" fill="#9eb8c9" font-size="13" letter-spacing="1">DATED IN LAST 12 MONTHS</text><text x="744" y="408" fill="#edf5ff" font-size="30" font-weight="650">99</text><text x="744" y="440" fill="#9eb8c9" font-size="13" letter-spacing="1">PRIMARY-ATTRIBUTED RECORDS</text><text x="1081" y="408" fill="#edf5ff" font-size="30" font-weight="650">2026-12-14</text><text x="1081" y="440" fill="#9eb8c9" font-size="13" letter-spacing="1">PUBLIC SNAPSHOT</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="540" viewBox="0 0 1440 540" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">RSI Atlas — Beyond a better answer, a better improver</title>
+<desc id="hero-desc">Source-grounded research and open-source engineering atlas of recursive self-improvement: inner task loop nested inside an outer meta-improvement loop, 107 curated papers, 163 open-source repositories, and 201 verified institutions as of 2026-12-16.</desc>
+<defs>
+  <linearGradient id="h-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#060c18"/>
+    <stop offset="55%" stop-color="#0b1728"/>
+    <stop offset="100%" stop-color="#0d2630"/>
+  </linearGradient>
+  <radialGradient id="h-glow-teal" cx="76%" cy="42%" r="36%">
+    <stop offset="0%" stop-color="#5eead4" stop-opacity=".22"/>
+    <stop offset="60%" stop-color="#2dd4bf" stop-opacity=".06"/>
+    <stop offset="100%" stop-color="#060c18" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="h-glow-gold" cx="84%" cy="22%" r="28%">
+    <stop offset="0%" stop-color="#f4c26b" stop-opacity=".16"/>
+    <stop offset="100%" stop-color="#060c18" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="h-title-grad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#6ff2db"/>
+    <stop offset="100%" stop-color="#7dd3fc"/>
+  </linearGradient>
+  <linearGradient id="h-outer-ring" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f6c76d"/>
+    <stop offset="50%" stop-color="#5eead4"/>
+    <stop offset="100%" stop-color="#7dd3fc"/>
+  </linearGradient>
+  <linearGradient id="h-card" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#122338" stop-opacity=".92"/>
+    <stop offset="100%" stop-color="#0c1828" stop-opacity=".92"/>
+  </linearGradient>
+  <pattern id="h-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#7dd3fc" fill-opacity=".12"/>
+  </pattern>
+  <marker id="h-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1L9 5L0 9z" fill="#f4c26b"/>
+  </marker>
+  <marker id="h-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1L9 5L0 9z" fill="#5eead4"/>
+  </marker>
+</defs>
+<style>
+  @keyframes outerSpin{to{stroke-dashoffset:-144}}
+  @keyframes innerSpin{to{stroke-dashoffset:96}}
+  @keyframes corePulse{50%{opacity:.55}}
+  .outer-orbit{animation:outerSpin 18s linear infinite}
+  .inner-orbit{animation:innerSpin 11s linear infinite}
+  .core-pulse{animation:corePulse 3.6s ease-in-out infinite}
+  @media(prefers-reduced-motion:reduce){.outer-orbit,.inner-orbit,.core-pulse{animation:none}}
+</style>
+<rect width="1440" height="540" rx="28" fill="url(#h-bg)"/>
+<rect width="1440" height="540" rx="28" fill="url(#h-dots)"/>
+<rect width="1440" height="540" rx="28" fill="url(#h-glow-teal)"/>
+<rect width="1440" height="540" rx="28" fill="url(#h-glow-gold)"/>
+<rect x="1.5" y="1.5" width="1437" height="537" rx="26.5" fill="none" stroke="#243c56"/>
+
+<!-- Left Editorial Column -->
+<g font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+  <rect x="64" y="46" width="386" height="30" rx="15" fill="#102935" stroke="#29646b"/>
+  <circle cx="82" cy="61" r="4" fill="#5eead4" class="core-pulse"/>
+  <text x="96" y="65" fill="#7be8d6" font-size="11.5" font-weight="650" letter-spacing="1.6">PRIMARY-SOURCE RESEARCH &amp; SYSTEMS ATLAS</text>
+
+  <text x="62" y="152" fill="#f4f8fd" font-size="74" font-weight="800" letter-spacing="-2">RSI Atlas</text>
+  <text x="66" y="206" fill="#e6effa" font-size="33" font-weight="600" letter-spacing="-0.6">Beyond a better answer.</text>
+  <text x="66" y="254" fill="url(#h-title-grad)" font-size="37" font-family="Georgia,'Times New Roman',serif" font-style="italic">A better improver.</text>
+  <text x="66" y="298" fill="#a8bed4" font-size="17.5">Inner loop solves tasks. Outer loop rewrites weights, memory, harnesses &amp; the improver itself.</text>
+
+  <!-- L0 -> L3 Progression Pills -->
+  <g transform="translate(66 322)">
+    <rect x="0" y="0" width="128" height="34" rx="9" fill="#101f33" stroke="#28405a"/>
+    <text x="14" y="21" fill="#89a4be" font-size="12" font-weight="650">L0 · Output</text>
+    <path d="M134 17H154" stroke="#476682" stroke-width="1.5" marker-end="url(#h-arrow-teal)"/>
+    <rect x="160" y="0" width="154" height="34" rx="9" fill="#112738" stroke="#2c5968"/>
+    <text x="174" y="21" fill="#9ddce8" font-size="12" font-weight="650">L1 · Persistent State</text>
+    <path d="M320 17H340" stroke="#5eead4" stroke-width="1.5" marker-end="url(#h-arrow-teal)"/>
+    <rect x="346" y="0" width="150" height="34" rx="9" fill="#123039" stroke="#368080"/>
+    <text x="360" y="21" fill="#72ebd7" font-size="12" font-weight="650">L2 · Feedback Reuse</text>
+    <path d="M502 17H522" stroke="#f4c26b" stroke-width="1.5" marker-end="url(#h-arrow-gold)"/>
+    <rect x="528" y="0" width="156" height="34" rx="9" fill="#2a2417" stroke="#b98a3b"/>
+    <text x="542" y="21" fill="#f7cb78" font-size="12" font-weight="700">L3 · Meta-Improver</text>
+  </g>
+</g>
+
+<!-- Right Nested Double-Loop RSI Schematic -->
+<g transform="translate(1110 218)" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+  <text x="0" y="-176" text-anchor="middle" fill="#8aa4bd" font-size="10.5" letter-spacing="1.6">NESTED DOUBLE-LOOP RECURSION · CONCEPTUAL</text>
+
+  <!-- Outer Meta-Improvement Ring (I_k) -->
+  <circle r="154" fill="none" stroke="#f4c26b" stroke-opacity=".22" stroke-width="1.5"/>
+  <circle class="outer-orbit" r="154" fill="none" stroke="url(#h-outer-ring)" stroke-width="2.6" stroke-dasharray="18 18" stroke-linecap="round"/>
+
+  <!-- Inner Task Execution Ring (S_t) -->
+  <circle r="96" fill="#0c1c2e" fill-opacity=".65" stroke="#5eead4" stroke-opacity=".38" stroke-width="1.4"/>
+  <circle class="inner-orbit" r="96" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-dasharray="10 14" stroke-linecap="round"/>
+
+  <!-- Cross-ring coupling arrows (S_t <-> I_k) -->
+  <path d="M0 -96V-132" stroke="#f4c26b" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#h-arrow-gold)"/>
+  <path d="M0 132V98" stroke="#5eead4" stroke-width="1.8" marker-end="url(#h-arrow-teal)"/>
+
+  <!-- Core Hexagon -->
+  <path d="M0 -54L47 -27V27L0 54L-47 27V-27Z" fill="#0f2338" stroke="#5eead4" stroke-width="1.8"/>
+  <path d="M0 -42L36 -21V21L0 42L-36 21V-21Z" fill="#132c44" stroke="#2c516b" stroke-width="1"/>
+  <text x="0" y="-3" text-anchor="middle" fill="#f4f8fd" font-family="system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="1.5">RSI</text>
+  <text x="0" y="18" text-anchor="middle" fill="#7debd9" font-size="10.5">Sₜ ⇄ Iₖ</text>
+
+  <!-- Inner Loop Labels -->
+  <text x="0" y="-66" text-anchor="middle" fill="#7be8d6" font-size="9" letter-spacing=".9">INNER · TASK Sₜ</text>
+  <text x="0" y="74" text-anchor="middle" fill="#7be8d6" font-size="9" letter-spacing=".8">EXECUTE → VERIFY</text>
+
+  <!-- 4 Outer Meta-Loop Nodes -->
+  <g transform="translate(0 -154)">
+    <rect x="-78" y="-15" width="156" height="30" rx="15" fill="#122338" stroke="#f4c26b" stroke-width="1.3"/>
+    <circle cx="-62" cy="0" r="3.5" fill="#f4c26b" class="core-pulse"/>
+    <text x="6" y="4" text-anchor="middle" fill="#f6d28b" font-size="10.5" font-weight="650">01 OBSERVE TRACE</text>
+  </g>
+  <g transform="translate(154 0)">
+    <rect x="-70" y="-15" width="140" height="30" rx="15" fill="#122338" stroke="#5eead4" stroke-width="1.3"/>
+    <circle cx="-54" cy="0" r="3.5" fill="#5eead4" class="core-pulse"/>
+    <text x="6" y="4" text-anchor="middle" fill="#8df0df" font-size="10.5" font-weight="650">02 PROPOSE EDIT</text>
+  </g>
+  <g transform="translate(0 154)">
+    <rect x="-82" y="-15" width="164" height="30" rx="15" fill="#122338" stroke="#7dd3fc" stroke-width="1.3"/>
+    <circle cx="-66" cy="0" r="3.5" fill="#7dd3fc" class="core-pulse"/>
+    <text x="6" y="4" text-anchor="middle" fill="#b4e3fe" font-size="10.5" font-weight="650">03 GATE &amp; RETAIN</text>
+  </g>
+  <g transform="translate(-154 0)">
+    <rect x="-80" y="-15" width="160" height="30" rx="15" fill="#231f16" stroke="#f4c26b" stroke-width="1.5"/>
+    <circle cx="-64" cy="0" r="3.5" fill="#f4c26b" class="core-pulse"/>
+    <text x="6" y="4" text-anchor="middle" fill="#f8d285" font-size="10.5" font-weight="700">04 INHERIT Iₖ₊₁</text>
+  </g>
+</g>
+
+<!-- Bottom 4-Column KPI Strip -->
+<g font-family="system-ui,-apple-system,sans-serif">
+  <g transform="translate(64 404)"><rect width="310" height="96" rx="14" fill="url(#h-card)" stroke="#233b54"/><rect x="18" y="0" width="56" height="3" rx="1.5" fill="#5eead4"/><text x="20" y="42" fill="#f4f8fd" font-size="31" font-weight="750">107</text><text x="20" y="64" fill="#9fb7cd" font-size="11" font-weight="650" letter-spacing="1">CURATED PAPERS &amp; RELEASES</text><text x="20" y="83" fill="#6f8ba4" font-size="11.5">73 in last 12 months</text></g><g transform="translate(398 404)"><rect width="310" height="96" rx="14" fill="url(#h-card)" stroke="#233b54"/><rect x="18" y="0" width="56" height="3" rx="1.5" fill="#7dd3fc"/><text x="20" y="42" fill="#f4f8fd" font-size="31" font-weight="750">163</text><text x="20" y="64" fill="#9fb7cd" font-size="11" font-weight="650" letter-spacing="1">OPEN-SOURCE REPOSITORIES</text><text x="20" y="83" fill="#6f8ba4" font-size="11.5">10 categories · searchable</text></g><g transform="translate(732 404)"><rect width="310" height="96" rx="14" fill="url(#h-card)" stroke="#233b54"/><rect x="18" y="0" width="56" height="3" rx="1.5" fill="#f4c26b"/><text x="20" y="42" fill="#f4f8fd" font-size="31" font-weight="750">201</text><text x="20" y="64" fill="#9fb7cd" font-size="11" font-weight="650" letter-spacing="1">PRIMARY INSTITUTIONS</text><text x="20" y="83" fill="#6f8ba4" font-size="11.5">106 attributed records</text></g><g transform="translate(1066 404)"><rect width="310" height="96" rx="14" fill="url(#h-card)" stroke="#233b54"/><rect x="18" y="0" width="56" height="3" rx="1.5" fill="#a5b4fc"/><text x="20" y="42" fill="#f4f8fd" font-size="31" font-weight="750">2026-12-16</text><text x="20" y="64" fill="#9fb7cd" font-size="11" font-weight="650" letter-spacing="1">VERIFIED SNAPSHOT</text><text x="20" y="83" fill="#6f8ba4" font-size="11.5">Offline-reproducible build</text></g>
+</g>
+</svg>

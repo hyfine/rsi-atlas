@@ -1,12 +1,54 @@
 {
-  "checked_on": "2026-12-14",
-  "window_start": "2025-12-14",
-  "cutoff": "2026-12-14",
+  "checked_on": "2026-12-16",
+  "window_start": "2025-12-16",
+  "cutoff": "2026-12-16",
   "scope": "selected_primary_sources_not_exhaustive",
   "verification_method": "direct_arxiv_abstract_and_submission_history; selected_method_sections",
-  "latest_verified_first_submission": "2026-12-09",
+  "latest_verified_first_submission": "2026-12-11",
   "independent_experiments_reproduced": false,
   "papers": [
+    {
+      "id": "arxiv:2612.19209",
+      "date": "2026-12-11",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.18769",
+      "date": "2026-12-11",
+      "version": "v1",
+      "level": "date_abstract_and_publisher_check"
+    },
+    {
+      "id": "arxiv:2612.16674",
+      "date": "2026-12-10",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.11856",
+      "date": "2026-12-07",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.06756",
+      "date": "2026-12-04",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.06147",
+      "date": "2026-12-03",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2611.41697",
+      "date": "2026-11-30",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
     {
       "id": "arxiv:2612.14864",
       "date": "2026-12-09",
@@ -201,6 +243,7 @@
     "Searches for 2026-10-24 through 2026-11-05 did not establish any later first submission than 2026-11-02.",
     "Failure to discover later papers is not evidence that no such papers exist.",
     "Inherited full-text reading notes retain their original scope and are not counted as new full-text reviews.",
-    "Autonomous update on 2026-12-14 verified 12 additional arXiv papers (first submissions from 2026-10-12 through 2026-12-09) directly via arXiv submission histories and HTML/PDF first-page headers."
+    "Autonomous update on 2026-12-14 verified 12 additional arXiv papers (first submissions from 2026-10-12 through 2026-12-09) directly via arXiv submission histories and HTML/PDF first-page headers.",
+    "Autonomous update on 2026-12-16 verified 7 additional arXiv papers (first submissions from 2026-11-30 through 2026-12-11) covering statistical gating, regression control, evaluation suites, long-horizon co-evolution, and embodied RSI."
   ]
 }

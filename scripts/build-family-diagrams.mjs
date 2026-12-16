@@ -7,8 +7,18 @@ export const root=fileURLToPath(new URL('../',import.meta.url));
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
 const xml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
 const markdown=value=>String(value).replaceAll('|','\\|').replace(/[\r\n]+/g,' ');
+const FAMILY_PALETTE={
+  a:{accent:'#5eead4',soft:'#0f2e33',glow:'#2dd4bf'},
+  b:{accent:'#6ee7b7',soft:'#102d28',glow:'#34d399'},
+  c:{accent:'#7dd3fc',soft:'#10273b',glow:'#38bdf8'},
+  d:{accent:'#f4b678',soft:'#2e2217',glow:'#fb923c'},
+  e:{accent:'#d8b4fe',soft:'#251b36',glow:'#c084fc'},
+  f:{accent:'#fcd34d',soft:'#2c2514',glow:'#f59e0b'},
+};
 function architectureSVG(family){
+  const palette=FAMILY_PALETTE[family.id]??FAMILY_PALETTE.a;
   const marker=`architecture-arrow-${family.id}`;
+  const goldMarker=`architecture-arrow-gold-${family.id}`;
   const map=new Map(family.nodes.map(node=>[node.id,node]));
   const port=(node,side)=>{
     const[x,y,w,h]=node.box;
@@ -24,44 +34,103 @@ function architectureSVG(family){
     let label='';
     if(edge.label){
       assert.ok(edge.at?.length===2,`Missing family edge label position ${family.id}`);
-      const [x,y]=edge.at,width=Array.from(edge.label).reduce((n,c)=>n+(/[^\x00-\x7F]/.test(c)?13:7),14);
-      label=`<g class="edge-caption"><rect x="${x-width/2}" y="${y-15}" width="${width}" height="22" rx="5"/><text class="edge-label" x="${x}" y="${y}" text-anchor="middle">${xml(edge.label)}</text></g>`;
+      const [x,y]=edge.at,width=Array.from(edge.label).reduce((n,c)=>n+(/[^\x00-\x7F]/.test(c)?13:7),16);
+      label=`<g class="edge-caption"><rect x="${x-width/2}" y="${y-15}" width="${width}" height="22" rx="11"/><text class="edge-label" x="${x}" y="${y}" text-anchor="middle">${xml(edge.label)}</text></g>`;
     }
-    return `<path class="edge${edge.optional?' advice':''}" data-from="${edge.from}" data-to="${edge.to}" d="${pathData}" marker-end="url(#${marker})"/>${label}`;
+    return `<path class="edge${edge.optional?' advice':''}" data-from="${edge.from}" data-to="${edge.to}" d="${pathData}" marker-end="url(#${edge.optional?goldMarker:marker})"/>${label}`;
   }).join('');
   const nodes=family.nodes.map((node,index)=>{
     const [x,y,w,h]=node.box;
     let shape=`<rect class="node ${node.type}" x="${x}" y="${y}" width="${w}" height="${h}" rx="15"/>`;
+    let accentBar=node.shape==='database'||node.shape==='gate'||node.shape==='stack'?'':`<rect class="node-rim ${node.type}" x="${x+16}" y="${y+1}" width="${Math.min(54,Math.max(28,w*0.24))}" height="3" rx="1.5"/>`;
     if(node.shape==='database')shape=`<path class="node ${node.type}" d="M${x} ${y+17}C${x} ${y-4} ${x+w} ${y-4} ${x+w} ${y+17}V${y+h-17}C${x+w} ${y+h+4} ${x} ${y+h+4} ${x} ${y+h-17}Z"/><ellipse class="database-cap" cx="${x+w/2}" cy="${y+17}" rx="${w/2}" ry="16"/>`;
     if(node.shape==='gate')shape=`<path class="node ${node.type}" d="M${x+24} ${y}H${x+w-24}L${x+w} ${y+h/2}L${x+w-24} ${y+h}H${x+24}L${x} ${y+h/2}Z"/>`;
     const labelY=y+(h<=80?27:node.shape==='database'?48:33),detailY=labelY+27;
     const detail=node.detail.map((line,i)=>`<text class="node-detail" x="${x+w/2}" y="${detailY+i*22}" text-anchor="middle">${xml(line)}</text>`).join('');
-    const stack=node.shape==='stack'?`<path class="stack-mark" d="M${x+14} ${y+14}H${x+38}M${x+14} ${y+20}H${x+38}M${x+14} ${y+26}H${x+38}"/>`:'';
-    return `<g class="architecture-node" data-node="${index}" data-component="${node.id}">${shape}${stack}<text class="node-label" x="${x+w/2}" y="${labelY}" text-anchor="middle">${xml(node.label)}</text>${detail}</g>`;
+    const stack=node.shape==='stack'?`<path class="stack-mark" d="M${x+14} ${y+14}H${x+36}M${x+14} ${y+20}H${x+36}M${x+14} ${y+26}H${x+36}"/>`:'';
+    return `<g class="architecture-node" data-node="${index}" data-component="${node.id}">${shape}${accentBar}${stack}<text class="node-label" x="${x+w/2}" y="${labelY}" text-anchor="middle">${xml(node.label)}</text>${detail}</g>`;
   }).join('');
   const regions=family.diagram.regions.map(region=>{const[x,y,w,h]=region.box;return `<g class="architecture-region"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20"/><text x="${x+16}" y="${y+23}">${xml(region.label)}</text></g>`;}).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" data-topology="${family.diagram.kind}" role="img" aria-labelledby="architecture-title-${family.id} architecture-desc-${family.id}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" data-topology="${family.diagram.kind}" role="img" aria-labelledby="architecture-title-${family.id} architecture-desc-${family.id}">
 <title id="architecture-title-${family.id}">${family.code} 家族：${xml(family.title)}整体思想架构</title>
 <desc id="architecture-desc-${family.id}">本文原创分类架构，不是某篇论文原图。${xml(family.idea)} ${xml(family.distinction)}</desc>
-<style>.node{fill:var(--node,#152b43);stroke:var(--line,#43647f);stroke-width:1.6}.state,.candidate{stroke:var(--accent,#69d8c8);stroke-width:2.5}.gate{stroke:var(--gold,#ffd08a)}.edge{fill:none;stroke:var(--accent,#69d8c8);stroke-width:2}.advice{stroke:var(--gold,#ffd08a);stroke-dasharray:6 4}.node-label{fill:var(--text,#edf5ff);font:20px system-ui,sans-serif;font-weight:650}.node-detail{fill:var(--muted,#b8cadb);font:14px system-ui,sans-serif}.edge-label{fill:var(--muted,#b8cadb);font:13px system-ui,sans-serif}.edge-caption rect{fill:var(--bg,#0b1727)}.selected .node{stroke:var(--focus,#fff);stroke-width:3.5}.database-cap{fill:none;stroke:var(--accent,#69d8c8);stroke-width:1.5}.stack-mark{stroke:var(--accent,#69d8c8);stroke-width:2}.architecture-region rect{fill:var(--panel,#102238);fill-opacity:.6;stroke:var(--line,#43647f);stroke-dasharray:5 6}.architecture-region text{fill:var(--muted,#b8cadb);font:14px system-ui,sans-serif}</style>
-<rect width="1200" height="900" rx="20" fill="var(--bg,#0b1727)"/>
-<defs><marker id="${marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent,#69d8c8)"/></marker></defs>
-<text x="600" y="39" text-anchor="middle" fill="var(--text,#edf5ff)" font-family="system-ui,sans-serif" font-size="26" font-weight="700">${family.code} · ${xml(family.archetype)}</text>
-<text x="600" y="69" text-anchor="middle" fill="var(--muted,#b8cadb)" font-family="system-ui,sans-serif" font-size="14">${xml(family.diagram.caption)}</text>
+<style>
+  .node{fill:url(#node-grad-${family.id});stroke:var(--line,#33506c);stroke-width:1.5;filter:url(#node-shadow-${family.id})}
+  .state,.candidate{fill:url(#state-grad-${family.id});stroke:${palette.accent};stroke-width:2.3}
+  .gate{fill:url(#gate-grad-${family.id});stroke:var(--gold,#f6c86e);stroke-width:2.1}
+  .node-rim{fill:#456888;opacity:.75}.node-rim.state,.node-rim.candidate{fill:${palette.accent};opacity:1}
+  .edge{fill:none;stroke:${palette.accent};stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .advice{stroke:var(--gold,#f6c86e);stroke-dasharray:6 4;stroke-width:1.9}
+  .node-label{fill:var(--text,#f1f6fc);font:19.5px system-ui,-apple-system,'PingFang SC',sans-serif;font-weight:680}
+  .node-detail{fill:var(--muted,#a7bdd1);font:13.5px system-ui,-apple-system,'PingFang SC',sans-serif}
+  .edge-label{fill:var(--text,#d8e6f4);font:12px system-ui,-apple-system,'PingFang SC',sans-serif;font-weight:500}
+  .edge-caption rect{fill:var(--bg,#0a1525);stroke:var(--line,#2c455f);stroke-width:1}
+  .selected .node{stroke:var(--focus,#ffffff);stroke-width:3.4}
+  .database-cap{fill:none;stroke:${palette.accent};stroke-width:1.5}
+  .stack-mark{stroke:${palette.accent};stroke-width:2;stroke-linecap:round}
+  .architecture-region rect{fill:var(--panel,#0d1c30);fill-opacity:.72;stroke:var(--line,#2e4964);stroke-width:1.3;stroke-dasharray:6 6}
+  .architecture-region text{fill:${palette.accent};font:13.5px system-ui,-apple-system,'PingFang SC',sans-serif;font-weight:600}
+</style>
+<defs>
+  <linearGradient id="bg-grad-${family.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="glow-${family.id}" cx="50%" cy="22%" r="60%"><stop offset="0%" stop-color="${palette.glow}" stop-opacity=".14"/><stop offset="100%" stop-color="${palette.glow}" stop-opacity="0"/></radialGradient>
+  <pattern id="dots-${family.id}" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="node-grad-${family.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <linearGradient id="state-grad-${family.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${palette.soft}"/><stop offset="100%" stop-color="#0f1f34"/></linearGradient>
+  <linearGradient id="gate-grad-${family.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#272116"/><stop offset="100%" stop-color="#141e2e"/></linearGradient>
+  <filter id="node-shadow-${family.id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#020812" flood-opacity=".35"/></filter>
+  <marker id="${marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="${palette.accent}"/></marker>
+  <marker id="${goldMarker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f6c86e"/></marker>
+</defs>
+<rect width="1200" height="900" rx="22" fill="url(#bg-grad-${family.id})"/>
+<rect width="1200" height="900" rx="22" fill="url(#dots-${family.id})"/>
+<rect width="1200" height="900" rx="22" fill="url(#glow-${family.id})"/>
+<rect x="1" y="1" width="1198" height="898" rx="21" fill="none" stroke="#22374f"/>
+<text x="600" y="40" text-anchor="middle" fill="var(--text,#f1f6fc)" font-family="system-ui,-apple-system,'PingFang SC',sans-serif" font-size="26" font-weight="750">${family.code} · ${xml(family.archetype)}</text>
+<text x="600" y="69" text-anchor="middle" fill="var(--muted,#a1b7cc)" font-family="system-ui,-apple-system,'PingFang SC',sans-serif" font-size="14">${xml(family.diagram.caption)}</text>
 ${regions}
 ${edges}
 ${nodes}
-<rect x="30" y="790" width="1140" height="86" rx="14" fill="var(--panel,#102238)" stroke="var(--line,#43647f)"/>
-<text x="52" y="817" fill="var(--text,#edf5ff)" font-family="system-ui,sans-serif" font-size="14">持久对象：${xml(family.persistent)}</text>
-<text x="52" y="844" fill="var(--muted,#b8cadb)" font-family="system-ui,sans-serif" font-size="13">${xml(family.boundary)}</text>
-<text x="600" y="895" text-anchor="middle" fill="var(--muted,#b8cadb)" font-family="system-ui,sans-serif" font-size="12">原创家族架构，不是某篇论文原图；虚线表示可选更新或建议审计，不保证所有方法实现。</text>
+<rect x="30" y="790" width="1140" height="86" rx="14" fill="var(--panel,#0d1b2d)" stroke="#263e58"/>
+<rect x="30" y="804" width="4" height="58" rx="2" fill="${palette.accent}"/>
+<text x="52" y="819" fill="var(--text,#f1f6fc)" font-family="system-ui,-apple-system,'PingFang SC',sans-serif" font-size="14" font-weight="600">持久对象：${xml(family.persistent)}</text>
+<text x="52" y="846" fill="var(--muted,#9db4c9)" font-family="system-ui,-apple-system,'PingFang SC',sans-serif" font-size="13">${xml(family.boundary)}</text>
+<text x="600" y="894" text-anchor="middle" fill="#7c96ad" font-family="system-ui,-apple-system,'PingFang SC',sans-serif" font-size="12">原创家族架构，不是某篇论文原图；实线为主闭环，金色虚线表示可选更新或独立审计闸门。</text>
 </svg>\n`;
 }
 
 function flowSVG(family,scene){
-  const coordinates=[[150,130],[460,130],[770,130],[770,300],[460,300],[150,300]];
-  const lines=['M265 130H345','M575 130H655','M770 175V255','M655 300H575','M345 300H265'];
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-labelledby="flow-title-${family.id}"><title id="flow-title-${family.id}">${family.code} 家族代表流程：${xml(scene.title)}</title><rect width="920" height="480" rx="20" fill="#101c2d"/><defs><marker id="flow-arrow-${family.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#63d4ca"/></marker></defs><text x="460" y="42" text-anchor="middle" fill="#edf5ff" font-family="system-ui,sans-serif" font-size="25">${xml(scene.title)}</text><text x="460" y="71" text-anchor="middle" fill="#b0c1d5" font-family="system-ui,sans-serif" font-size="14">代表方法或分析性协议，不代替家族整体架构；不是所有论文共同算法。</text>${lines.map(d=>`<path d="${d}" fill="none" stroke="#63d4ca" stroke-width="2" marker-end="url(#flow-arrow-${family.id})"/>`).join('')}<path d="M35 300H14V130H35" fill="none" stroke="#ffcb78" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#flow-arrow-${family.id})"/>${scene.steps.map((step,index)=>{const[x,y]=coordinates[index];return `<g data-step="${index}"><rect x="${x-115}" y="${y-45}" width="230" height="90" rx="14" fill="#17283e" stroke="#36516c"/><text x="${x}" y="${y-12}" text-anchor="middle" fill="#63d4ca" font-family="system-ui,sans-serif" font-size="13">STEP ${index+1}</text><text x="${x}" y="${y+20}" text-anchor="middle" fill="#edf5ff" font-family="system-ui,sans-serif" font-size="18">${xml(step.label)}</text></g>`;}).join('')}<text x="460" y="395" text-anchor="middle" fill="#b0c1d5" font-family="system-ui,sans-serif" font-size="15">变化：${xml(scene.object)}</text><text x="460" y="426" text-anchor="middle" fill="#ffcb78" font-family="system-ui,sans-serif" font-size="14">具体冻结边界、反馈局限与所读版本见 HTML。</text><text x="460" y="454" text-anchor="middle" fill="#b0c1d5" font-family="system-ui,sans-serif" font-size="13">虚线表示回流可能，不保证每轮改善，不是实验轨迹。</text></svg>\n`;
+  const palette=FAMILY_PALETTE[family.id]??FAMILY_PALETTE.a;
+  const coordinates=[[155,134],[460,134],[765,134],[765,286],[460,286],[155,286]];
+  const lines=['M270 134H343','M575 134H648','M765 180V238','M650 286H577','M345 286H272'];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480" role="img" aria-labelledby="flow-title-${family.id}">
+<title id="flow-title-${family.id}">${family.code} 家族代表流程：${xml(scene.title)}</title>
+<defs>
+  <linearGradient id="f-bg-${family.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="f-glow-${family.id}" cx="50%" cy="38%" r="55%"><stop offset="0%" stop-color="${palette.glow}" stop-opacity=".14"/><stop offset="100%" stop-color="${palette.glow}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="f-card-${family.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="flow-arrow-${family.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="${palette.accent}"/></marker>
+  <marker id="flow-gold-${family.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f6c86e"/></marker>
+</defs>
+<rect width="920" height="480" rx="22" fill="url(#f-bg-${family.id})"/>
+<rect width="920" height="480" rx="22" fill="url(#f-glow-${family.id})"/>
+<rect x="1" y="1" width="918" height="478" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="460" y="42" text-anchor="middle" fill="#f1f6fc" font-size="24" font-weight="750">${xml(scene.title)}</text>
+  <text x="460" y="68" text-anchor="middle" fill="#99b2c8" font-size="13.5">代表方法或分析性协议，不代替家族整体架构；虚线回流表示跨轮继承可能，非实验实跑轨迹。</text>
+  ${lines.map(d=>`<path d="${d}" fill="none" stroke="${palette.accent}" stroke-width="2.2" stroke-linecap="round" marker-end="url(#flow-arrow-${family.id})"/>`).join('')}
+  <path d="M40 286H18Q12 286 12 280V140Q12 134 18 134H38" fill="none" stroke="#f6c86e" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#flow-gold-${family.id})"/>
+  ${scene.steps.map((step,index)=>{
+    const[x,y]=coordinates[index];
+    return `<g data-step="${index}"><rect x="${x-115}" y="${y-44}" width="230" height="88" rx="14" fill="url(#f-card-${family.id})" stroke="#2a4562" stroke-width="1.5"/><rect x="${x-100}" y="${y-44}" width="44" height="3" rx="1.5" fill="${palette.accent}"/><rect x="${x-36}" y="${y-32}" width="72" height="20" rx="10" fill="${palette.accent}" fill-opacity=".14"/><text x="${x}" y="${y-18}" text-anchor="middle" fill="${palette.accent}" font-size="11" font-weight="700" letter-spacing=".8">STEP 0${index+1}</text><text x="${x}" y="${y+18}" text-anchor="middle" fill="#f1f6fc" font-size="16.5" font-weight="600">${xml(step.label)}</text></g>`;
+  }).join('')}
+  <rect x="40" y="358" width="840" height="66" rx="12" fill="#0d1b2d" stroke="#243c56"/>
+  <rect x="40" y="370" width="4" height="42" rx="2" fill="${palette.accent}"/>
+  <text x="58" y="386" fill="#f1f6fc" font-size="14" font-weight="600">可变持久对象：${xml(scene.object)}</text>
+  <text x="58" y="411" fill="#f6c86e" font-size="13">冻结边界：${xml(scene.fixed)}</text>
+  <text x="460" y="454" text-anchor="middle" fill="#7c96ad" font-size="12">点击 HTML 交互版查看每步原文边界、反馈假设与所读版本；回流不自动保证每轮正向提升。</text>
+</g>
+</svg>\n`;
 }
 
 function guide(families,prefix,figureGuide){

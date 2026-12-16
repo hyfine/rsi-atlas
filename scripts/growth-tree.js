@@ -54,10 +54,11 @@ function grtCreateController(shell) {
     durationMs: 14500,
     transform: { x: 0, y: 0, scale: 1 },
     visibleMethodCount: 0,
-    theme: 'paper',
+    theme: document.documentElement.dataset.theme === 'light' ? 'paper' : 'night',
     reducedMotion: reduced.matches,
     activated: false
   };
+  shell.classList.toggle('grt-night', state.theme === 'night');
   window.rsiTreeState = state;
   window.rsiTree = { state };
   let raf = 0, previous = 0, drag = null, dragged = false, selectedId = null;
@@ -323,6 +324,11 @@ function grtCreateController(shell) {
   transform(); paint();
   const controller = {
     shell, translate, stop: () => pause(), finish, play, pause,
+    syncTheme(mode) {
+      state.theme = mode === 'light' ? 'paper' : 'night';
+      shell.classList.toggle('grt-night', state.theme === 'night');
+      ui();
+    },
     activate() {
       if (state.activated || document.hidden || !stage.getClientRects().length) return;
       state.activated = true;
