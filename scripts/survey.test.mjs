@@ -71,6 +71,10 @@ test('real Chrome: survey is discoverable, bilingual, responsive and implementat
   }
   await evaluate(`location.hash='implementations'`);
   await waitFor(`!document.getElementById('implementations').hidden`);
+  assert.equal(await evaluate(`document.querySelectorAll('#methodology-grid [data-methodology]').length`),10);
+  await evaluate(`document.querySelector('[data-mdd-toggle="evo2"][data-mdd-mode="flow"]').click()`);
+  assert.ok(await evaluate(`document.querySelector('[data-methodology="evo2"] img').src.endsWith('/pics/methodologies/evo2-flow.svg')`));
+  await evaluate(`document.querySelector('[data-mdd-toggle="evo2"][data-mdd-mode="arch"]').click()`);
   assert.equal(await evaluate(`document.querySelectorAll('#implementation-grid .implementation-preview img').length`),6);
   await waitFor(`Array.from(document.querySelectorAll('#implementation-grid .implementation-preview img')).every(img=>img.complete&&img.naturalWidth>0)`);
   const ids=await evaluate(`Array.from(document.querySelectorAll('#implementation-grid [data-implementation]'),node=>node.dataset.implementation)`);

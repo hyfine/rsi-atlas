@@ -22,7 +22,7 @@ test('standalone tree SVG is generated from the corrected embedded source',()=>{
   const svg=markup.match(/<svg\b[^>]*\bid="grt-svg"[\s\S]*?<\/svg>/)?.[0];
   assert.ok(svg);
   const before=fs.readFileSync(path.join(root,'pics/rsi-growth-tree.svg'),'utf8');
-  assert.ok(before.includes('xml:lang="en"')&&before.includes('width="1920" height="896"'));
+  assert.ok(before.includes('xml:lang="en"')&&before.includes('width="1920" height="1240"'));
   assert.ok(before.includes('>Memory &amp; skills</tspan>'));
   assert.ok(before.includes('>Co-evolving environments &amp; solvers</text>'));
   const chinese=fs.readFileSync(path.join(root,'pics/rsi-growth-tree-zh.svg'),'utf8');
@@ -60,7 +60,7 @@ test('real Chrome: every published SVG parses as standalone XML and README image
   await waitFor('Array.from(document.images).every(image=>image.complete)');
   const loaded=await evaluate('Array.from(document.images,image=>({src:image.getAttribute("src"),width:image.naturalWidth,height:image.naturalHeight}))');
   for(const image of loaded)assert.ok(image.width>0&&image.height>0,`README image refused: ${image.src}`);
-  assert.deepEqual(loaded.find(image=>image.src==='pics/rsi-growth-tree.svg'),{src:'pics/rsi-growth-tree.svg',width:1920,height:896});
+  assert.deepEqual(loaded.find(image=>image.src==='pics/rsi-growth-tree.svg'),{src:'pics/rsi-growth-tree.svg',width:1920,height:1240});
   await page('Page.navigate',{url:pathToFileURL(path.join(root,'pics/rsi-growth-tree.svg')).href});
   await waitFor('document.readyState === "complete"');
   assert.equal(await evaluate('document.querySelectorAll("parsererror").length'),0);
@@ -113,9 +113,11 @@ test('real Chrome: flourishing tree has evidence-bound method leaves, replay, ti
   const atlas=JSON.parse(fs.readFileSync(path.join(root,'data/atlas-methods.json'),'utf8'));
   await evaluate('window.rsiTree.finish()');
   assert.deepEqual((await evaluate('window.rsiTreeState.plannedMethodIds')).sort(),atlas.methods.map(record=>record.id).sort());
-  assert.ok(await evaluate('window.rsiTreeState.branchCount>=100 && window.rsiTreeState.subbranchCount>=18 && window.rsiTreeState.decorativeLeafCount>=180'));
+  assert.ok(await evaluate('window.rsiTreeState.branchCount>=100 && window.rsiTreeState.familyCount===6 && window.rsiTreeState.timelineEraCount>=7'));
   assert.ok(await evaluate(`window.rsiTreeState.topologyEdges.every(edge=>edge.semantics==='visual_membership_not_inheritance')`));
   assert.equal(await evaluate(`document.querySelectorAll('#grt-svg .grt-method').length`),atlas.methods.length);
+  assert.equal(await evaluate(`(()=>{const rects=Array.from(document.querySelectorAll('#grt-svg .grt-method .grt-label-paper'),el=>el.getBoundingClientRect());let hits=0;for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){const a=rects[i],b=rects[j];if(a.left<b.right-0.5&&a.right>b.left+0.5&&a.top<b.bottom-0.5&&a.bottom>b.top+0.5)hits++;}return hits;})()`),0,'Temporal evolution pills must never overlap');
+  assert.deepEqual(await evaluate(`(()=>{const bad=[];for(const g of document.querySelectorAll('#grt-svg .grt-method')){const t=g.querySelector('.grt-method-name')?.getBoundingClientRect(),p=g.querySelector('.grt-label-paper')?.getBoundingClientRect(),c=g.querySelector('.grt-inst-bg')?.getBoundingClientRect();if(t&&p&&t.right>p.right-1)bad.push(g.dataset.grtMethod+':pill');if(t&&c&&t.right>c.left-1)bad.push(g.dataset.grtMethod+':chip');}return bad;})()`),[],'Method text must never overlap its institution chip or pill border');
   await evaluate(`document.querySelector('[data-grt-method="arxiv:1901.01753"]').focus()`);
   assert.equal(await evaluate(`document.getElementById('grt-detail').hidden`),false);
   await evaluate(`document.querySelector('[data-grt-method="arxiv:1901.01753"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);

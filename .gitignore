@@ -20,6 +20,7 @@ data/*
 !data/survey-guide.json
 !data/survey-fulltext-evidence.json
 !data/engineering-projects.json
+!data/methodology-deepdives.json
 !data/primary-verification.json
 !data/delivery-audit.json
 scripts/*
@@ -42,6 +43,8 @@ scripts/*
 !scripts/engineering-panel.js
 !scripts/engineering.test.mjs
 !scripts/build-development-visuals.mjs
+!scripts/build-methodology-deepdives.mjs
+!scripts/methodology.template.html
 !scripts/growth-tree.html
 !scripts/growth-tree.js
 !scripts/method-fan.html

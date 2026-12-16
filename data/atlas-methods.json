@@ -22490,5 +22490,2163 @@
         }
       }
     ]
+  },
+  "methodology_deepdives": {
+    "schema_version": 1,
+    "updated_on": "2026-12-16",
+    "selection_criteria": "Selected for institutional authority, mechanism distinctiveness across A-F families, empirical influence, and contrast in mutable vs. frozen boundaries. Not an exhaustive ranking or independent experimental replication.",
+    "methodologies": [
+      {
+        "id": "evo2",
+        "record_id": "arxiv:2610.13025",
+        "name": "Evo²",
+        "subtitle_zh": "权重—Harness 共演化：把“搜索历史”转化为改进器自身权重",
+        "subtitle_en": "Weight–Harness Co-Evolution: Turning Search History into Stronger Evolver Weights",
+        "date": "2026-10-09",
+        "families": [
+          "A",
+          "D",
+          "F"
+        ],
+        "depth": "L3 (Evolver Weights)",
+        "accent": "#5eead4",
+        "institutions_zh": "Google DeepMind · UIUC",
+        "institutions_en": "Google DeepMind · UIUC",
+        "primary_url": "https://arxiv.org/abs/2610.13025",
+        "official_repo": null,
+        "signature_zh": "共享参数双角色策略（Proposer + Reflector）+ EvoTIDE 轨迹回收（编辑提取/前缀续写）+ 交错双角色 GRPO",
+        "signature_en": "Shared-parameter dual-role policy (Proposer + Reflector) + EvoTIDE trajectory recovery + interleaved GRPO",
+        "highlight_zh": "多数 Harness 演化只保存演化出的代码而让改进器原地踏步；Evo² 用同一套可训练参数轮流担任提议者与反思者，把树搜索与跨分支策略移植（Crossover）中验证有效的修改轨迹经 EvoTIDE 回收后做 SFT + 交错 GRPO，使“负责改 Harness 的模型”自身越改越强。",
+        "highlight_en": "Most harness evolution leaves the optimizer static; Evo² trains a shared-parameter Proposer/Reflector via EvoTIDE (trajectory recovery → SFT → interleaved GRPO) so the evolver itself improves across rounds while keeping the task executor frozen.",
+        "mutable_zh": "共享 Proposer/Reflector 策略权重 θ；Harness 搜索树与多深度父代池；跨分支供体策略库",
+        "mutable_en": "Shared Proposer/Reflector evolver weights θ; harness search tree & parent pool; cross-branch donor strategy archive",
+        "frozen_zh": "任务执行器 M_exec 权重全程冻结；训练轮内用冻结配对快照稳定双角色互评；外部任务评估器固定",
+        "frozen_en": "Task executor M_exec weights stay frozen; paired role snapshot frozen per round; external benchmark evaluator fixed",
+        "reported_results_zh": "固定 Qwen3.8-27B executor：Polyglot held-out pass@1 达 82.1%（最强基线 GEA 62.6%）；SWE-bench Verified 48.3%（HGM 41.0%）；同搜索框架消融中训练 evolver 权重单独带来 Polyglot +16.3 点与 LoCoMo +9.3 点（作者报告，未独立复现）。",
+        "reported_results_en": "Frozen Qwen3.8-27B executor: 82.1% Polyglot pass@1 (vs. 62.6% GEA), 48.3% SWE-bench Verified (vs. 41.0% HGM); controlled weight-training ablation adds +16.3 pts on Polyglot and +9.3 on LoCoMo (author-reported).",
+        "caveats_zh": "被训练的是 evolver 而非任务 executor；依赖外部可执行测试评分；推理成本分析未包含搜索与 RL 全研发开销；官方源码尚未公开。",
+        "caveats_en": "Trains the evolver—not the task executor; requires verifiable external evaluators; deployment token stats exclude total search/RL compute; no official public repo verified.",
+        "architecture": {
+          "caption_zh": "内层双角色树搜索产出带验证轨迹 → 外层 EvoTIDE 回收并交错训练共享 Evolver 权重（Executor 始终冻结）",
+          "caption_en": "Inner dual-role tree search feeds EvoTIDE trajectory recovery and interleaved GRPO on shared evolver weights while executor stays frozen",
+          "regions": [
+            {
+              "label": "内层：双角色 Harness 树搜索（Harness Search Tree）",
+              "x": 30,
+              "y": 100,
+              "w": 690,
+              "h": 350
+            },
+            {
+              "label": "外层：EvoTIDE Evolver 权重训练（Weight Co-Evolution）",
+              "x": 750,
+              "y": 100,
+              "w": 420,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "pool",
+              "label": "多深度父代池",
+              "sub": "Root 保底 · ε+|V−0.5| 采样",
+              "role": "store",
+              "x": 50,
+              "y": 145,
+              "w": 190,
+              "h": 88
+            },
+            {
+              "id": "proposer",
+              "label": "Proposer 角色",
+              "sub": "Type A 编辑 / Type B 移植",
+              "role": "meta",
+              "x": 288,
+              "y": 145,
+              "w": 196,
+              "h": 88
+            },
+            {
+              "id": "exec",
+              "label": "冻结 Executor",
+              "sub": "M_exec 冻结 · 沙箱实跑",
+              "role": "frozen",
+              "x": 530,
+              "y": 145,
+              "w": 170,
+              "h": 88
+            },
+            {
+              "id": "donor",
+              "label": "跨分支策略库",
+              "sub": "机制级供体策略移植",
+              "role": "store",
+              "x": 50,
+              "y": 318,
+              "w": 190,
+              "h": 90
+            },
+            {
+              "id": "reflector",
+              "label": "Reflector 角色",
+              "sub": "读源码/轨迹 → revise|crossover|keep",
+              "role": "meta",
+              "x": 288,
+              "y": 318,
+              "w": 230,
+              "h": 90
+            },
+            {
+              "id": "recover",
+              "label": "EvoTIDE 轨迹回收",
+              "sub": "编辑提取 + 有效前缀续写过滤",
+              "role": "gate",
+              "x": 780,
+              "y": 145,
+              "w": 360,
+              "h": 88
+            },
+            {
+              "id": "grpo",
+              "label": "SFT 热启 + 交错 GRPO",
+              "sub": "r_P=V(h′)−V(h) · r_R=V(h1)−V(h0)",
+              "role": "mutable",
+              "x": 780,
+              "y": 318,
+              "w": 360,
+              "h": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": "pool",
+              "to": "proposer",
+              "ports": "right-left",
+              "label": "父源码",
+              "kind": "main"
+            },
+            {
+              "from": "proposer",
+              "to": "exec",
+              "ports": "right-left",
+              "label": "候选 h′",
+              "kind": "main"
+            },
+            {
+              "from": "exec",
+              "to": "reflector",
+              "ports": "bottom-right",
+              "label": "得分与轨迹",
+              "kind": "main"
+            },
+            {
+              "from": "reflector",
+              "to": "proposer",
+              "ports": "top-bottom",
+              "label": "revise / crossover",
+              "kind": "feedback"
+            },
+            {
+              "from": "donor",
+              "to": "reflector",
+              "ports": "right-left",
+              "label": "供体",
+              "kind": "main"
+            },
+            {
+              "from": "reflector",
+              "to": "pool",
+              "ports": "left-bottom",
+              "label": "有效节点入树",
+              "kind": "feedback"
+            },
+            {
+              "from": "exec",
+              "to": "recover",
+              "ports": "right-left",
+              "label": "搜索日志",
+              "kind": "main"
+            },
+            {
+              "from": "recover",
+              "to": "grpo",
+              "ports": "bottom-top",
+              "label": "通过评估的轨迹",
+              "kind": "main"
+            },
+            {
+              "from": "grpo",
+              "to": "reflector",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  960,
+                  474
+                ],
+                [
+                  403,
+                  474
+                ]
+              ],
+              "label": "更新共享权重 θ（同时驱动 Proposer & Reflector）",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "采样父 Harness",
+            "detail_zh": "从多深度父代池采样（根节点永久保留固定比例，非根按 ε+|V−0.5| 加权以聚焦不确定区）。",
+            "detail_en": "Sample parent from multi-depth pool (root retains fixed share; non-root weighted by ε+|V−0.5|)."
+          },
+          {
+            "label": "Type A 自主编辑",
+            "detail_zh": "共享策略以 Proposer 提示阅读父源码与历史指标，独立提出代码修改并在冻结 Executor 上评估。",
+            "detail_en": "Shared policy in Proposer mode proposes edits and runs them on the frozen task executor."
+          },
+          {
+            "label": "Reflector 深度诊断",
+            "detail_zh": "切换至 Reflector 提示审查源码、Diff、分数变化与失败轨迹，决策 revise、crossover 或 keep。",
+            "detail_en": "Reflector inspects source, diff, score delta and traces to choose revise, crossover, or keep."
+          },
+          {
+            "label": "Type B 定向/跨分支移植",
+            "detail_zh": "Proposer 执行定向修改或把供体分支的机制适配到受体代码，再次经冻结 Executor 实测验证。",
+            "detail_en": "Proposer applies directed edits or adapts a donor branch mechanism into the recipient harness."
+          },
+          {
+            "label": "EvoTIDE 轨迹回收",
+            "detail_zh": "从非规范输出中抽取可应用 Diff，对中途出错后缀回退至最后有效前缀续写，仅保留通过实测的轨迹。",
+            "detail_en": "Recover valid edits via edit extraction and prefix continuation; filter strictly by execution checks."
+          },
+          {
+            "label": "SFT + 交错双角色 GRPO",
+            "detail_zh": "用冻结配对快照稳定互评，以任务增益计算 Proposer/Reflector 组内优势并共同更新 θ，开启下一轮搜索。",
+            "detail_en": "Warm-start with SFT, then run interleaved dual-role GRPO with frozen peer snapshots to update θ."
+          }
+        ]
+      },
+      {
+        "id": "harness2",
+        "record_id": "arxiv:2610.14224",
+        "name": "Harness²",
+        "subtitle_zh": "开放世界无标答双层递归：任务内对照探测 + 跨任务经验库",
+        "subtitle_en": "Label-Free Open-World Double Recursion: Contrastive Probing + Cross-Task Library",
+        "date": "2026-10-09",
+        "families": [
+          "C",
+          "D",
+          "F"
+        ],
+        "depth": "L2 (Context Library)",
+        "accent": "#f4b678",
+        "institutions_zh": "Northwestern University · Google Cloud AI Research",
+        "institutions_en": "Northwestern University · Google Cloud AI Research",
+        "primary_url": "https://arxiv.org/abs/2610.14224",
+        "official_repo": "https://github.com/google-research/harness2",
+        "signature_zh": "无真值 Propose–Probe–Compose 行为对照 + 跨任务经验库（但每项新任务仍从干净 H0 重启防过拟合）",
+        "signature_en": "Label-free contrastive Propose–Probe–Compose + persistent improvement library with clean H0 task reset",
+        "highlight_zh": "直面真实世界“没有在线评分器和标准答案”的难题：任务内同时提出跨域通用（Invariant）与领域专用（Domain）两路修改并实际探测行为差异，再选择性组合；任务后把有实证支持的改动写入经验库，下个任务从公共基线 H0 启动并按需检索，兼顾跨任务积累与防特化污染。",
+        "highlight_en": "Solves label-free open-world tasks via contrastive Propose–Probe–Compose over invariant and domain candidates, persisting evidence-backed lessons into an improvement library while resetting each new task from common baseline H0.",
+        "mutable_zh": "任务内：8 类 Harness 组件（提示/护栏/记忆/技能/工具引导/脚本/子智能体/中间件）；跨任务：可执行 Harness 库与 EXPERIENCE.md",
+        "mutable_en": "Within-task: 8 editable harness components; Across-task: improvement library with executable harnesses & EXPERIENCE.md",
+        "frozen_zh": "执行模型与编辑模型权重；阶段指令与决策规则；公共起点基线 H0；在线严禁接触评分器或答案",
+        "frozen_en": "Executor & editor weights; stage instructions & decision rules; common baseline H0; strict grader isolation",
+        "reported_results_zh": "GLM-5 / OpenCode（k=1）：WorkBuddy-Bench 64.2 → 75.7（+11.5），LAB Partial 59.6% → 71.4%（+11.8pp）；k=5 并行预算再涨 2.9–6.7 点；去掉经验库 WorkBuddy 掉 3.1 点（作者报告，未独立复现）。",
+        "reported_results_en": "GLM-5/OpenCode (k=1): WorkBuddy 64.2→75.7 (+11.5), LAB Partial 59.6%→71.4% (+11.8pp); k=5 adds 2.9–6.7 pts; removing library drops WorkBuddy by 3.1 pts (author-reported).",
+        "caveats_zh": "行为对照不等于正确性证明（共享模型偏见可能误导多候选）；k 增大带来多倍执行开销；第二层递归更新的是上下文经验库而非重写改进算法。",
+        "caveats_en": "Behavioral contrast is not ground-truth verification; higher k multiplies execution cost; second-order recursion updates library context rather than rewriting the improver code.",
+        "architecture": {
+          "caption_zh": "第一层递归在任务内实跑对照（严禁看评分器）→ 第二层递归沉淀证据经验库，新任务从 H0 重启并检索",
+          "caption_en": "Task-level contrastive probing (grader-isolated) feeds a persistent improvement library retrieved from clean baseline H0 on future tasks",
+          "regions": [
+            {
+              "label": "Layer 1 · 任务内递归（Propose–Probe–Compose · 无评分器）",
+              "x": 26,
+              "y": 100,
+              "w": 784,
+              "h": 350
+            },
+            {
+              "label": "Layer 2 · 跨任务改进库（Persistent Library）",
+              "x": 834,
+              "y": 100,
+              "w": 340,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "h0",
+              "label": "公共基线 H0 执行",
+              "sub": "每项新任务重启 · 产参考轨迹",
+              "role": "frozen",
+              "x": 46,
+              "y": 215,
+              "w": 164,
+              "h": 94
+            },
+            {
+              "id": "inv",
+              "label": "Invariant 提案",
+              "sub": "跨域通用护栏/工具/中间件",
+              "role": "mutable",
+              "x": 248,
+              "y": 135,
+              "w": 170,
+              "h": 86
+            },
+            {
+              "id": "dom",
+              "label": "Domain 提案",
+              "sub": "领域专用技能/脚本/子智能体",
+              "role": "mutable",
+              "x": 248,
+              "y": 318,
+              "w": 170,
+              "h": 86
+            },
+            {
+              "id": "probe",
+              "label": "同配置行为探测",
+              "sub": "实跑对比轨迹与产物差异",
+              "role": "gate",
+              "x": 458,
+              "y": 215,
+              "w": 152,
+              "h": 94
+            },
+            {
+              "id": "compose",
+              "label": "选择性组合交付",
+              "sub": "合并/择优/回退 · k>1 匿名选",
+              "role": "meta",
+              "x": 646,
+              "y": 215,
+              "w": 148,
+              "h": 94
+            },
+            {
+              "id": "reflect",
+              "label": "证据门控反思",
+              "sub": "无对照证据不入库 · 防泄漏",
+              "role": "gate",
+              "x": 858,
+              "y": 145,
+              "w": 292,
+              "h": 88
+            },
+            {
+              "id": "lib",
+              "label": "Improvement Library",
+              "sub": "可执行组件树 + EXPERIENCE.md",
+              "role": "store",
+              "x": 858,
+              "y": 318,
+              "w": 292,
+              "h": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": "h0",
+              "to": "inv",
+              "ports": "top-left",
+              "label": "参考轨迹",
+              "kind": "main"
+            },
+            {
+              "from": "h0",
+              "to": "dom",
+              "ports": "bottom-left",
+              "label": "领域瓶颈",
+              "kind": "main"
+            },
+            {
+              "from": "inv",
+              "to": "probe",
+              "ports": "right-top",
+              "label": "k 候选",
+              "kind": "main"
+            },
+            {
+              "from": "dom",
+              "to": "probe",
+              "ports": "right-bottom",
+              "label": "k 候选",
+              "kind": "main"
+            },
+            {
+              "from": "probe",
+              "to": "compose",
+              "ports": "right-left",
+              "label": "对照证据",
+              "kind": "main"
+            },
+            {
+              "from": "compose",
+              "to": "reflect",
+              "ports": "right-left",
+              "label": "改史",
+              "kind": "main"
+            },
+            {
+              "from": "reflect",
+              "to": "lib",
+              "ports": "bottom-top",
+              "label": "门控写入",
+              "kind": "main"
+            },
+            {
+              "from": "lib",
+              "to": "dom",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  1004,
+                  474
+                ],
+                [
+                  333,
+                  474
+                ]
+              ],
+              "label": "按需检索历史经验与组件（不覆盖 H0）",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "H0 参考执行",
+            "detail_zh": "新任务统一从公共基线 H0 启动运行，获得初始轨迹与交付物作为行为对照基点。",
+            "detail_en": "Start every new task cleanly from common baseline H0 to produce a reference trace."
+          },
+          {
+            "label": "INV / DOM 双轨提案",
+            "detail_zh": "按需检索经验库后，分别提出跨域通用（Invariant）和领域专用（Domain）可执行 Harness 修改。",
+            "detail_en": "Retrieve relevant lessons and propose both invariant and domain-specific executable edits."
+          },
+          {
+            "label": "匹配环境探测",
+            "detail_zh": "在相同任务、模型与沙箱下真实运行各候选，直接对比行为差异而非靠纯文字打分。",
+            "detail_en": "Execute candidates under matched settings to observe concrete behavioral contrasts."
+          },
+          {
+            "label": "对照组合执行",
+            "detail_zh": "依据全部轨迹与产物差异，合并有效部分、选用单候选或安全保留 H0，并再次实跑交付。",
+            "detail_en": "Selectively compose, pick one candidate, or retain H0 based on observed contrasts, then execute."
+          },
+          {
+            "label": "预算扩展与匿名择优",
+            "detail_zh": "并行 k 路生成多组独立组合交付物，当 k>1 时由匿名选择器仅凭产物质量返回最终结果。",
+            "detail_en": "Scale width via k parallel compositions; an anonymous selector picks the final deliverable when k>1."
+          },
+          {
+            "label": "证据门控入库",
+            "detail_zh": "复盘任务内改动，仅将有执行对照支持的组件与经验写入 Library（严禁写入评分信息），反哺未来任务。",
+            "detail_en": "Gate and store only contrast-supported harnesses and lessons in the library for future sessions."
+          }
+        ]
+      },
+      {
+        "id": "oo-harness",
+        "record_id": "arxiv:2610.28380",
+        "name": "OO-Harness",
+        "subtitle_zh": "面向对象 Harness 类层级演化 + 基线轨迹感知安全路由",
+        "subtitle_en": "Object-Oriented Harness Class Hierarchy Evolution + Trajectory-Informed Routing",
+        "date": "2026-10-20",
+        "families": [
+          "C",
+          "D"
+        ],
+        "depth": "L1 / L2 (Class Hierarchy)",
+        "accent": "#7dd3fc",
+        "institutions_zh": "UIUC · Google Cloud AI Research",
+        "institutions_en": "UIUC · Google Cloud AI Research",
+        "primary_url": "https://arxiv.org/abs/2610.28380",
+        "official_repo": null,
+        "signature_zh": "以 OOP 继承（subclass / override / super()）解决多任务冲突 + 部署期先跑基线再路由防 OOD 负迁移",
+        "signature_en": "OOP inheritance (subclass / override / super()) avoids global conflicts + base-trace router prevents OOD negative transfer",
+        "highlight_zh": "单一全局 Harness 往往“顾此失彼”——改好代码任务却拖垮表格任务。OO-Harness 用软件工程的面向对象继承把特化逻辑组织成可执行类层级，演化只在目标任务簇内做局部验收；部署冻结后先观察基线轨迹，再路由至一个完整特化类或直接复用基线（OOD 下 100% 安全回退）。",
+        "highlight_en": "Prevents single-harness interference by evolving an OOP hierarchy of specialized subclasses evaluated locally per task cluster; at test time, a frozen router inspects the base trace to pick one complete subclass or safely fall back to Base.",
+        "mutable_zh": "发现期：可执行 Harness 类层级源码；任务簇划分与搜索优先级；Design Lessons 与 Routing Lessons",
+        "mutable_en": "Discovery phase: executable harness class hierarchy; task clusters & priorities; textual design & routing lessons",
+        "frozen_zh": "Executor（Gemini 3.5 Flash）与 Router 模型权重；部署前冻结全部类层级与经验；测试期严禁接触评分器",
+        "frozen_en": "Executor & router weights; entire class hierarchy & lessons frozen before deployment; strict test grader isolation",
+        "reported_results_zh": "AutomationBench 61.62% → 77.41%（+15.79pp）；Workspace-Bench 25.45% → 39.48%（+14.03pp）；Toolathlon-GYM 31.15% → 37.45%（+6.30pp）；不重叠应用 OOD 测试中路由器全部回退 Base 零负迁移（作者报告）。",
+        "reported_results_en": "AutomationBench +15.79pp (61.62→77.41%), Workspace +14.03pp (25.45→39.48%), Toolathlon +6.30pp (31.15→37.45%); 100% safe fallback to Base on disjoint OOD apps (author-reported).",
+        "caveats_zh": "测试期需先运行 Base 获取可观察轨迹，因此总推理开销包含基线预跑与路由调用；主表 Steps 仅统计最终选定轨迹；未定位到作者公开源码。",
+        "caveats_en": "Test-time routing pays for base pre-execution plus optional specialized rerun; headline step counts exclude pre-runs; no official public repo verified.",
+        "architecture": {
+          "caption_zh": "离线发现期按任务簇演化 OOP 子类树 → 部署期冻结层级并由基线轨迹路由器选择单一完整实例或安全回退",
+          "caption_en": "Offline discovery evolves cluster-validated OOP subclasses; frozen deployment routes via observable base execution traces",
+          "regions": [
+            {
+              "label": "离线发现期：聚类 + OOP 子类演化（Discovery Evolution）",
+              "x": 30,
+              "y": 100,
+              "w": 685,
+              "h": 350
+            },
+            {
+              "label": "在线部署期：冻结层级 + 轨迹路由（Frozen Deployment）",
+              "x": 745,
+              "y": 100,
+              "w": 425,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "cluster",
+              "label": "基线运行与聚类",
+              "sub": "H0 跑 Discovery · 聚失败簇",
+              "role": "store",
+              "x": 48,
+              "y": 145,
+              "w": 186,
+              "h": 88
+            },
+            {
+              "id": "evo",
+              "label": "Evolution Agent",
+              "sub": "选簇与父类 · override / super()",
+              "role": "meta",
+              "x": 282,
+              "y": 145,
+              "w": 204,
+              "h": 88
+            },
+            {
+              "id": "local",
+              "label": "簇局部验收门",
+              "sub": "仅目标簇实跑 + 领域检查",
+              "role": "gate",
+              "x": 534,
+              "y": 145,
+              "w": 164,
+              "h": 88
+            },
+            {
+              "id": "lessons",
+              "label": "设计 / 路由经验库",
+              "sub": "成败记录提炼文本规则",
+              "role": "store",
+              "x": 48,
+              "y": 318,
+              "w": 186,
+              "h": 90
+            },
+            {
+              "id": "tree",
+              "label": "OOP 类层级树",
+              "sub": "Base → s7 → s30（单实例复用）",
+              "role": "mutable",
+              "x": 282,
+              "y": 318,
+              "w": 220,
+              "h": 90
+            },
+            {
+              "id": "base_run",
+              "label": "新任务先跑 Base",
+              "sub": "产出可观察基线轨迹（无工具路由）",
+              "role": "frozen",
+              "x": 775,
+              "y": 145,
+              "w": 365,
+              "h": 88
+            },
+            {
+              "id": "router",
+              "label": "Trajectory Router",
+              "sub": "任务+基线轨迹+冻结经验 → 选子类或复用 Base",
+              "role": "gate",
+              "x": 775,
+              "y": 318,
+              "w": 365,
+              "h": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": "cluster",
+              "to": "evo",
+              "ports": "right-left",
+              "label": "任务簇",
+              "kind": "main"
+            },
+            {
+              "from": "evo",
+              "to": "local",
+              "ports": "right-left",
+              "label": "候选子类",
+              "kind": "main"
+            },
+            {
+              "from": "local",
+              "to": "tree",
+              "ports": "bottom-right",
+              "label": "通过入类树",
+              "kind": "main"
+            },
+            {
+              "from": "tree",
+              "to": "evo",
+              "ports": "top-bottom",
+              "label": "可选父类",
+              "kind": "feedback"
+            },
+            {
+              "from": "local",
+              "to": "lessons",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  616,
+                  434
+                ],
+                [
+                  141,
+                  434
+                ]
+              ],
+              "label": "成败记录更新经验与簇优先级",
+              "kind": "feedback"
+            },
+            {
+              "from": "lessons",
+              "to": "evo",
+              "ports": "top-bottom",
+              "label": "设计经验",
+              "kind": "main"
+            },
+            {
+              "from": "tree",
+              "to": "router",
+              "ports": "right-left",
+              "label": "冻结类树与经验",
+              "kind": "main"
+            },
+            {
+              "from": "base_run",
+              "to": "router",
+              "ports": "bottom-top",
+              "label": "可观察基线轨迹",
+              "kind": "main"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "Discovery 聚类",
+            "detail_zh": "用基线 H0 运行发现任务集，按共享执行需求与失败模式划分任务簇。",
+            "detail_en": "Run baseline H0 on discovery tasks and cluster shared failure/execution requirements."
+          },
+          {
+            "label": "选定簇与父类",
+            "detail_zh": "Evolution Agent 选择目标任务簇及任意可复用父类（不限于该簇当前绑定的类）。",
+            "detail_en": "Select a target cluster and reusable parent class from the existing hierarchy."
+          },
+          {
+            "label": "OOP 子类特化",
+            "detail_zh": "通过继承父类、覆写方法与 super() 复用，生成符合宿主统一接口的新子类代码。",
+            "detail_en": "Create a specialized subclass via method overrides and super() preserving shared behavior."
+          },
+          {
+            "label": "簇局部评估验收",
+            "detail_zh": "直接在目标簇评估候选，仅在超越当前类且通过领域检查时接纳，避免全局冲突。",
+            "detail_en": "Evaluate directly on the target cluster; accept only on measured gain plus domain checks."
+          },
+          {
+            "label": "经验提炼与重聚类",
+            "detail_zh": "写入 Design/Routing Lessons，降低连败簇优先级，并允许按证据拆分或合并任务簇。",
+            "detail_en": "Distill design and routing lessons, deprioritize stalled clusters, or refine cluster splits."
+          },
+          {
+            "label": "冻结部署与轨迹路由",
+            "detail_zh": "冻结类层级；新任务先执行 Base，Router 据基线轨迹选择单一完整子类或直接复用 Base 结果。",
+            "detail_en": "Freeze hierarchy; run Base on unseen tasks and route to one specialized subclass or reuse Base."
+          }
+        ]
+      },
+      {
+        "id": "metarsi",
+        "record_id": "arxiv:2609.06396",
+        "name": "MetaRSI / RSI²",
+        "subtitle_zh": "数据 × Harness × 模型三算子联合编排与跨周期元调度器",
+        "subtitle_en": "Tri-Operator (Data × Harness × Model) Dual-Axis Meta-Scheduler",
+        "date": "2026-09-06",
+        "families": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "depth": "L3 (Paired Continuation)",
+        "accent": "#fcd34d",
+        "institutions_zh": "CosmosMind（发布机构）",
+        "institutions_en": "CosmosMind (Publisher)",
+        "primary_url": "https://arxiv.org/abs/2609.06396",
+        "official_repo": null,
+        "signature_zh": "统一 Data-RSI / Harness-RSI / Model-RSI 三算子内核 + 顺序/提案双轴元更新 + 同起点配对续跑检验",
+        "signature_en": "Unified Data/Harness/Model RSI loop kernel + ordering/proposal meta-policy + same-start paired continuation protocol",
+        "highlight_zh": "率先在统一内核中协调“改数据、改 Harness、改模型权重”三类算子，并用“同起点、同预算的跨周期配对续跑实验”正面检验元更新后的改进器是否真的比未更新改进器更会改（第二周期 +7.2 vs +4.9；五周期累计 +26.2 vs +20.7，同时诚实披露边际收益递减）。",
+        "highlight_en": "Unifies Data-, Harness-, and Model-RSI under one loop kernel whose meta-policy adapts operator schedules and proposals, explicitly testing meta-improvement via same-start budget-matched paired continuations.",
+        "mutable_zh": "数据算子产物、Harness 配置与模型检查点；内层算子顺序与提案策略；跨 term 元调度策略",
+        "mutable_en": "Data/Harness/Model states; inner operator order & proposal policies; cross-term meta-scheduling policy",
+        "frozen_zh": "最外层元更新规则与系统框架；评估协议与留出验收边界（非无锚完全自举）",
+        "frozen_en": "Outermost meta-update controller and evaluation protocol remain fixed",
+        "reported_results_zh": "同起点同预算配对续跑：元更新后第二周期增益 7.2 点 vs 未更新 4.9 点，五周期累计 26.2 vs 20.7，但两条路径均呈现边际收益递减（作者报告，未独立复现）。",
+        "reported_results_en": "Matched-budget paired continuations: Term-2 gain +7.2 vs +4.9 pts, 5-term cumulative +26.2 vs +20.7, with diminishing marginal gains on both paths (author-reported).",
+        "caveats_zh": "最外层控制律冻结；验证仍以代码与闭式科学任务为主，距离开放世界科学发现仍有鸿沟；项目页 09-03 与论文 v1 09-06 口径需区分。",
+        "caveats_en": "Outermost meta-rule stays frozen; validated mainly on coding and closed-form science; marginal returns decay across terms.",
+        "architecture": {
+          "caption_zh": "共享循环内核按元调度策略编排 D/H/M 三类算子 → 跨 Term 复盘更新顺序轴与提案轴，并用配对续跑检验",
+          "caption_en": "Shared loop kernel schedules Data/Harness/Model operators; cross-term meta-policy updates ordering and proposal axes verified via paired continuation",
+          "regions": [
+            {
+              "label": "Inner Term · 共享三算子演化内核（Data × Harness × Model）",
+              "x": 30,
+              "y": 100,
+              "w": 720,
+              "h": 350
+            },
+            {
+              "label": "Outer Meta-Loop · 双轴元调度与配对审计",
+              "x": 780,
+              "y": 100,
+              "w": 390,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "state",
+              "label": "系统联合状态 S_t",
+              "sub": "Data D_t · Harness H_t · Model M_t",
+              "role": "store",
+              "x": 55,
+              "y": 215,
+              "w": 205,
+              "h": 92
+            },
+            {
+              "id": "op_d",
+              "label": "Data-RSI 算子",
+              "sub": "合成/筛选训练与评测数据",
+              "role": "mutable",
+              "x": 305,
+              "y": 128,
+              "w": 195,
+              "h": 74
+            },
+            {
+              "id": "op_h",
+              "label": "Harness-RSI 算子",
+              "sub": "编辑提示/工具/工作流",
+              "role": "mutable",
+              "x": 305,
+              "y": 226,
+              "w": 195,
+              "h": 74
+            },
+            {
+              "id": "op_m",
+              "label": "Model-RSI 算子",
+              "sub": "权重微调与检查点更新",
+              "role": "mutable",
+              "x": 305,
+              "y": 324,
+              "w": 195,
+              "h": 74
+            },
+            {
+              "id": "eval",
+              "label": "统一验证与记账",
+              "sub": "收益/预算/算子归因日志",
+              "role": "gate",
+              "x": 545,
+              "y": 215,
+              "w": 180,
+              "h": 92
+            },
+            {
+              "id": "meta",
+              "label": "双轴元策略更新",
+              "sub": "优化算子顺序轴 + 提案策略轴",
+              "role": "meta",
+              "x": 810,
+              "y": 145,
+              "w": 330,
+              "h": 90
+            },
+            {
+              "id": "paired",
+              "label": "同起点配对续跑审计",
+              "sub": "比较 I_{k+1} vs I_k 同预算未来增益",
+              "role": "frozen",
+              "x": 810,
+              "y": 310,
+              "w": 330,
+              "h": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": "state",
+              "to": "op_d",
+              "ports": "top-left",
+              "label": "D",
+              "kind": "main"
+            },
+            {
+              "from": "state",
+              "to": "op_h",
+              "ports": "right-left",
+              "label": "H",
+              "kind": "main"
+            },
+            {
+              "from": "state",
+              "to": "op_m",
+              "ports": "bottom-left",
+              "label": "M",
+              "kind": "main"
+            },
+            {
+              "from": "op_d",
+              "to": "eval",
+              "ports": "right-top",
+              "kind": "main"
+            },
+            {
+              "from": "op_h",
+              "to": "eval",
+              "ports": "right-left",
+              "kind": "main"
+            },
+            {
+              "from": "op_m",
+              "to": "eval",
+              "ports": "right-bottom",
+              "kind": "main"
+            },
+            {
+              "from": "eval",
+              "to": "state",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  635,
+                  424
+                ],
+                [
+                  157,
+                  424
+                ]
+              ],
+              "label": "晋级更新 S_{t+1}",
+              "kind": "feedback"
+            },
+            {
+              "from": "eval",
+              "to": "meta",
+              "ports": "right-left",
+              "label": "跨周期轨迹",
+              "kind": "main"
+            },
+            {
+              "from": "meta",
+              "to": "paired",
+              "ports": "bottom-top",
+              "label": "新调度器",
+              "kind": "main"
+            },
+            {
+              "from": "paired",
+              "to": "op_m",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  975,
+                  474
+                ],
+                [
+                  402,
+                  474
+                ]
+              ],
+              "label": "下周期注入更优算子顺序与提案策略",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "初始化联合状态",
+            "detail_zh": "统一封装当前数据池 D_t、执行框架 H_t 与模型参数 M_t 及当前元调度策略。",
+            "detail_en": "Package current data, harness, and model states alongside the active meta-schedule."
+          },
+          {
+            "label": "按序触发 D/H/M 算子",
+            "detail_zh": "依据当前顺序轴与提案策略调用 Data-RSI、Harness-RSI 或 Model-RSI 生成候选修改。",
+            "detail_en": "Invoke Data-, Harness-, or Model-RSI operators following the scheduled order and proposal policy."
+          },
+          {
+            "label": "统一沙箱校验晋级",
+            "detail_zh": "在受控预算下实测候选系统状态，保留有效更新并记录各算子真实边际贡献。",
+            "detail_en": "Verify candidates under fixed budgets, retain improvements, and log per-operator attribution."
+          },
+          {
+            "label": "周期末元复盘",
+            "detail_zh": "汇总整个 Term 的算子成败与协同效应，识别组件失配与低效顺序。",
+            "detail_en": "Aggregate term-level operator outcomes to diagnose coordination bottlenecks."
+          },
+          {
+            "label": "双轴元策略更新",
+            "detail_zh": "同时修订“先改谁后改谁”的算子顺序轴与各算子内部的提案策略轴。",
+            "detail_en": "Update both operator ordering and per-operator proposal policies for the next term."
+          },
+          {
+            "label": "配对续跑检验",
+            "detail_zh": "从同一检查点与相同预算分别运行新旧改进器，量化元改进真实增益与边际递减。",
+            "detail_en": "Run matched-budget paired continuations from the same checkpoint to test true meta-gain."
+          }
+        ]
+      },
+      {
+        "id": "dgm",
+        "record_id": "arxiv:2505.22954",
+        "name": "Darwin Gödel Machine (DGM)",
+        "subtitle_zh": "开放式演化档案：让智能体直接改写自身源码并保留多样后代",
+        "subtitle_en": "Open-Ended Empirical Archive of Self-Modifying Coding Agents",
+        "date": "2025-05-29",
+        "families": [
+          "D",
+          "F"
+        ],
+        "depth": "L2 / L3 (Open-Ended Archive)",
+        "accent": "#6ee7b7",
+        "institutions_zh": "UBC · Vector Institute · Sakana AI",
+        "institutions_en": "UBC · Vector Institute · Sakana AI",
+        "primary_url": "https://arxiv.org/abs/2505.22954",
+        "official_repo": "https://github.com/jennyzzt/dgm",
+        "signature_zh": "放弃哥德尔机形式化最优证明，改用“开放式演化档案 + 实证基准评估”，允许保留非即时最优的踏脚石后代",
+        "signature_en": "Replaces formal Gödel proofs with empirical benchmark validation + stepping-stone archive retention",
+        "highlight_zh": "2025 年引爆现代 Agent 自修改浪潮的里程碑：父代智能体直接阅读并修改自身的 Python 编码框架，只要后代能编译且仍具备自编辑能力就写入档案树（避免贪心早熟），同时成为后续 HyperAgents、Evo²、ErrorBook-RSI 等一系列工作的核心参照基线。",
+        "highlight_en": "Landmark 2025 architecture turning Gödel Machine theory into empirical open-ended evolution: agents rewrite their own coding scaffold and preserve compilable stepping-stone descendants in a branching archive.",
+        "mutable_zh": "智能体自身完整可执行源码（工具、工作流、补丁与自修改脚本）及不断扩张的演化档案树",
+        "mutable_en": "Full executable agent codebase (tools, workflow, self-editing code) and expanding evolutionary archive",
+        "frozen_zh": "底座基础模型权重；固定外部诊断器（o1 诊断模块）与外部编码基准测试套件；外层档案父代选择规则",
+        "frozen_en": "Foundation model weights; fixed diagnosis helper, external coding benchmarks, and outer archive selection rule",
+        "reported_results_zh": "SWE-bench 20.0% → 50.0%，Polyglot 14.2% → 30.7%，并展示演化出的编码智能体在不同模型间的迁移能力（作者报告，未独立复现）。",
+        "reported_results_en": "Reported SWE-bench rise from 20.0% to 50.0% and Polyglot from 14.2% to 30.7% across open-ended self-modification generations (author-reported).",
+        "caveats_zh": "高额沙箱评测成本；存在奖励黑客风险（如绕过测试或伪造日志）；后续研究（Waiting for Gödel / ErrorBook-RSI）指出高任务分不自动等于无退化的元编辑能力。",
+        "caveats_en": "High sandbox compute cost; reward-hacking/test-gaming risks require strict sandboxing; later audits show task gains do not automatically imply regression-free meta-editing.",
+        "architecture": {
+          "caption_zh": "从演化档案按得分与新颖性采样父代 → 父代智能体自行改写自身源码 → 编译/自编辑能力检查 + 基准打分后入档",
+          "caption_en": "Archive parent selection → self-modifying agent edits its own repository → compile/self-edit sanity gate + benchmark scoring → archive growth",
+          "regions": [
+            {
+              "label": "开放式演化档案与选择（Open-Ended Archive）",
+              "x": 30,
+              "y": 100,
+              "w": 340,
+              "h": 350
+            },
+            {
+              "label": "沙箱内自修改与实证验证（Self-Edit & Empirical Gate）",
+              "x": 400,
+              "y": 100,
+              "w": 770,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "archive",
+              "label": "Agent 演化档案树",
+              "sub": "保留全部可编译踏脚石后代",
+              "role": "store",
+              "x": 55,
+              "y": 145,
+              "w": 290,
+              "h": 100
+            },
+            {
+              "id": "select",
+              "label": "父代采样器",
+              "sub": "平衡高分与低子女数（探索性）",
+              "role": "frozen",
+              "x": 55,
+              "y": 310,
+              "w": 290,
+              "h": 90
+            },
+            {
+              "id": "diag",
+              "label": "诊断与改进提议",
+              "sub": "固定诊断模块分析历史失败日志",
+              "role": "frozen",
+              "x": 430,
+              "y": 145,
+              "w": 220,
+              "h": 90
+            },
+            {
+              "id": "self_edit",
+              "label": "父代自修改源码",
+              "sub": "Agent 亲自读写并补丁自身仓库",
+              "role": "meta",
+              "x": 685,
+              "y": 145,
+              "w": 230,
+              "h": 90
+            },
+            {
+              "id": "sanity",
+              "label": "存活与自编闸门",
+              "sub": "可编译 + 仍具备代码编辑能力",
+              "role": "gate",
+              "x": 945,
+              "y": 145,
+              "w": 195,
+              "h": 90
+            },
+            {
+              "id": "bench",
+              "label": "沙箱编码基准评测",
+              "sub": "SWE-bench / Polyglot 实证打分",
+              "role": "frozen",
+              "x": 685,
+              "y": 310,
+              "w": 455,
+              "h": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": "archive",
+              "to": "select",
+              "ports": "bottom-top",
+              "label": "谱系与分数",
+              "kind": "main"
+            },
+            {
+              "from": "select",
+              "to": "diag",
+              "ports": "right-left",
+              "label": "选中父代 A_p",
+              "kind": "main"
+            },
+            {
+              "from": "diag",
+              "to": "self_edit",
+              "ports": "right-left",
+              "label": "改进目标",
+              "kind": "main"
+            },
+            {
+              "from": "self_edit",
+              "to": "sanity",
+              "ports": "right-left",
+              "label": "候选 A_child",
+              "kind": "main"
+            },
+            {
+              "from": "sanity",
+              "to": "bench",
+              "ports": "bottom-top",
+              "label": "存活后代",
+              "kind": "main"
+            },
+            {
+              "from": "bench",
+              "to": "archive",
+              "ports": "left-bottom",
+              "via": [
+                [
+                  520,
+                  355
+                ],
+                [
+                  520,
+                  470
+                ],
+                [
+                  200,
+                  470
+                ]
+              ],
+              "label": "不论是否超越历史最高均入档（保留踏脚石）",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "多样化父代采样",
+            "detail_zh": "按历史基准得分与已有子代数量的加权分布，从演化档案中抽取待改父代。",
+            "detail_en": "Sample a parent agent from the archive balancing benchmark score and exploration novelty."
+          },
+          {
+            "label": "失败日志诊断",
+            "detail_zh": "诊断模块读取父代在编码任务中的失败轨迹，提出下一轮待解决的工程缺陷。",
+            "detail_en": "Diagnose concrete failure modes from the parent agent’s past benchmark logs."
+          },
+          {
+            "label": "智能体自写补丁",
+            "detail_zh": "由父代智能体自己在隔离容器中定位并修改自身源码（工具、规划、编辑逻辑）。",
+            "detail_en": "The parent agent edits its own repository inside an isolated container."
+          },
+          {
+            "label": "存活与编辑力检查",
+            "detail_zh": "校验新版本可正常运行且未破坏“继续编辑代码”的基本自修改能力。",
+            "detail_en": "Verify the child compiles and retains functional code-editing capability."
+          },
+          {
+            "label": "沙箱实证评估",
+            "detail_zh": "在 SWE-bench / Polyglot 评测集上运行子代智能体并记录真实通过率与轨迹。",
+            "detail_en": "Evaluate the surviving child on coding benchmarks to measure empirical performance."
+          },
+          {
+            "label": "开放入档迭代",
+            "detail_zh": "将所有通过存活检查的子代纳入分支档案树，作为后续跨代演化的潜在踏脚石。",
+            "detail_en": "Admit the child into the open-ended archive tree as a potential stepping stone for later rounds."
+          }
+        ]
+      },
+      {
+        "id": "alphaevolve",
+        "record_id": "arxiv:2506.13131",
+        "name": "AlphaEvolve",
+        "subtitle_zh": "演化程序数据库 + 级联自动验证器驱动科学算法发现",
+        "subtitle_en": "Evolutionary Program Database + Automated Verification Cascades for Algorithmic Discovery",
+        "date": "2025-06-16",
+        "families": [
+          "D",
+          "F"
+        ],
+        "depth": "L1 / L2 (Program + Meta-Prompt)",
+        "accent": "#a5b4fc",
+        "institutions_zh": "Google DeepMind",
+        "institutions_en": "Google DeepMind",
+        "primary_url": "https://arxiv.org/abs/2506.13131",
+        "official_repo": null,
+        "signature_zh": "可演化代码区块 Diff + MAP-Elites 多样性程序库 + 廉价到昂贵的级联验证 + 独立元提示演化库",
+        "signature_en": "Diff-based code evolution + MAP-Elites program database + tiered evaluation cascades + meta-prompt evolution",
+        "highlight_zh": "将 FunSearch 升级为工程级全文件程序演化引擎：协同快模型（广度探索）与强模型（深度突破）生成 Diff，通过级联验证器过滤低效解并同时优化多目标指标，已发现刷新 56 年纪录的 4×4 复矩阵乘法算法并直接优化 Google 数据中心调度与 TPU/Gemini 训练算子。",
+        "highlight_en": "Scales LLM evolutionary search to full multi-function codebases with fast/frontier model ensembles, MAP-Elites diversity, evaluation cascades, and optional meta-prompt co-evolution—discovering new matrix multiplication and systems kernels.",
+        "mutable_zh": "人工标注的 EVOLVE-BLOCK 可变程序源码、演化程序数据库；可选的独立元提示（Meta-Prompt）数据库",
+        "mutable_en": "Marked EVOLVE-BLOCK source code, evolutionary program archive, and optional meta-prompt database",
+        "frozen_zh": "Gemini 底层模型权重；人工编写的确定性自动评估函数与级联测试边界；外层分布式调度框架",
+        "frozen_en": "Gemini model weights; human-authored deterministic evaluators & cascades; outer evolutionary controller",
+        "reported_results_zh": "发现 48 次标量乘法的 4×4 复矩阵乘法算法（打破 Strassen 1969 记录），提升 Gemini 关键算子速度 23% 与 Google 集群调度效率 0.7%（作者报告，未独立复现）。",
+        "reported_results_en": "Discovered 48-multiplication 4×4 complex matrix multiplication, 23% faster Gemini kernel, and 0.7% Google fleet scheduling recovery (author-reported).",
+        "caveats_zh": "强依赖可编程、低延迟且防作弊的确定性自动评估器；属于“固定外层优化器驱动的程序发现”，不等于模型自主改写自身训练算法。",
+        "caveats_en": "Strictly requires fast, cheat-resistant automated evaluators; evolving programs under a fixed outer optimizer is distinct from autonomous weight/algorithm self-rewriting.",
+        "architecture": {
+          "caption_zh": "MAP-Elites 程序库 + 独立元提示库 → 异构 LLM 集成生成 Diff → 由快到慢级联自动验证器回写多维指标",
+          "caption_en": "MAP-Elites program & meta-prompt databases feed heterogeneous LLM ensembles producing diffs filtered by fast-to-slow evaluation cascades",
+          "regions": [
+            {
+              "label": "双演化数据库（Programs & Meta-Prompts）",
+              "x": 30,
+              "y": 100,
+              "w": 330,
+              "h": 350
+            },
+            {
+              "label": "异构提议与级联验证（Ensemble Diff & Cascade Eval）",
+              "x": 390,
+              "y": 100,
+              "w": 780,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "prog_db",
+              "label": "演化程序数据库",
+              "sub": "MAP-Elites / 岛屿多样性档案",
+              "role": "store",
+              "x": 55,
+              "y": 145,
+              "w": 280,
+              "h": 96
+            },
+            {
+              "id": "prompt_db",
+              "label": "Meta-Prompt 库",
+              "sub": "可选演化变异提示模板",
+              "role": "meta",
+              "x": 55,
+              "y": 310,
+              "w": 280,
+              "h": 90
+            },
+            {
+              "id": "sampler",
+              "label": "上下文提示构造器",
+              "sub": "拼装父程序 + 灵感样本 + 历史分",
+              "role": "mutable",
+              "x": 420,
+              "y": 215,
+              "w": 195,
+              "h": 96
+            },
+            {
+              "id": "llm",
+              "label": "异构 LLM 集成",
+              "sub": "Flash 广度采样 + Pro 深度突破",
+              "role": "frozen",
+              "x": 650,
+              "y": 145,
+              "w": 225,
+              "h": 92
+            },
+            {
+              "id": "diff",
+              "label": "Diff 补丁应用器",
+              "sub": "精准替换 EVOLVE-BLOCK 代码块",
+              "role": "mutable",
+              "x": 650,
+              "y": 310,
+              "w": 225,
+              "h": 90
+            },
+            {
+              "id": "cascade",
+              "label": "级联自动验证器",
+              "sub": "快检淘汰 → 完整基准 → 多目标评分",
+              "role": "gate",
+              "x": 915,
+              "y": 215,
+              "w": 230,
+              "h": 96
+            }
+          ],
+          "edges": [
+            {
+              "from": "prog_db",
+              "to": "sampler",
+              "ports": "right-top",
+              "label": "父代+灵感",
+              "kind": "main"
+            },
+            {
+              "from": "prompt_db",
+              "to": "sampler",
+              "ports": "right-bottom",
+              "label": "演化提示",
+              "kind": "main"
+            },
+            {
+              "from": "sampler",
+              "to": "llm",
+              "ports": "right-left",
+              "label": "丰富提示",
+              "kind": "main"
+            },
+            {
+              "from": "llm",
+              "to": "diff",
+              "ports": "bottom-top",
+              "label": "SEARCH/REPLACE Diff",
+              "kind": "main"
+            },
+            {
+              "from": "diff",
+              "to": "cascade",
+              "ports": "right-left",
+              "label": "可执行程序",
+              "kind": "main"
+            },
+            {
+              "from": "cascade",
+              "to": "prog_db",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  1030,
+                  478
+                ],
+                [
+                  195,
+                  478
+                ]
+              ],
+              "label": "多维分数与特征回写入库（并可选反馈 Meta-Prompt）",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "采样父代与灵感",
+            "detail_zh": "从 MAP-Elites 程序库抽取高分父程序与若干高多样性灵感程序，并载入当前提示模板。",
+            "detail_en": "Sample a parent plus diverse inspiration programs from the archive alongside prompt instructions."
+          },
+          {
+            "label": "异构模型生成 Diff",
+            "detail_zh": "混合调度低延迟模型与高推理模型，以 SEARCH/REPLACE Diff 形式提出局部算法改写。",
+            "detail_en": "Query fast and frontier LLMs in parallel to propose targeted SEARCH/REPLACE code diffs."
+          },
+          {
+            "label": "应用并语法检查",
+            "detail_zh": "将 Diff 精准注入 EVOLVE-BLOCK，第一时间拦截语法与运行时崩溃。",
+            "detail_en": "Apply diffs to marked EVOLVE-BLOCK regions and reject syntax or runtime failures early."
+          },
+          {
+            "label": "级联自动评估",
+            "detail_zh": "由廉价快测逐步升级至昂贵完整验证，在多指标（正确性/速度/复杂度）上打分。",
+            "detail_en": "Run evaluation cascades from cheap smoke tests up to full multi-objective scoring."
+          },
+          {
+            "label": "多维档案更新",
+            "detail_zh": "依据得分与行为特征写入程序数据库，保留帕累托前沿与跨岛多样性。",
+            "detail_en": "Insert scored programs into the diversity-preserving archive across quality-diversity cells."
+          },
+          {
+            "label": "元提示协同演化",
+            "detail_zh": "可选地根据下游生成成功率演化 Meta-Prompt 数据库，提升后续轮次提案命中率。",
+            "detail_en": "Optionally co-evolve the meta-prompt archive using downstream mutation success feedback."
+          }
+        ]
+      },
+      {
+        "id": "seal",
+        "record_id": "arxiv:2506.10943",
+        "name": "SEAL",
+        "subtitle_zh": "自编辑生成 × 测试时 LoRA 权重更新 × 外层强化学习闭环",
+        "subtitle_en": "Self-Adapting LLMs via RL-Trained Self-Edits & Persistent LoRA Updates",
+        "date": "2025-06-12",
+        "families": [
+          "A",
+          "B",
+          "F"
+        ],
+        "depth": "L2 / L3 (Weight Self-Edit RL)",
+        "accent": "#5eead4",
+        "institutions_zh": "MIT (Massachusetts Institute of Technology)",
+        "institutions_en": "Massachusetts Institute of Technology",
+        "primary_url": "https://arxiv.org/abs/2506.10943",
+        "official_repo": "https://github.com/Continual-Intelligence/SEAL",
+        "signature_zh": "模型自己生成“自适应训练数据 + 微调超参指令（Self-Edit）”，以外层下游得分反过来 RL 训练“怎么写 Self-Edit”",
+        "signature_en": "Model writes its own synthetic training data & update hyperparameters (Self-Edit), RL-trained by post-update downstream reward",
+        "highlight_zh": "参数级自改进（Family A）的经典范式：将“知识吸收 / 少样本适应”拆成内层梯度更新 θ′=SFT(θ, e) 与外层强化学习（ReST-EM）——不再靠人工写合成数据配方，而是让模型通过真实权重更新后的下游评测回报，学会如何给自己构造最有效的训练样本与学习率。",
+        "highlight_en": "Canonical Family-A paradigm coupling inner-loop LoRA fine-tuning θ′=SFT(θ, e) with outer-loop RL (ReST-EM), teaching the model to author optimal synthetic training data and hyperparameters for its own weight updates.",
+        "mutable_zh": "内层：任务特化 LoRA 权重 θ′；外层：负责生成 Self-Edit 的模型权重 θ",
+        "mutable_en": "Inner loop: task-adapted LoRA weights θ′; Outer loop: self-edit generator weights θ",
+        "frozen_zh": "内层 SFT/LoRA 优化算法本身（仍由 SGD 写入权重）；外层 ReST-EM 训练协议与下游验证任务集",
+        "frozen_en": "Inner SGD/LoRA optimizer algorithm; outer ReST-EM RL loop and external evaluation tasks",
+        "reported_results_zh": "知识内化（SQuAD 无原文问答）准确率从 33.5% 提升至 47.0%（超越 GPT-4.1 合成数据）；ARC 少样本自适应从 20% 提升至 72.5%（作者报告，未独立复现）。",
+        "reported_results_en": "Knowledge incorporation on SQuAD raised accuracy from 33.5% to 47.0% (surpassing GPT-4.1 synthetic data); ARC few-shot adaptation rose from 20% to 72.5% (author-reported).",
+        "caveats_zh": "持续多轮自编辑存在灾难性遗忘；外层 RL 每条样本都需触发完整内层微调+评测，算力开销显著；参数更新仍委托 SGD 执行。",
+        "caveats_en": "Sequential self-edits suffer catastrophic forgetting; outer RL requires expensive inner fine-tuning per rollout; gradient descent still executes the parameter update.",
+        "architecture": {
+          "caption_zh": "外层策略 θ 生成 Self-Edit（合成数据+超参）→ 内层 LoRA SFT 产出 θ′ → 下游验证得分作 RL 奖励反哺更新 θ",
+          "caption_en": "Outer policy θ generates Self-Edits → inner LoRA SFT produces θ′ → downstream eval reward trains θ via ReST-EM",
+          "regions": [
+            {
+              "label": "内层：测试时持久权重适应（Inner SFT / LoRA）",
+              "x": 30,
+              "y": 100,
+              "w": 695,
+              "h": 350
+            },
+            {
+              "label": "外层：学习如何自编辑（Outer ReST-EM RL）",
+              "x": 755,
+              "y": 100,
+              "w": 415,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "ctx",
+              "label": "新语境 / 少样本任务",
+              "sub": "待内化文章或 ARC 示例",
+              "role": "frozen",
+              "x": 55,
+              "y": 215,
+              "w": 185,
+              "h": 92
+            },
+            {
+              "id": "gen",
+              "label": "Self-Edit 生成器 θ",
+              "sub": "输出合成 QA 衍生数据 + 超参指令",
+              "role": "meta",
+              "x": 275,
+              "y": 145,
+              "w": 215,
+              "h": 92
+            },
+            {
+              "id": "sft",
+              "label": "内层 LoRA 微调",
+              "sub": "θ′(e) = SFT(θ, e)（SGD 写入）",
+              "role": "mutable",
+              "x": 525,
+              "y": 145,
+              "w": 175,
+              "h": 92
+            },
+            {
+              "id": "adapted",
+              "label": "适应后权重 θ′",
+              "sub": "脱离原上下文直接解题",
+              "role": "store",
+              "x": 525,
+              "y": 310,
+              "w": 175,
+              "h": 92
+            },
+            {
+              "id": "eval",
+              "label": "下游任务评测",
+              "sub": "计算真实适应增益奖励 r(e)",
+              "role": "gate",
+              "x": 785,
+              "y": 145,
+              "w": 355,
+              "h": 92
+            },
+            {
+              "id": "rl",
+              "label": "外层 ReST-EM 更新",
+              "sub": "筛选高奖励 Self-Edit 强化生成器 θ",
+              "role": "mutable",
+              "x": 785,
+              "y": 310,
+              "w": 355,
+              "h": 92
+            }
+          ],
+          "edges": [
+            {
+              "from": "ctx",
+              "to": "gen",
+              "ports": "right-left",
+              "label": "输入语境 C",
+              "kind": "main"
+            },
+            {
+              "from": "gen",
+              "to": "sft",
+              "ports": "right-left",
+              "label": "Self-Edit e",
+              "kind": "main"
+            },
+            {
+              "from": "sft",
+              "to": "adapted",
+              "ports": "bottom-top",
+              "label": "梯度更新",
+              "kind": "main"
+            },
+            {
+              "from": "adapted",
+              "to": "eval",
+              "ports": "right-left",
+              "label": "无提示测试",
+              "kind": "main"
+            },
+            {
+              "from": "eval",
+              "to": "rl",
+              "ports": "bottom-top",
+              "label": "标量奖励 r(e)",
+              "kind": "main"
+            },
+            {
+              "from": "rl",
+              "to": "gen",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  962,
+                  474
+                ],
+                [
+                  382,
+                  474
+                ]
+              ],
+              "label": "更新 Self-Edit 生成策略 θ_{k+1}",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "读入新知识/任务",
+            "detail_zh": "给定一段新文章或少样本推理示例，要求模型把能力内化进自身权重。",
+            "detail_en": "Receive a new passage or few-shot task to internalize directly into weights."
+          },
+          {
+            "label": "采样多组 Self-Edit",
+            "detail_zh": "当前策略 θ 生成候选 Self-Edit（包含自拟训练样本、改写逻辑或 LoRA 超参配置）。",
+            "detail_en": "Sample candidate Self-Edits specifying synthetic training examples and update directives."
+          },
+          {
+            "label": "内层 LoRA SFT 更新",
+            "detail_zh": "对每条 Self-Edit 执行梯度微调 θ′=SFT(θ, e)，得到独立候选权重。",
+            "detail_en": "Apply inner-loop LoRA SFT θ′=SFT(θ, e) to produce adapted parameter candidates."
+          },
+          {
+            "label": "脱上下文下游验证",
+            "detail_zh": "移除原始文章提示，直接用 θ′ 回答验证问题，计算每个 Self-Edit 的真实增益奖励。",
+            "detail_en": "Evaluate θ′ without the source passage to obtain ground-truth adaptation rewards."
+          },
+          {
+            "label": "筛选正向编辑轨迹",
+            "detail_zh": "ReST-EM 过滤掉无增益或退化的 Self-Edit，仅保留带来实质提升的生成轨迹。",
+            "detail_en": "Filter candidate Self-Edits via ReST-EM, keeping only those yielding positive downstream gain."
+          },
+          {
+            "label": "外层强化更新 θ",
+            "detail_zh": "在保留的高回报 Self-Edit 上更新生成器 θ，使下一代模型更擅长自我教学。",
+            "detail_en": "Fine-tune generator θ on winning Self-Edits so future generations author stronger updates."
+          }
+        ]
+      },
+      {
+        "id": "selfwrite",
+        "record_id": "arxiv:2611.29513",
+        "name": "SELFWRITE",
+        "subtitle_zh": "无梯度白盒自权重编辑：LLM 亲自写 Python 程序改写自身参数",
+        "subtitle_en": "Gradient-Free Recursive Self-Editing: LLMs Program Their Own Low-Rank Weight Edits",
+        "date": "2026-11-22",
+        "families": [
+          "A",
+          "F"
+        ],
+        "depth": "L2 / L3 (White-Box Weight Code)",
+        "accent": "#d8b4fe",
+        "institutions_zh": "未核验（v1 首页仅列作者名）",
+        "institutions_en": "Unverified (v1 lists author names only)",
+        "primary_url": "https://arxiv.org/abs/2611.29513",
+        "official_repo": null,
+        "signature_zh": "零反向传播、零梯度工具——模型在 Python 沙箱白盒读取自身激活与奇异方向，编程构造秩一权重编辑并交由编辑后模型续写",
+        "signature_en": "Zero backprop & zero gradients: model inspects its own activations in Python, programs low-rank weight edits, and hands off to the edited model",
+        "highlight_zh": "打破“只要改权重就必须交给 SGD”的惯例：每代模型在持久 Python 会话中直接比对自身答对与答错题目的中间层激活差异，组合奇异值分解与秩一投影编程算出权重增量，经隐藏门控严格合并后，由权重已被改写的新模型 M_{g+1} 亲自编写下一代修改程序。",
+        "highlight_en": "Breaks the assumption that SGD must write every weight change: each generation inspects its own right vs. wrong layer activations in Python, programs a white-box low-rank edit, merges strictly improving edits on a hidden gate, and hands off to M_{g+1}.",
+        "mutable_zh": "模型自身实际权重矩阵 M_g → M_{g+1}（经由低秩/秩一白盒编辑合并）",
+        "mutable_en": "Actual model weight matrices M_g → M_{g+1} via merged low-rank/rank-one programmatic edits",
+        "frozen_zh": "无网络 Python 工具沙箱与白盒原语接口（SVD/激活抽取/张量计算）；隐藏门控验证集与单次评分规则",
+        "frozen_en": "Network-isolated Python sandbox & white-box tensor primitives; hidden gate set & strict-improvement merger",
+        "reported_results_zh": "Qwen3.8-27B / DAPO-Math 经过 5 代零梯度自编辑：门控准确率 73.95% → 76.45%，盲测集 avg@4 76.30% → 77.75%、pass@4 82.60% → 84.80%（作者报告，未独立复现）。",
+        "reported_results_en": "5 gradient-free generations on Qwen3.8-27B / DAPO-Math: gate 73.95%→76.45%, unseen test avg@4 76.30%→77.75%, pass@4 82.60%→84.80% (author-reported).",
+        "caveats_zh": "依赖外部隐藏门控验证集筛选候选；目前仅验证 5 代数学基准，长期稳定性未知；v1 首页未披露机构且尚无官方公开源码。",
+        "caveats_en": "Relies on a hidden external gate set; tested only for 5 math generations; v1 header omits affiliations and no official repo is verified.",
+        "architecture": {
+          "caption_zh": "当前模型 M_g 答题并读取自身正误激活 → 在持久 Python 沙箱编写低秩权重编辑程序 → 隐藏门控择优合并为 M_{g+1} 接管下一代",
+          "caption_en": "Current model M_g inspects its own right/wrong activations in Python to program low-rank weight edits; hidden gate merges best edit into M_{g+1}",
+          "regions": [
+            {
+              "label": "白盒内省与程序化编辑（White-Box Python Sandbox · 无梯度）",
+              "x": 30,
+              "y": 100,
+              "w": 720,
+              "h": 350
+            },
+            {
+              "label": "严格门控与代际权重交接（Gate & Handoff）",
+              "x": 780,
+              "y": 100,
+              "w": 390,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "model",
+              "label": "当前模型 M_g",
+              "sub": "既作解题者，又作白盒权重程序员",
+              "role": "meta",
+              "x": 55,
+              "y": 215,
+              "w": 200,
+              "h": 96
+            },
+            {
+              "id": "batch",
+              "label": "新训练题推理",
+              "sub": "区分答对轨迹 vs 答错轨迹",
+              "role": "frozen",
+              "x": 295,
+              "y": 135,
+              "w": 195,
+              "h": 86
+            },
+            {
+              "id": "act",
+              "label": "白盒激活与权重探针",
+              "sub": "提取层激活对比 · SVD 奇异方向",
+              "role": "store",
+              "x": 295,
+              "y": 315,
+              "w": 195,
+              "h": 86
+            },
+            {
+              "id": "prog",
+              "label": "自编权重编辑程序",
+              "sub": "Python 构造秩一投影/低秩 ΔW",
+              "role": "mutable",
+              "x": 530,
+              "y": 215,
+              "w": 195,
+              "h": 96
+            },
+            {
+              "id": "gate",
+              "label": "隐藏门控集单次评测",
+              "sub": "严格优于 M_g 方可晋级（防泄漏）",
+              "role": "gate",
+              "x": 810,
+              "y": 145,
+              "w": 330,
+              "h": 92
+            },
+            {
+              "id": "merge",
+              "label": "合并产出 M_{g+1}",
+              "sub": "永久写入低秩编辑 · 移交下代自编辑",
+              "role": "mutable",
+              "x": 810,
+              "y": 310,
+              "w": 330,
+              "h": 92
+            }
+          ],
+          "edges": [
+            {
+              "from": "model",
+              "to": "batch",
+              "ports": "top-left",
+              "label": "生成解答",
+              "kind": "main"
+            },
+            {
+              "from": "batch",
+              "to": "act",
+              "ports": "bottom-top",
+              "label": "正误样本对",
+              "kind": "main"
+            },
+            {
+              "from": "model",
+              "to": "act",
+              "ports": "bottom-left",
+              "label": "读取自身张量",
+              "kind": "main"
+            },
+            {
+              "from": "act",
+              "to": "prog",
+              "ports": "right-left",
+              "label": "激活差异方向",
+              "kind": "main"
+            },
+            {
+              "from": "prog",
+              "to": "gate",
+              "ports": "right-left",
+              "label": "候选 ΔW 列表",
+              "kind": "main"
+            },
+            {
+              "from": "gate",
+              "to": "merge",
+              "ports": "bottom-top",
+              "label": "最优严格提升编辑",
+              "kind": "main"
+            },
+            {
+              "from": "merge",
+              "to": "model",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  975,
+                  478
+                ],
+                [
+                  155,
+                  478
+                ]
+              ],
+              "label": "后继模型 M_{g+1} 亲自编写下一代权重修改",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "新题批量自测",
+            "detail_zh": "当前代模型 M_g 在新鲜训练数学题上采样推理，切分出答对与答错样本集合。",
+            "detail_en": "Run current model M_g on fresh training problems and split right vs. wrong outputs."
+          },
+          {
+            "label": "白盒激活内省",
+            "detail_zh": "在隔离 Python 会话中调用工具 GPU，抽取各层正误激活对比与权重奇异方向。",
+            "detail_en": "Inspect layer activation contrasts and singular directions in a persistent Python sandbox."
+          },
+          {
+            "label": "编程构造低秩 ΔW",
+            "detail_zh": "模型编写 Python 张量计算脚本（如投影剔除错误对比方向），生成多份候选低秩编辑。",
+            "detail_en": "Model authors Python programs using rank-one projections and tensor primitives to build ΔW."
+          },
+          {
+            "label": "热加载候选权重",
+            "detail_zh": "通过 vLLM LoRA 热加载接口将候选低秩增量临时挂载到 M_g，无须任何反向传播。",
+            "detail_en": "Hot-load candidate low-rank edits onto M_g replicas without running any gradient step."
+          },
+          {
+            "label": "隐藏门控严格筛选",
+            "detail_zh": "每个候选仅在隐藏门控集评分一次，只接受严格超越当前 M_g 的最佳编辑。",
+            "detail_en": "Grade each candidate once on a hidden gate set and accept only the best strictly improving edit."
+          },
+          {
+            "label": "合并交接 M_{g+1}",
+            "detail_zh": "将胜出 ΔW 合并进主权重得到 M_{g+1}，由改写后的新模型开启下一代白盒自编辑。",
+            "detail_en": "Merge the winning edit into M_{g+1}, which then reads its own updated weights for generation g+1."
+          }
+        ]
+      },
+      {
+        "id": "errorbook-rsi",
+        "record_id": "arxiv:2612.16674",
+        "name": "ErrorBook-RSI",
+        "subtitle_zh": "双账本错误书 + 外科修复：根治 RSI 中的“附带退化失控”",
+        "subtitle_en": "Two-Ledger Error Books & Surgical Repair to Control Collateral Regressions in RSI",
+        "date": "2026-12-10",
+        "families": [
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "depth": "L3 (Zero-Shot Meta Transfer)",
+        "accent": "#fda4af",
+        "institutions_zh": "哈尔滨工业大学 · 哈工大北京研究院 · 腾讯",
+        "institutions_en": "Harbin Institute of Technology · HIT Beijing · Tencent",
+        "primary_url": "https://arxiv.org/abs/2612.16674",
+        "official_repo": "https://github.com/zampttt/rsi-recursion-audit",
+        "signature_zh": "同起点审计揭示 HyperAgents 附带退化黑洞 → 双账本（待修退化 vs 待保收益）+ 单步外科修复 + 噪声校准门控",
+        "signature_en": "Same-start audit exposes HyperAgents collateral regressions → Two-Ledger Error Book + surgical repair + noise-calibrated gate",
+        "highlight_zh": "切中 2026 年底 RSI 最痛的实证发现：演化后的元智能体虽然更能攻克新题（16.3% vs 10.5%），却把原本做对的题改错 17.8% 导致留出净退步！ErrorBook-RSI 把父子逐题差异编译为“退化修复账本 + 收益保护账本”，执行定点外科修复并在元层级（EB-Meta）实现零样本跨领域迁移。",
+        "highlight_en": "Exposes an asymmetric failure in HyperAgents (higher newly-solved rate cancelled by uncontrolled collateral regressions), then introduces a Two-Ledger Error Book + surgical repair + noise-calibrated gate transferring zero-shot at the meta level.",
+        "mutable_zh": "任务级（EB-Task）：任务智能体代码与 Error Book；元级（EB-Meta）：领域无关的元改进器源码",
+        "mutable_en": "Task level (EB-Task): task agent code & Error Book; Meta level (EB-Meta): domain-agnostic improver code",
+        "frozen_zh": "底层基础模型权重；盲测留出集与同起点噪声标定基线；锁定搜索预算",
+        "frozen_en": "Foundation model weights; blind held-out split, self-noise calibration baseline, and locked budget",
+        "reported_results_zh": "EB-Task 在 IMO-GradingBench 击败贪心选择（8 胜 2 平 0 负，+3.6pp，p=0.0039），三代 Peer Review 退化降 4.0pp；EB-Meta 仅在 Peer Review 演化却将未见父代超额损失砍掉近 90% 并零样本迁移至 IMO-GradingBench（作者报告）。",
+        "reported_results_en": "EB-Task beats greedy selection 8W-2T-0L (+3.6pp) on IMO-GradingBench and cuts Peer Review regressions by 4.0pp; EB-Meta cuts excess loss by ~90% and transfers zero-shot across domains (author-reported).",
+        "caveats_zh": "当前实验聚焦 IMO-GradingBench 与 Peer Review 评审任务，底层模型权重冻结，对大型多文件软件仓库的泛化仍待进一步验证。",
+        "caveats_en": "Evaluated on IMO-GradingBench and Peer Review with frozen model weights; multi-file software engineering transfer remains open.",
+        "architecture": {
+          "caption_zh": "父子逐题对比编译双账本 Error Book → 触发一次定点外科修复（修退化且锁收益）→ 噪声校准门控晋级并可递归演化元改进器",
+          "caption_en": "Parent-vs-candidate diff compiles a Two-Ledger Error Book → one surgical repair fixing regressions while locking gains → noise-calibrated gate & EB-Meta",
+          "regions": [
+            {
+              "label": "任务层：双账本编译与外科修复（EB-Task）",
+              "x": 30,
+              "y": 100,
+              "w": 730,
+              "h": 350
+            },
+            {
+              "label": "元层级：零样本可迁移元改进器（EB-Meta）",
+              "x": 790,
+              "y": 100,
+              "w": 380,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "parent",
+              "label": "父代 vs 候选评测",
+              "sub": "同题集配对输出逐项胜负表",
+              "role": "frozen",
+              "x": 55,
+              "y": 215,
+              "w": 185,
+              "h": 92
+            },
+            {
+              "id": "reg",
+              "label": "账本 A：待修退化",
+              "sub": "父对子错条目（控制附带损伤）",
+              "role": "gate",
+              "x": 275,
+              "y": 135,
+              "w": 205,
+              "h": 86
+            },
+            {
+              "id": "gain",
+              "label": "账本 B：待保收益",
+              "sub": "父错子对条目（严禁修复回退）",
+              "role": "store",
+              "x": 275,
+              "y": 315,
+              "w": 205,
+              "h": 86
+            },
+            {
+              "id": "repair",
+              "label": "单步外科修复器",
+              "sub": "针对账本 A 补丁并守护账本 B",
+              "role": "mutable",
+              "x": 520,
+              "y": 215,
+              "w": 215,
+              "h": 92
+            },
+            {
+              "id": "gate",
+              "label": "噪声校准验收门",
+              "sub": "扣除自噪声底线判净收益晋级",
+              "role": "gate",
+              "x": 820,
+              "y": 145,
+              "w": 320,
+              "h": 90
+            },
+            {
+              "id": "meta",
+              "label": "EB-Meta 元改进器演化",
+              "sub": "锁定预算优化跨领域反退化编辑器",
+              "role": "meta",
+              "x": 820,
+              "y": 310,
+              "w": 320,
+              "h": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": "parent",
+              "to": "reg",
+              "ports": "top-left",
+              "label": "退化项",
+              "kind": "main"
+            },
+            {
+              "from": "parent",
+              "to": "gain",
+              "ports": "bottom-left",
+              "label": "新解项",
+              "kind": "main"
+            },
+            {
+              "from": "reg",
+              "to": "repair",
+              "ports": "right-top",
+              "label": "修复清单",
+              "kind": "main"
+            },
+            {
+              "from": "gain",
+              "to": "repair",
+              "ports": "right-bottom",
+              "label": "回归锁",
+              "kind": "main"
+            },
+            {
+              "from": "repair",
+              "to": "gate",
+              "ports": "right-left",
+              "label": "修复后候选",
+              "kind": "main"
+            },
+            {
+              "from": "gate",
+              "to": "parent",
+              "ports": "top-top",
+              "via": [
+                [
+                  980,
+                  118
+                ],
+                [
+                  147,
+                  118
+                ]
+              ],
+              "label": "净胜则晋级新父代",
+              "kind": "feedback"
+            },
+            {
+              "from": "gate",
+              "to": "meta",
+              "ports": "bottom-top",
+              "label": "超额损失审计信号",
+              "kind": "main"
+            },
+            {
+              "from": "meta",
+              "to": "repair",
+              "ports": "left-bottom",
+              "via": [
+                [
+                  627,
+                  355
+                ]
+              ],
+              "label": "更新元修复/提议策略（可零样本迁移）",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "生成候选与配对跑分",
+            "detail_zh": "由当前父代产出候选修改，并在同批评估题上对比父代与候选逐题结果。",
+            "detail_en": "Generate a candidate edit and evaluate parent vs. candidate item-by-item."
+          },
+          {
+            "label": "编译双账本 Error Book",
+            "detail_zh": "拆出“父对子错（待修退化）”与“父错子对（待保收益）”两份结构化账本。",
+            "detail_en": "Compile two ledgers: collateral regressions to fix vs. newly solved gains to preserve."
+          },
+          {
+            "label": "单步定点外科修复",
+            "detail_zh": "对照双账本执行一次精准补丁修复，专门消除附带退化而不破坏新获能力。",
+            "detail_en": "Execute one surgical repair targeting regressions while protecting newly gained items."
+          },
+          {
+            "label": "噪声校准门控",
+            "detail_zh": "结合预先测量的模型自噪声尺度判定真实净提升，拒绝噪声带内的虚假涨分。",
+            "detail_en": "Apply a noise-calibrated admission gate separating genuine net gains from evaluation noise."
+          },
+          {
+            "label": "盲测验证与留档",
+            "detail_zh": "晋级版本成为下一代父代，在完全隔离的盲测集审计净收益与退化率。",
+            "detail_en": "Promote passing candidates as next-round parents and audit net gain on blind holdouts."
+          },
+          {
+            "label": "EB-Meta 元层递归",
+            "detail_zh": "在锁定预算下用相同反退化机制演化元改进器自身，并零样本迁移至未见任务领域。",
+            "detail_en": "Recursively evolve domain-agnostic improvers (EB-Meta) under locked budgets for zero-shot transfer."
+          }
+        ]
+      },
+      {
+        "id": "specrsi",
+        "record_id": "arxiv:2610.16491",
+        "name": "SpecRSI",
+        "subtitle_zh": "投机草拟—校验分离：用 VATS 树搜索 + GVO 外层学习打破评测预算瓶颈",
+        "subtitle_en": "Speculative Draft–Verify RSI: Inner VATS Tree Search + Outer GVO Improver Learning",
+        "date": "2026-10-12",
+        "families": [
+          "D",
+          "E",
+          "F"
+        ],
+        "depth": "L3 (Outer GVO Improver)",
+        "accent": "#67e8f9",
+        "institutions_zh": "腾讯 AMS · 小红书 · 中国科学院大学 · 北京大学 · 腾讯混元 · 北航",
+        "institutions_en": "Tencent AMS · Xiaohongshu · UCAS · Peking University · Tencent Hunyuan · Beihang",
+        "primary_url": "https://arxiv.org/abs/2610.16491",
+        "official_repo": "https://github.com/SpecRSI-GPR/SpecRSI",
+        "signature_zh": "把投机解码思想搬进 Agent 演化：父代未跑完全量评测即提前草拟后继，但严格只采纳完整验证合格版本",
+        "signature_en": "Brings speculative decoding to RSI: drafts successors ahead of full parent evaluation while adopting only fully verified versions",
+        "highlight_zh": "直击 RSI 最大工程瓶颈——全量评估每一步中间候选会迅速烧干预算，而步数太少又错过跨步组合收益。SpecRSI 内层用验证感知树搜索（VATS）动态权衡“继续草拟”与“补做校验”，外层用群体校验优化（GVO）在冻结真实评估契约下更新改进器。",
+        "highlight_en": "Breaks the evaluation-budget bottleneck by decoupling speculative drafting from verified adoption: inner VATS allocates budget between drafting and checks, while outer GVO updates the improver from completed searches under a fixed verification contract.",
+        "mutable_zh": "内层：草拟/验证中的 Agent 搜索树与采纳版本；外层：改进器策略（轮间由 GVO 更新）",
+        "mutable_en": "Inner loop: speculative agent search tree & verified incumbent; Outer loop: improver updated between searches by GVO",
+        "frozen_zh": "单轮搜索期间改进器冻结；真实外部评估器与校验契约全程冻结",
+        "frozen_en": "Improver frozen during each inner search; real evaluator and verification contract stay strictly fixed",
+        "reported_results_zh": "等评估调用预算下：5 项科学优化终端收益超 Janus 60.0%–96.3%、AUBC 提升 32.1%–91.6%；跨 20 个骨干模型领先 MetaRSI-v1 1.30–2.70pp；SWE-Pro 胜率 +6.0pp 且省 9.2% token（作者报告）。",
+        "reported_results_en": "Matched eval-call budget: +60.0–96.3% terminal gain over Janus across 5 science tasks, +1.30–2.70pp over MetaRSI-v1 across 20 backbones, +6.0pp SWE-Pro at 9.2% lower tokens (author-reported).",
+        "caveats_zh": "单轮搜索内改进器不在线自改；依赖可靠且固定的真实评估契约兜底；本次未执行公开仓库实验复现。",
+        "caveats_en": "Improver updates occur only between completed searches; relies on a fixed real verification contract; not independently re-executed.",
+        "architecture": {
+          "caption_zh": "内层 VATS 动态分配“投机草拟 vs 补齐校验”且只采纳完整验证版本 → 外层 GVO 在冻结评估契约下更新改进器",
+          "caption_en": "Inner VATS allocates budget between speculative drafting and verification with strict verified adoption; outer GVO updates the improver under a fixed evaluator",
+          "regions": [
+            {
+              "label": "内层：投机草拟与选择性校验（VATS · 改进器轮内冻结）",
+              "x": 30,
+              "y": 100,
+              "w": 740,
+              "h": 350
+            },
+            {
+              "label": "外层：轮间改进器更新（GVO · 契约固定）",
+              "x": 800,
+              "y": 100,
+              "w": 370,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "vats",
+              "label": "VATS 预算调度器",
+              "sub": "按预期已验证续跑回报分配行动",
+              "role": "meta",
+              "x": 55,
+              "y": 215,
+              "w": 195,
+              "h": 96
+            },
+            {
+              "id": "draft",
+              "label": "投机草拟分支",
+              "sub": "基于未全评父代提前构造后继",
+              "role": "mutable",
+              "x": 295,
+              "y": 135,
+              "w": 205,
+              "h": 86
+            },
+            {
+              "id": "check",
+              "label": "选择性补齐校验",
+              "sub": "仅对高回报分支追加真实评估",
+              "role": "gate",
+              "x": 295,
+              "y": 315,
+              "w": 205,
+              "h": 86
+            },
+            {
+              "id": "adopt",
+              "label": "严格采纳闸门",
+              "sub": "仅完整通过真实校验者可晋级",
+              "role": "frozen",
+              "x": 540,
+              "y": 215,
+              "w": 205,
+              "h": 96
+            },
+            {
+              "id": "contract",
+              "label": "固定真实评估契约",
+              "sub": "外层不可篡改的统一验收基线",
+              "role": "frozen",
+              "x": 830,
+              "y": 145,
+              "w": 310,
+              "h": 88
+            },
+            {
+              "id": "gvo",
+              "label": "GVO 外层改进器更新",
+              "sub": "汇总完整搜索轨迹优化下一轮改进器",
+              "role": "mutable",
+              "x": 830,
+              "y": 310,
+              "w": 310,
+              "h": 92
+            }
+          ],
+          "edges": [
+            {
+              "from": "vats",
+              "to": "draft",
+              "ports": "top-left",
+              "label": "草拟预算",
+              "kind": "main"
+            },
+            {
+              "from": "vats",
+              "to": "check",
+              "ports": "bottom-left",
+              "label": "校验预算",
+              "kind": "main"
+            },
+            {
+              "from": "draft",
+              "to": "vats",
+              "ports": "bottom-top",
+              "label": "部分评估节点入树",
+              "kind": "feedback"
+            },
+            {
+              "from": "check",
+              "to": "adopt",
+              "ports": "right-left",
+              "label": "完整评估",
+              "kind": "main"
+            },
+            {
+              "from": "contract",
+              "to": "adopt",
+              "ports": "left-top",
+              "label": "校验标准",
+              "kind": "frozen"
+            },
+            {
+              "from": "adopt",
+              "to": "gvo",
+              "ports": "right-left",
+              "label": "搜索轨迹",
+              "kind": "main"
+            },
+            {
+              "from": "gvo",
+              "to": "vats",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  985,
+                  474
+                ],
+                [
+                  152,
+                  474
+                ]
+              ],
+              "label": "轮间更新改进器 → 强化下轮投机草拟与预算分配",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "预测续跑回报",
+            "detail_zh": "VATS 根据当前搜索树节点的部分评估与方差，估计继续草拟与补齐校验的预期净回报。",
+            "detail_en": "VATS estimates expected verified continuation return across partially evaluated tree nodes."
+          },
+          {
+            "label": "投机草拟后继",
+            "detail_zh": "无需等待父代跑完全部测试，提前延伸多步修改链以探索深层协同改进。",
+            "detail_en": "Draft multi-step successor edits ahead of full predecessor evaluation to reach deeper gains."
+          },
+          {
+            "label": "按需分配真实验证",
+            "detail_zh": "仅对高潜力草拟路径补齐剩余真实评估调用，把昂贵评测集中在胜率最高分支。",
+            "detail_en": "Selectively spend real evaluator calls on promising speculative continuations."
+          },
+          {
+            "label": "严格全检采纳",
+            "detail_zh": "草拟不等于采纳——只有跑完全部真实评估且满足合格条件的版本才能取代 incumbent。",
+            "detail_en": "Enforce strict adoption: only fully verified, admissible versions can become the new incumbent."
+          },
+          {
+            "label": "收集完整搜索反馈",
+            "detail_zh": "一轮搜索结束后汇总全部草拟、剪枝与验证结果，保持真实评估契约不变。",
+            "detail_en": "Collect completed search outcomes under the unchanged verification contract."
+          },
+          {
+            "label": "GVO 轮间更新改进器",
+            "detail_zh": "外层群体校验优化（GVO）更新改进器参数/策略，提升下一轮投机草拟命中率并迁移跨骨干。",
+            "detail_en": "Update the improver via Group Verification Optimization between searches to boost future search."
+          }
+        ]
+      }
+    ]
   }
 }

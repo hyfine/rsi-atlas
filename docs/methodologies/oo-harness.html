@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-oo-harness">
+<title id="ma-title-oo-harness">OO-Harness 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-oo-harness" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-oo-harness" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity=".15"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-oo-harness" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-oo-harness-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-oo-harness-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-oo-harness-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-oo-harness-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-oo-harness-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-oo-harness" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-oo-harness-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7dd3fc"/></marker>
+  <marker id="ma-oo-harness-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-oo-harness-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-oo-harness)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-oo-harness)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-oo-harness)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#7dd3fc" fill-opacity=".14" stroke="#7dd3fc" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L1 / L2 (Class Hierarchy)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">OO-Harness · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">UIUC · Google Cloud AI Research · 2026-10-20</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">离线发现期按任务簇演化 OOP 子类树 → 部署期冻结层级并由基线轨迹路由器选择单一完整实例或安全回退</text>
+  <g><rect x="30" y="100" width="685" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="48" y="124" fill="#7dd3fc" font-size="13" font-weight="650">离线发现期：聚类 + OOP 子类演化（Discovery Evolution）</text></g>
+<g><rect x="745" y="100" width="425" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="763" y="124" fill="#7dd3fc" font-size="13" font-weight="650">在线部署期：冻结层级 + 轨迹路由（Frozen Deployment）</text></g>
+  <path d="M234 189L282 189" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-oo-harness-main)"/>
+<path d="M486 189L534 189" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-oo-harness-main)"/>
+<path d="M616 233L502 363" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-oo-harness-main)"/>
+<path d="M392 318L384 233" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-oo-harness-feed)"/>
+<path d="M616 233L616 434L141 434L141 408" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-oo-harness-feed)"/>
+<path d="M141 318L384 233" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-oo-harness-main)"/>
+<path d="M502 363L775 363" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-oo-harness-main)"/>
+<path d="M957.5 233L957.5 318" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-oo-harness-main)"/>
+  <g class="arch-node" data-node="0" data-component="cluster"><rect class="node-box" x="48" y="145" width="186" height="88" rx="14" fill="url(#ng-oo-harness-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-oo-harness)"/><rect x="60" y="154" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="83.5" y="166" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="141" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">基线运行与聚类</text><text x="141" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">H0 跑 Discovery · 聚失败簇</text></g>
+<g class="arch-node" data-node="1" data-component="evo"><rect class="node-box" x="282" y="145" width="204" height="88" rx="14" fill="url(#ng-oo-harness-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-oo-harness)"/><rect x="294" y="154" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="314.2" y="166" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="384" y="189" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Evolution Agent</text><text x="384" y="209" text-anchor="middle" fill="#9fb7cd" font-size="11.5">选簇与父类 · override /</text><text x="384" y="225" text-anchor="middle" fill="#9fb7cd" font-size="11.5">super()</text></g>
+<g class="arch-node" data-node="2" data-component="local"><rect class="node-box" x="534" y="145" width="164" height="88" rx="14" fill="url(#ng-oo-harness-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-oo-harness)"/><rect x="546" y="154" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="566.2" y="166" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="616" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">簇局部验收门</text><text x="616" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">仅目标簇实跑 + 领域检查</text></g>
+<g class="arch-node" data-node="3" data-component="lessons"><rect class="node-box" x="48" y="318" width="186" height="90" rx="14" fill="url(#ng-oo-harness-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-oo-harness)"/><rect x="60" y="327" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="83.5" y="339" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="141" y="367" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">设计 / 路由经验库</text><text x="141" y="387" text-anchor="middle" fill="#9fb7cd" font-size="11.5">成败记录提炼文本规则</text></g>
+<g class="arch-node" data-node="4" data-component="tree"><rect class="node-box" x="282" y="318" width="220" height="90" rx="14" fill="url(#ng-oo-harness-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-oo-harness)"/><rect x="294" y="327" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="324.1" y="339" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="392" y="367" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">OOP 类层级树</text><text x="392" y="387" text-anchor="middle" fill="#9fb7cd" font-size="11.5">Base → s7 → s30（单实例复用）</text></g>
+<g class="arch-node" data-node="5" data-component="base_run"><rect class="node-box" x="775" y="145" width="365" height="88" rx="14" fill="url(#ng-oo-harness-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-oo-harness)"/><rect x="787" y="154" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="813.8" y="166" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="957.5" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">新任务先跑 Base</text><text x="957.5" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">产出可观察基线轨迹（无工具路由）</text></g>
+<g class="arch-node" data-node="6" data-component="router"><rect class="node-box" x="775" y="318" width="365" height="90" rx="14" fill="url(#ng-oo-harness-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-oo-harness)"/><rect x="787" y="327" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="807.2" y="339" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="957.5" y="367" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Trajectory Router</text><text x="957.5" y="387" text-anchor="middle" fill="#9fb7cd" font-size="11.5">任务+基线轨迹+冻结经验 → 选子类或复用 Base</text></g>
+  <g><rect x="232.75" y="155.5" width="50.5" height="20" rx="10" fill="#081221" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="1"/><text x="258" y="169" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">任务簇</text></g>
+  <g><rect x="479" y="155.5" width="62" height="20" rx="10" fill="#081221" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="1"/><text x="510" y="169" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">候选子类</text></g>
+  <g><rect x="522.25" y="286.5" width="73.5" height="20" rx="10" fill="#081221" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="1"/><text x="559" y="300" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">通过入类树</text></g>
+  <g><rect x="357" y="264.5" width="62" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="388" y="278" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">可选父类</text></g>
+  <g><rect x="296.25" y="410.5" width="165.5" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="379" y="424" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">成败记录更新经验与簇优先级</text></g>
+  <g><rect x="232" y="264.5" width="62" height="20" rx="10" fill="#081221" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="1"/><text x="263" y="278" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">设计经验</text></g>
+  <g><rect x="590.75" y="339.5" width="96.5" height="20" rx="10" fill="#081221" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="1"/><text x="639" y="353" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">冻结类树与经验</text></g>
+  <g><rect x="909.75" y="264.5" width="96.5" height="20" rx="10" fill="#081221" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="1"/><text x="958" y="278" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">可观察基线轨迹</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#7dd3fc"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：发现期：可执行 Harness 类层级源码；任务簇划分与搜索优先级；Design Lessons 与 Routing Lessons</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：Executor（Gemini 3.5 Flash）与 Router 模型权重；部署前冻结全部类层级与经验；测试期严禁接触评分器</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：以 OOP 继承（subclass / override / super()）解决多任务冲突 + 部署期先跑基线再路由防 OOD 负迁移</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 arxiv:2610.28380 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-oo-harness">
+<title id="mf-title-oo-harness">OO-Harness 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-oo-harness" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-oo-harness" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity=".14"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-oo-harness" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-oo-harness" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7dd3fc"/></marker>
+  <marker id="mfb-oo-harness" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-oo-harness)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-oo-harness)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">OO-Harness · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">面向对象 Harness 类层级演化 + 基线轨迹感知安全路由</text>
+  <path d="M342 152H444" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-oo-harness)"/>
+  <path d="M752 152H854" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-oo-harness)"/>
+  <path d="M1010 202V260" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-oo-harness)"/>
+  <path d="M858 314H756" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-oo-harness)"/>
+  <path d="M448 314H346" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-oo-harness)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-oo-harness)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-oo-harness)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Discovery 聚类</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">用基线 H0 运行发现任务集，</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">按共享执行需求与失败模式划分任务簇。</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-oo-harness)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">选定簇与父类</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">Evolution Agent 选择目标任务簇及任意可复用父类</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">（不限于该簇当前绑定的类）。</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-oo-harness)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">OOP 子类特化</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">通过继承父类、覆写方法与 super() 复用，</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">生成符合宿主统一接口的新子类代码。</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-oo-harness)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">簇局部评估验收</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">直接在目标簇评估候选，</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">仅在超越当前类且通过领域检查时接纳，避免全局冲…</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-oo-harness)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">经验提炼与重聚类</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">写入 Design/Routing Lessons，降低连败簇优先级</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">，并允许按证据拆分或合并任务簇。</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-oo-harness)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">冻结部署与轨迹路由</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">冻结类层级；新任务先执行 Base，Router</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">据基线轨迹选择单一完整子类或直接复用 Base 结…</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：以 OOP 继承（subclass / override / super()）解决多任务冲突 + 部署期先跑基线再路由防 OOD 负迁移</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：AutomationBench 61.62% → 77.41%（+15.79pp）；Workspace-Bench 25.45% → 39.48%（+14.03pp…</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"oo-harness","record_id":"arxiv:2610.28380","name":"OO-Harness","subtitle_zh":"面向对象 Harness 类层级演化 + 基线轨迹感知安全路由","subtitle_en":"Object-Oriented Harness Class Hierarchy Evolution + Trajectory-Informed Routing","date":"2026-10-20","families":["C","D"],"depth":"L1 / L2 (Class Hierarchy)","accent":"#7dd3fc","institutions_zh":"UIUC · Google Cloud AI Research","institutions_en":"UIUC · Google Cloud AI Research","primary_url":"https://arxiv.org/abs/2610.28380","official_repo":null,"signature_zh":"以 OOP 继承（subclass / override / super()）解决多任务冲突 + 部署期先跑基线再路由防 OOD 负迁移","signature_en":"OOP inheritance (subclass / override / super()) avoids global conflicts + base-trace router prevents OOD negative transfer","highlight_zh":"单一全局 Harness 往往“顾此失彼”——改好代码任务却拖垮表格任务。OO-Harness 用软件工程的面向对象继承把特化逻辑组织成可执行类层级，演化只在目标任务簇内做局部验收；部署冻结后先观察基线轨迹，再路由至一个完整特化类或直接复用基线（OOD 下 100% 安全回退）。","highlight_en":"Prevents single-harness interference by evolving an OOP hierarchy of specialized subclasses evaluated locally per task cluster; at test time, a frozen router inspects the base trace to pick one complete subclass or safely fall back to Base.","mutable_zh":"发现期：可执行 Harness 类层级源码；任务簇划分与搜索优先级；Design Lessons 与 Routing Lessons","mutable_en":"Discovery phase: executable harness class hierarchy; task clusters & priorities; textual design & routing lessons","frozen_zh":"Executor（Gemini 3.5 Flash）与 Router 模型权重；部署前冻结全部类层级与经验；测试期严禁接触评分器","frozen_en":"Executor & router weights; entire class hierarchy & lessons frozen before deployment; strict test grader isolation","reported_results_zh":"AutomationBench 61.62% → 77.41%（+15.79pp）；Workspace-Bench 25.45% → 39.48%（+14.03pp）；Toolathlon-GYM 31.15% → 37.45%（+6.30pp）；不重叠应用 OOD 测试中路由器全部回退 Base 零负迁移（作者报告）。","reported_results_en":"AutomationBench +15.79pp (61.62→77.41%), Workspace +14.03pp (25.45→39.48%), Toolathlon +6.30pp (31.15→37.45%); 100% safe fallback to Base on disjoint OOD apps (author-reported).","caveats_zh":"测试期需先运行 Base 获取可观察轨迹，因此总推理开销包含基线预跑与路由调用；主表 Steps 仅统计最终选定轨迹；未定位到作者公开源码。","caveats_en":"Test-time routing pays for base pre-execution plus optional specialized rerun; headline step counts exclude pre-runs; no official public repo verified.","architecture":{"caption_zh":"离线发现期按任务簇演化 OOP 子类树 → 部署期冻结层级并由基线轨迹路由器选择单一完整实例或安全回退","caption_en":"Offline discovery evolves cluster-validated OOP subclasses; frozen deployment routes via observable base execution traces","regions":[{"label":"离线发现期：聚类 + OOP 子类演化（Discovery Evolution）","x":30,"y":100,"w":685,"h":350},{"label":"在线部署期：冻结层级 + 轨迹路由（Frozen Deployment）","x":745,"y":100,"w":425,"h":350}],"nodes":[{"id":"cluster","label":"基线运行与聚类","sub":"H0 跑 Discovery · 聚失败簇","role":"store","x":48,"y":145,"w":186,"h":88},{"id":"evo","label":"Evolution Agent","sub":"选簇与父类 · override / super()","role":"meta","x":282,"y":145,"w":204,"h":88},{"id":"local","label":"簇局部验收门","sub":"仅目标簇实跑 + 领域检查","role":"gate","x":534,"y":145,"w":164,"h":88},{"id":"lessons","label":"设计 / 路由经验库","sub":"成败记录提炼文本规则","role":"store","x":48,"y":318,"w":186,"h":90},{"id":"tree","label":"OOP 类层级树","sub":"Base → s7 → s30（单实例复用）","role":"mutable","x":282,"y":318,"w":220,"h":90},{"id":"base_run","label":"新任务先跑 Base","sub":"产出可观察基线轨迹（无工具路由）","role":"frozen","x":775,"y":145,"w":365,"h":88},{"id":"router","label":"Trajectory Router","sub":"任务+基线轨迹+冻结经验 → 选子类或复用 Base","role":"gate","x":775,"y":318,"w":365,"h":90}],"edges":[{"from":"cluster","to":"evo","ports":"right-left","label":"任务簇","kind":"main"},{"from":"evo","to":"local","ports":"right-left","label":"候选子类","kind":"main"},{"from":"local","to":"tree","ports":"bottom-right","label":"通过入类树","kind":"main"},{"from":"tree","to":"evo","ports":"top-bottom","label":"可选父类","kind":"feedback"},{"from":"local","to":"lessons","ports":"bottom-bottom","via":[[616,434],[141,434]],"label":"成败记录更新经验与簇优先级","kind":"feedback"},{"from":"lessons","to":"evo","ports":"top-bottom","label":"设计经验","kind":"main"},{"from":"tree","to":"router","ports":"right-left","label":"冻结类树与经验","kind":"main"},{"from":"base_run","to":"router","ports":"bottom-top","label":"可观察基线轨迹","kind":"main"}]},"flow":[{"label":"Discovery 聚类","detail_zh":"用基线 H0 运行发现任务集，按共享执行需求与失败模式划分任务簇。","detail_en":"Run baseline H0 on discovery tasks and cluster shared failure/execution requirements."},{"label":"选定簇与父类","detail_zh":"Evolution Agent 选择目标任务簇及任意可复用父类（不限于该簇当前绑定的类）。","detail_en":"Select a target cluster and reusable parent class from the existing hierarchy."},{"label":"OOP 子类特化","detail_zh":"通过继承父类、覆写方法与 super() 复用，生成符合宿主统一接口的新子类代码。","detail_en":"Create a specialized subclass via method overrides and super() preserving shared behavior."},{"label":"簇局部评估验收","detail_zh":"直接在目标簇评估候选，仅在超越当前类且通过领域检查时接纳，避免全局冲突。","detail_en":"Evaluate directly on the target cluster; accept only on measured gain plus domain checks."},{"label":"经验提炼与重聚类","detail_zh":"写入 Design/Routing Lessons，降低连败簇优先级，并允许按证据拆分或合并任务簇。","detail_en":"Distill design and routing lessons, deprioritize stalled clusters, or refine cluster splits."},{"label":"冻结部署与轨迹路由","detail_zh":"冻结类层级；新任务先执行 Base，Router 据基线轨迹选择单一完整子类或直接复用 Base 结果。","detail_en":"Freeze hierarchy; run Base on unseen tasks and route to one specialized subclass or reuse Base."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

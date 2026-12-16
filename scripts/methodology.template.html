@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame">__ARCH_SVG__</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame">__FLOW_SVG__</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">__METHOD_DATA__</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

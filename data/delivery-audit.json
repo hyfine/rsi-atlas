@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "checked_at": "2026-12-16T03:27:22.517Z",
+  "checked_at": "2026-12-16T04:03:21.073Z",
   "schema_and_links": {
     "ok": true,
-    "publication_files": 188,
-    "local_links_checked": 618,
+    "publication_files": 232,
+    "local_links_checked": 722,
     "methods": 107,
     "recent_methods": 73,
     "dynamic_scenes": 10,

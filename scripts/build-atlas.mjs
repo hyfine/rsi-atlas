@@ -21,8 +21,10 @@ const survey = read('data/survey-guide.json');
 const surveyEvidence=read('data/survey-fulltext-evidence.json');
 assert.ok(surveyEvidence.papers.length>=6&&surveyEvidence.entire_fulltext_papers.length===6);
 const engineeringProjects = read('data/engineering-projects.json');
+const methodologyDeepdives = read('data/methodology-deepdives.json');
 const {validateEngineering,buildEngineeringGuide}=await import('./build-engineering-guide.mjs');
 const {buildDevelopmentVisuals}=await import('./build-development-visuals.mjs');
+const {buildMethodologyDeepdives}=await import('./build-methodology-deepdives.mjs');
 validateEngineering(engineeringProjects);
 assert.ok(survey.chapter_href&&survey.executive_summary.en&&survey.executive_summary.zh);
 assert.ok(survey.cards.length>=8&&survey.cards.length<=12);
@@ -96,6 +98,7 @@ const payload = {
   survey,
   survey_evidence: surveyEvidence,
   engineering_projects: engineeringProjects,
+  methodology_deepdives: methodologyDeepdives,
 };
 const priorFigureStatuses=new Map(paperFigures.papers.map(paper=>[paper.id,paper]));
 paperFigures.papers=payload.methods.map(method=>({...priorFigureStatuses.get(method.id),id:method.id,method:method.method,primary_url:method.primary_url,status:priorFigureStatuses.get(method.id)?.status??'link_only_not_reviewed'}));
@@ -181,6 +184,7 @@ console.log(JSON.stringify(buildResearchDocs(payload)));
 const {buildProjectPresentation}=await import('./build-project-presentation.mjs');
 console.log(JSON.stringify(buildProjectPresentation(payload)));
 console.log(JSON.stringify(buildEngineeringGuide(engineeringProjects)));
+console.log(JSON.stringify(buildMethodologyDeepdives()));
 console.log(JSON.stringify({
   tree_export: developmentVisuals.tree_export,
   fan_sectors: developmentVisuals.fan_sectors,

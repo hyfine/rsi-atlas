@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-harness2">
+<title id="ma-title-harness2">Harness² 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-harness2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-harness2" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#f4b678" stop-opacity=".15"/><stop offset="100%" stop-color="#f4b678" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-harness2" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-harness2-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-harness2-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-harness2-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-harness2-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-harness2-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-harness2" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-harness2-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4b678"/></marker>
+  <marker id="ma-harness2-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-harness2-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-harness2)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-harness2)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-harness2)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#f4b678" fill-opacity=".14" stroke="#f4b678" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#f4b678" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L2 (Context Library)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">Harness² · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">Northwestern University · Google Cloud AI Research · 2026-10-09</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">第一层递归在任务内实跑对照（严禁看评分器）→ 第二层递归沉淀证据经验库，新任务从 H0 重启并检索</text>
+  <g><rect x="26" y="100" width="784" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="44" y="124" fill="#f4b678" font-size="13" font-weight="650">Layer 1 · 任务内递归（Propose–Probe–Compose · 无评分器）</text></g>
+<g><rect x="834" y="100" width="340" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="852" y="124" fill="#f4b678" font-size="13" font-weight="650">Layer 2 · 跨任务改进库（Persistent Library）</text></g>
+  <path d="M128 215L248 178" fill="none" stroke="#f4b678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-harness2-main)"/>
+<path d="M128 309L248 361" fill="none" stroke="#f4b678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-harness2-main)"/>
+<path d="M418 178L534 215" fill="none" stroke="#f4b678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-harness2-main)"/>
+<path d="M418 361L534 309" fill="none" stroke="#f4b678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-harness2-main)"/>
+<path d="M610 262L646 262" fill="none" stroke="#f4b678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-harness2-main)"/>
+<path d="M794 262L858 189" fill="none" stroke="#f4b678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-harness2-main)"/>
+<path d="M1004 233L1004 318" fill="none" stroke="#f4b678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-harness2-main)"/>
+<path d="M1004 408L1004 474L333 474L333 404" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-harness2-feed)"/>
+  <g class="arch-node" data-node="0" data-component="h0"><rect class="node-box" x="46" y="215" width="164" height="94" rx="14" fill="url(#ng-harness2-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-harness2)"/><rect x="58" y="224" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="84.8" y="236" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="128" y="259" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">公共基线 H0 执行</text><text x="128" y="279" text-anchor="middle" fill="#9fb7cd" font-size="11.5">每项新任务重启 ·</text><text x="128" y="295" text-anchor="middle" fill="#9fb7cd" font-size="11.5">产参考轨迹</text></g>
+<g class="arch-node" data-node="1" data-component="inv"><rect class="node-box" x="248" y="135" width="170" height="86" rx="14" fill="url(#ng-harness2-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-harness2)"/><rect x="260" y="144" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="290.1" y="156" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="333" y="184" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Invariant 提案</text><text x="333" y="204" text-anchor="middle" fill="#9fb7cd" font-size="11.5">跨域通用护栏/工具/中间件</text></g>
+<g class="arch-node" data-node="2" data-component="dom"><rect class="node-box" x="248" y="318" width="170" height="86" rx="14" fill="url(#ng-harness2-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-harness2)"/><rect x="260" y="327" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="290.1" y="339" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="333" y="362" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Domain 提案</text><text x="333" y="382" text-anchor="middle" fill="#9fb7cd" font-size="11.5">领域专用技能/脚本/</text><text x="333" y="398" text-anchor="middle" fill="#9fb7cd" font-size="11.5">子智能体</text></g>
+<g class="arch-node" data-node="3" data-component="probe"><rect class="node-box" x="458" y="215" width="152" height="94" rx="14" fill="url(#ng-harness2-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-harness2)"/><rect x="470" y="224" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="490.2" y="236" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="534" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">同配置行为探测</text><text x="534" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">实跑对比轨迹与产物差异</text></g>
+<g class="arch-node" data-node="4" data-component="compose"><rect class="node-box" x="646" y="215" width="148" height="94" rx="14" fill="url(#ng-harness2-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-harness2)"/><rect x="658" y="224" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="678.2" y="236" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="720" y="259" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">选择性组合交付</text><text x="720" y="279" text-anchor="middle" fill="#9fb7cd" font-size="11.5">合并/择优/回退 · k&gt;1</text><text x="720" y="295" text-anchor="middle" fill="#9fb7cd" font-size="11.5">匿名选</text></g>
+<g class="arch-node" data-node="5" data-component="reflect"><rect class="node-box" x="858" y="145" width="292" height="88" rx="14" fill="url(#ng-harness2-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-harness2)"/><rect x="870" y="154" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="890.2" y="166" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="1004" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">证据门控反思</text><text x="1004" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">无对照证据不入库 · 防泄漏</text></g>
+<g class="arch-node" data-node="6" data-component="lib"><rect class="node-box" x="858" y="318" width="292" height="90" rx="14" fill="url(#ng-harness2-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-harness2)"/><rect x="870" y="327" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="893.5" y="339" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="1004" y="367" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Improvement Library</text><text x="1004" y="387" text-anchor="middle" fill="#9fb7cd" font-size="11.5">可执行组件树 + EXPERIENCE.md</text></g>
+  <g><rect x="157" y="185.5" width="62" height="20" rx="10" fill="#081221" stroke="#f4b678" stroke-opacity=".55" stroke-width="1"/><text x="188" y="199" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">参考轨迹</text></g>
+  <g><rect x="157" y="323.5" width="62" height="20" rx="10" fill="#081221" stroke="#f4b678" stroke-opacity=".55" stroke-width="1"/><text x="188" y="337" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">领域瓶颈</text></g>
+  <g><rect x="450" y="185.5" width="52" height="20" rx="10" fill="#081221" stroke="#f4b678" stroke-opacity=".55" stroke-width="1"/><text x="476" y="199" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">k 候选</text></g>
+  <g><rect x="450" y="323.5" width="52" height="20" rx="10" fill="#081221" stroke="#f4b678" stroke-opacity=".55" stroke-width="1"/><text x="476" y="337" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">k 候选</text></g>
+  <g><rect x="597" y="228.5" width="62" height="20" rx="10" fill="#081221" stroke="#f4b678" stroke-opacity=".55" stroke-width="1"/><text x="628" y="242" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">对照证据</text></g>
+  <g><rect x="803" y="214.5" width="46" height="20" rx="10" fill="#081221" stroke="#f4b678" stroke-opacity=".55" stroke-width="1"/><text x="826" y="228" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">改史</text></g>
+  <g><rect x="973" y="264.5" width="62" height="20" rx="10" fill="#081221" stroke="#f4b678" stroke-opacity=".55" stroke-width="1"/><text x="1004" y="278" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">门控写入</text></g>
+  <g><rect x="559.25" y="450.5" width="219.5" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="669" y="464" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">按需检索历史经验与组件（不覆盖 H0）</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#f4b678"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：任务内：8 类 Harness 组件（提示/护栏/记忆/技能/工具引导/脚本/子智能体/中间件）；跨任务：可执行 Harness 库与 EXPERIENCE.md</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：执行模型与编辑模型权重；阶段指令与决策规则；公共起点基线 H0；在线严禁接触评分器或答案</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：无真值 Propose–Probe–Compose 行为对照 + 跨任务经验库（但每项新任务仍从干净 H0 重启防过拟合）</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 arxiv:2610.14224 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-harness2">
+<title id="mf-title-harness2">Harness² 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-harness2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-harness2" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#f4b678" stop-opacity=".14"/><stop offset="100%" stop-color="#f4b678" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-harness2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-harness2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4b678"/></marker>
+  <marker id="mfb-harness2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-harness2)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-harness2)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">Harness² · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">开放世界无标答双层递归：任务内对照探测 + 跨任务经验库</text>
+  <path d="M342 152H444" fill="none" stroke="#f4b678" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-harness2)"/>
+  <path d="M752 152H854" fill="none" stroke="#f4b678" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-harness2)"/>
+  <path d="M1010 202V260" fill="none" stroke="#f4b678" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-harness2)"/>
+  <path d="M858 314H756" fill="none" stroke="#f4b678" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-harness2)"/>
+  <path d="M448 314H346" fill="none" stroke="#f4b678" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-harness2)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-harness2)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-harness2)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">H0 参考执行</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">新任务统一从公共基线 H0 启动运行，</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">获得初始轨迹与交付物作为行为对照基点。</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-harness2)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">INV / DOM 双轨提案</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">按需检索经验库后，分别提出跨域通用（Invariant</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">）和领域专用（Domain）可执行 Harness 修改。</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-harness2)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">匹配环境探测</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">在相同任务、模型与沙箱下真实运行各候选，</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">直接对比行为差异而非靠纯文字打分。</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-harness2)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">对照组合执行</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">依据全部轨迹与产物差异，合并有效部分、</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">选用单候选或安全保留 H0，并再次实跑交付。</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-harness2)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">预算扩展与匿名择优</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">并行 k 路生成多组独立组合交付物，当 k&gt;1</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">时由匿名选择器仅凭产物质量返回最终结果。</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-harness2)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">证据门控入库</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">复盘任务内改动，</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">仅将有执行对照支持的组件与经验写入 Library（…</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：无真值 Propose–Probe–Compose 行为对照 + 跨任务经验库（但每项新任务仍从干净 H0 重启防过拟合）</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：GLM-5 / OpenCode（k=1）：WorkBuddy-Bench 64.2 → 75.7（+11.5），LAB Partial 59.6% → 71.4%…</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"harness2","record_id":"arxiv:2610.14224","name":"Harness²","subtitle_zh":"开放世界无标答双层递归：任务内对照探测 + 跨任务经验库","subtitle_en":"Label-Free Open-World Double Recursion: Contrastive Probing + Cross-Task Library","date":"2026-10-09","families":["C","D","F"],"depth":"L2 (Context Library)","accent":"#f4b678","institutions_zh":"Northwestern University · Google Cloud AI Research","institutions_en":"Northwestern University · Google Cloud AI Research","primary_url":"https://arxiv.org/abs/2610.14224","official_repo":"https://github.com/google-research/harness2","signature_zh":"无真值 Propose–Probe–Compose 行为对照 + 跨任务经验库（但每项新任务仍从干净 H0 重启防过拟合）","signature_en":"Label-free contrastive Propose–Probe–Compose + persistent improvement library with clean H0 task reset","highlight_zh":"直面真实世界“没有在线评分器和标准答案”的难题：任务内同时提出跨域通用（Invariant）与领域专用（Domain）两路修改并实际探测行为差异，再选择性组合；任务后把有实证支持的改动写入经验库，下个任务从公共基线 H0 启动并按需检索，兼顾跨任务积累与防特化污染。","highlight_en":"Solves label-free open-world tasks via contrastive Propose–Probe–Compose over invariant and domain candidates, persisting evidence-backed lessons into an improvement library while resetting each new task from common baseline H0.","mutable_zh":"任务内：8 类 Harness 组件（提示/护栏/记忆/技能/工具引导/脚本/子智能体/中间件）；跨任务：可执行 Harness 库与 EXPERIENCE.md","mutable_en":"Within-task: 8 editable harness components; Across-task: improvement library with executable harnesses & EXPERIENCE.md","frozen_zh":"执行模型与编辑模型权重；阶段指令与决策规则；公共起点基线 H0；在线严禁接触评分器或答案","frozen_en":"Executor & editor weights; stage instructions & decision rules; common baseline H0; strict grader isolation","reported_results_zh":"GLM-5 / OpenCode（k=1）：WorkBuddy-Bench 64.2 → 75.7（+11.5），LAB Partial 59.6% → 71.4%（+11.8pp）；k=5 并行预算再涨 2.9–6.7 点；去掉经验库 WorkBuddy 掉 3.1 点（作者报告，未独立复现）。","reported_results_en":"GLM-5/OpenCode (k=1): WorkBuddy 64.2→75.7 (+11.5), LAB Partial 59.6%→71.4% (+11.8pp); k=5 adds 2.9–6.7 pts; removing library drops WorkBuddy by 3.1 pts (author-reported).","caveats_zh":"行为对照不等于正确性证明（共享模型偏见可能误导多候选）；k 增大带来多倍执行开销；第二层递归更新的是上下文经验库而非重写改进算法。","caveats_en":"Behavioral contrast is not ground-truth verification; higher k multiplies execution cost; second-order recursion updates library context rather than rewriting the improver code.","architecture":{"caption_zh":"第一层递归在任务内实跑对照（严禁看评分器）→ 第二层递归沉淀证据经验库，新任务从 H0 重启并检索","caption_en":"Task-level contrastive probing (grader-isolated) feeds a persistent improvement library retrieved from clean baseline H0 on future tasks","regions":[{"label":"Layer 1 · 任务内递归（Propose–Probe–Compose · 无评分器）","x":26,"y":100,"w":784,"h":350},{"label":"Layer 2 · 跨任务改进库（Persistent Library）","x":834,"y":100,"w":340,"h":350}],"nodes":[{"id":"h0","label":"公共基线 H0 执行","sub":"每项新任务重启 · 产参考轨迹","role":"frozen","x":46,"y":215,"w":164,"h":94},{"id":"inv","label":"Invariant 提案","sub":"跨域通用护栏/工具/中间件","role":"mutable","x":248,"y":135,"w":170,"h":86},{"id":"dom","label":"Domain 提案","sub":"领域专用技能/脚本/子智能体","role":"mutable","x":248,"y":318,"w":170,"h":86},{"id":"probe","label":"同配置行为探测","sub":"实跑对比轨迹与产物差异","role":"gate","x":458,"y":215,"w":152,"h":94},{"id":"compose","label":"选择性组合交付","sub":"合并/择优/回退 · k>1 匿名选","role":"meta","x":646,"y":215,"w":148,"h":94},{"id":"reflect","label":"证据门控反思","sub":"无对照证据不入库 · 防泄漏","role":"gate","x":858,"y":145,"w":292,"h":88},{"id":"lib","label":"Improvement Library","sub":"可执行组件树 + EXPERIENCE.md","role":"store","x":858,"y":318,"w":292,"h":90}],"edges":[{"from":"h0","to":"inv","ports":"top-left","label":"参考轨迹","kind":"main"},{"from":"h0","to":"dom","ports":"bottom-left","label":"领域瓶颈","kind":"main"},{"from":"inv","to":"probe","ports":"right-top","label":"k 候选","kind":"main"},{"from":"dom","to":"probe","ports":"right-bottom","label":"k 候选","kind":"main"},{"from":"probe","to":"compose","ports":"right-left","label":"对照证据","kind":"main"},{"from":"compose","to":"reflect","ports":"right-left","label":"改史","kind":"main"},{"from":"reflect","to":"lib","ports":"bottom-top","label":"门控写入","kind":"main"},{"from":"lib","to":"dom","ports":"bottom-bottom","via":[[1004,474],[333,474]],"label":"按需检索历史经验与组件（不覆盖 H0）","kind":"feedback"}]},"flow":[{"label":"H0 参考执行","detail_zh":"新任务统一从公共基线 H0 启动运行，获得初始轨迹与交付物作为行为对照基点。","detail_en":"Start every new task cleanly from common baseline H0 to produce a reference trace."},{"label":"INV / DOM 双轨提案","detail_zh":"按需检索经验库后，分别提出跨域通用（Invariant）和领域专用（Domain）可执行 Harness 修改。","detail_en":"Retrieve relevant lessons and propose both invariant and domain-specific executable edits."},{"label":"匹配环境探测","detail_zh":"在相同任务、模型与沙箱下真实运行各候选，直接对比行为差异而非靠纯文字打分。","detail_en":"Execute candidates under matched settings to observe concrete behavioral contrasts."},{"label":"对照组合执行","detail_zh":"依据全部轨迹与产物差异，合并有效部分、选用单候选或安全保留 H0，并再次实跑交付。","detail_en":"Selectively compose, pick one candidate, or retain H0 based on observed contrasts, then execute."},{"label":"预算扩展与匿名择优","detail_zh":"并行 k 路生成多组独立组合交付物，当 k>1 时由匿名选择器仅凭产物质量返回最终结果。","detail_en":"Scale width via k parallel compositions; an anonymous selector picks the final deliverable when k>1."},{"label":"证据门控入库","detail_zh":"复盘任务内改动，仅将有执行对照支持的组件与经验写入 Library（严禁写入评分信息），反哺未来任务。","detail_en":"Gate and store only contrast-supported harnesses and lessons in the library for future sessions."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

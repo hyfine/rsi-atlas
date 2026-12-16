@@ -30,6 +30,7 @@ nav button{border-radius:10px;transition:color .18s,background .18s,border-color
 .hero-ladder{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}.hero-rung{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font:11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid var(--line);background:var(--panel);color:var(--muted)}.hero-rung b{color:var(--accent);font-weight:700}.hero-rung.meta{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:var(--gold-bg);color:var(--gold)}.hero-rung.meta b{color:var(--gold)}
 .hero-actions{margin:22px 0 16px;gap:10px}.hero-actions a{border-radius:10px;padding:9px 14px;font-size:12.5px;transition:border-color .18s,background .18s,transform .18s}.hero-actions a:hover{border-color:var(--accent);transform:translateY(-1px)}
 #loops .page-head{padding:24px 0 14px}#loops .panel{padding:20px 24px}#loops .loop-boundary{margin:14px 0;gap:12px}#loops .loop-boundary>div{padding:12px 16px}#loops .flow-svg{margin-top:10px;max-height:300px}
+.method-dd-section{margin:24px 0 42px}.method-dd-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}.method-dd-filters button{font-size:12px;padding:7px 13px;border-radius:999px;background:var(--panel)}.method-dd-filters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}.method-dd-grid{display:grid;grid-template-columns:1fr;gap:24px}.method-dd-card{display:grid;grid-template-columns:minmax(290px,.92fr) minmax(0,1.55fr);gap:24px;align-items:start;position:relative;overflow:hidden}.method-dd-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--mdd-accent,var(--accent))}.method-dd-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.method-dd-sig{padding:11px 14px;border-left:3px solid var(--mdd-accent,var(--accent));background:var(--card);border-radius:0 10px 10px 0;font-size:12.5px;color:var(--text);margin:12px 0}.method-dd-bounds{display:grid;gap:8px;margin-top:12px;font-size:12px}.method-dd-bounds div{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.method-dd-bounds strong{display:block;font:10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:3px}.method-dd-bounds div:last-child strong{color:var(--gold)}.method-dd-visual{min-width:0}.method-dd-tabs{display:flex;gap:8px;margin-bottom:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.method-dd-tabs .tab-group{display:flex;gap:6px}.method-dd-tabs button{font-size:11.5px;padding:6px 12px;border-radius:8px;background:var(--card)}.method-dd-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}.method-dd-visual a.img-frame{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#08111f}.method-dd-visual img{display:block;width:100%;height:auto}.method-dd-result{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.65}@media(max-width:960px){.method-dd-card{grid-template-columns:1fr}}
 .stats{box-shadow:var(--shadow);margin-bottom:40px}.stat::before{content:"";position:absolute;top:0;left:24px;width:44px;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}.stat:nth-child(2)::before{background:var(--blue)}.stat:nth-child(3)::before{background:var(--gold)}.stat:nth-child(4)::before{background:#d8b4fe}
 .panel{box-shadow:0 16px 46px #02081224}:root[data-theme=light] .panel{box-shadow:0 12px 34px #182f460d}
 .card{transition:border-color .2s,transform .2s,box-shadow .2s}.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px);box-shadow:0 16px 38px #0208122e}
@@ -148,8 +149,15 @@ nav button{border-radius:10px;transition:color .18s,background .18s,border-color
   <div class="grid" id="survey-topics"></div><div class="boundary-note" id="survey-sources"></div><div class="panel" id="survey-fulltext-sources"></div>
 </section>
 <section id="implementations" class="view" hidden>
-  <div class="page-head"><div class="eyebrow" data-en="From paper to execution" data-zh="从论文走向执行">From paper to execution</div><h1 data-en="Read the implementation." data-zh="进入实现，核对细节。">Read the implementation.</h1><p data-en="Six public implementations with source-pinned architecture and execution guides. Popularity is a dated snapshot, not an RSI ranking. Non-commercial licenses are not presented as uniformly OSI open source." data-zh="六个公开实现，配有固定源码版本的架构与执行指南。关注度是带日期的快照，不是 RSI 排名；非商业许可不冒充统一 OSI 开源。">Six public implementations with source-pinned architecture and execution guides. Popularity is a dated snapshot, not an RSI ranking. Non-commercial licenses are not presented as uniformly OSI open source.</p></div>
-  <div id="engineering-shortcut"></div><div id="implementation-grid" class="grid"></div><div class="boundary-note" id="implementation-note"></div>
+  <div class="page-head"><div class="eyebrow" data-en="Methodologies, codebases &amp; open-source ecosystem" data-zh="前沿方法论深度剖析 · 固定源码深读 · 开源工程库">Methodologies, codebases &amp; open-source ecosystem</div><h1 data-en="From mechanisms to runnable systems." data-zh="从核心方法论到可运行实现。">From mechanisms to runnable systems.</h1><p data-en="Compare 10 landmark RSI methodologies with custom runtime architecture and execution-flow diagrams, 6 source-pinned codebase audits, and 163 searchable open-source repositories." data-zh="一站式深读 10 项高价值前沿方法论（含独立运行架构图与执行流程图）、6 套固定版本源码剖析以及 163 个可检索开源工程。">Compare 10 landmark RSI methodologies with custom runtime architecture and execution-flow diagrams, 6 source-pinned codebase audits, and 163 searchable open-source repositories.</p></div>
+  <div id="engineering-shortcut"></div>
+  <section id="methodology-deepdives" class="method-dd-section" aria-labelledby="method-dd-heading">
+    <div class="section-head"><div><span class="section-no" data-en="01 / LANDMARK METHODOLOGIES · ARCHITECTURE &amp; FLOW" data-zh="01 / 高价值前沿方法论 · 运行架构与执行流程">01 / LANDMARK METHODOLOGIES · ARCHITECTURE &amp; FLOW</span><h2 id="method-dd-heading" data-en="Ten defining RSI architectures, unpacked." data-zh="十项高价值 RSI 方法论深度拆解。">Ten defining RSI architectures, unpacked.</h2><p data-en="Featuring Evo², Harness², OO-Harness, MetaRSI, DGM, AlphaEvolve, SEAL, SELFWRITE, ErrorBook-RSI, and SpecRSI—each with distinct runtime architecture, six-stage flow, mutable vs. frozen boundary, and interactive walkthrough." data-zh="涵盖 Evo²、Harness²、OO-Harness、MetaRSI、DGM、AlphaEvolve、SEAL、SELFWRITE、ErrorBook-RSI 与 SpecRSI——逐一呈现专属运行架构图、六阶段执行流程图、核心特色与可变/冻结边界。">Featuring Evo², Harness², OO-Harness, MetaRSI, DGM, AlphaEvolve, SEAL, SELFWRITE, ErrorBook-RSI, and SpecRSI—each with distinct runtime architecture, six-stage flow, mutable vs. frozen boundary, and interactive walkthrough.</p></div><a class="section-link" href="docs/methodologies/README.md" data-en="All 10 methodology guides ↗" data-zh="全部 10 项方法论总索引 ↗">All 10 methodology guides ↗</a></div>
+    <div id="methodology-filters" class="method-dd-filters" role="group" aria-label="Filter methodologies by family"></div>
+    <div id="methodology-grid" class="method-dd-grid"></div>
+  </section>
+  <div class="section-head"><div><span class="section-no" data-en="02 / SOURCE-PINNED OPEN CODEBASES" data-zh="02 / 六套固定版本源码深读">02 / SOURCE-PINNED OPEN CODEBASES</span><h2 data-en="Six inspected repositories, pinned to exact commits." data-zh="六个公开实现，锚定固定源码版本。">Six inspected repositories, pinned to exact commits.</h2><p data-en="Popularity is a dated snapshot, not an RSI ranking. Non-commercial licenses are distinguished from permissive open source." data-zh="关注度是带日期的快照，不是 RSI 排名；非商业许可与宽松开源分别标明。">Popularity is a dated snapshot, not an RSI ranking. Non-commercial licenses are distinguished from permissive open source.</p></div></div>
+  <div id="implementation-grid" class="grid"></div><div class="boundary-note" id="implementation-note"></div>
   __ENGINEERING_MARKUP__
 </section>
 <section id="evidence" class="view" hidden>
@@ -441,7 +449,63 @@ function renderSurvey(){
   $('survey-fulltext-sources').innerHTML='<h2>'+t('Fulltext review: six surveys, distinct frameworks','全文复核：六篇综述，不同分析坐标')+'</h2><p>'+t('Research checked on ','检索截止 ')+esc(evidence.as_of)+' · '+evidence.entire_fulltext_total_pages+' '+t('physical PDF pages. Fulltext reading, metadata discovery and experiments remain separate.','个物理 PDF 页。全文阅读、元数据发现和实验验证分别报告。')+'</p><div class="table-wrap"><table><thead><tr><th>'+t('Survey / primary source','综述 / 原始来源')+'</th><th>'+t('Version actually read','实际阅读版本')+'</th><th>'+t('Pages','页数')+'</th></tr></thead><tbody>'+evidence.papers.map(paper=>'<tr><td>'+link(paper.source_urls[0],paper.title,true)+'</td><td>'+esc(paper.version_read)+'</td><td>'+paper.fulltext_access.pages+'</td></tr>').join('')+'</tbody></table></div><p>'+t('Some November-modified survey records remain metadata-only because fulltexts were access-challenged. Date/version conflicts are preserved; this is a bounded review, not a guarantee of exhaustive newest coverage.','部分十一月修改稿因访问验证而仅核验元数据；日期和版本冲突保留。本次是有界复核，不承诺穷尽全球最新研究。')+'</p><div class="card-links">'+link('docs/zh/14_RSI_Survey_Fulltext_Update.md',t('Detailed comparison & limitations ↗','详细框架比较与限制 ↗'))+link('data/survey-fulltext-evidence.json',t('Versioned reading evidence','版本化阅读证据'))+'</div>';
 }
 __ENGINEERING_SCRIPT__
+let methodDdFamily='';
+const methodDdView=new Map();
+function renderMethodologyDeepdives(){
+  const list=array(atlas.methodology_deepdives?.methodologies);
+  if(!list.length)return;
+  const fams=['','A','B','C','D','E','F'];
+  $('methodology-filters').innerHTML=fams.map(code=>{
+    const count=code?list.filter(m=>array(m.families).includes(code)).length:list.length;
+    const label=code?`${code} · ${familyName(code)} (${count})`:t(`All ${list.length} methodologies`,`全部 ${list.length} 项方法论`);
+    return '<button type="button" data-mdd-family="'+code+'" aria-pressed="'+String(methodDdFamily===code)+'">'+esc(label)+'</button>';
+  }).join('');
+  $('methodology-filters').querySelectorAll('[data-mdd-family]').forEach(btn=>btn.onclick=()=>{methodDdFamily=btn.dataset.mddFamily;renderMethodologyDeepdives();});
+  const shown=methodDdFamily?list.filter(m=>array(m.families).includes(methodDdFamily)):list;
+  $('methodology-grid').innerHTML=shown.map(m=>{
+    const mode=methodDdView.get(m.id)||'arch';
+    const imgSrc=safe('pics/methodologies/'+m.id+'-'+(mode==='flow'?'flow':'architecture')+'.svg');
+    const sub=language==='zh'?m.subtitle_zh:m.subtitle_en;
+    const sig=language==='zh'?m.signature_zh:m.signature_en;
+    const hi=language==='zh'?m.highlight_zh:m.highlight_en;
+    const mut=language==='zh'?m.mutable_zh:m.mutable_en;
+    const froz=language==='zh'?m.frozen_zh:m.frozen_en;
+    const res=language==='zh'?m.reported_results_zh:m.reported_results_en;
+    const inst=language==='zh'?m.institutions_zh:m.institutions_en;
+    return '<article class="card method-dd-card" data-methodology="'+esc(m.id)+'" style="--mdd-accent:'+esc(m.accent||'var(--accent)')+'">'
+      +'<div class="method-dd-copy">'
+      +'<div class="method-dd-meta"><span class="tag recent">'+esc(m.depth)+'</span><span class="tag kind">v1 · '+esc(m.date)+'</span>'+array(m.families).map(f=>'<span class="tag">'+esc(f)+'</span>').join('')+'</div>'
+      +'<h3>'+esc(m.name)+'</h3>'
+      +'<p class="meta" style="margin-top:4px">'+esc(inst)+'</p>'
+      +'<p style="margin-top:8px;color:var(--text);font-weight:550">'+esc(sub)+'</p>'
+      +'<div class="method-dd-sig"><strong>'+t('Signature: ','核心特色：')+'</strong>'+esc(sig)+'</div>'
+      +'<p>'+esc(hi)+'</p>'
+      +'<div class="method-dd-bounds">'
+      +'<div><strong>'+t('Mutable persistent state','可变持久状态')+'</strong><span>'+esc(mut)+'</span></div>'
+      +'<div><strong>'+t('Frozen boundary','冻结安全边界')+'</strong><span>'+esc(froz)+'</span></div>'
+      +'</div>'
+      +'<div class="card-links">'
+      +link('docs/methodologies/'+m.id+'.html?view='+mode,t('Interactive architecture & flow ↗','交互式架构与动态流程 ↗'))
+      +link('docs/methodologies/'+m.id+'.md',t('Detailed guide · Chinese ↗','中文深度解析 ↗'))
+      +link(m.primary_url,t('Primary paper ↗','原始论文 ↗'),true)
+      +(m.official_repo?link(m.official_repo,t('Official repo ↗','官方代码 ↗'),true):'')
+      +'</div></div>'
+      +'<div class="method-dd-visual">'
+      +'<div class="method-dd-tabs"><div class="tab-group">'
+      +'<button type="button" data-mdd-toggle="'+esc(m.id)+'" data-mdd-mode="arch" aria-pressed="'+String(mode==='arch')+'">'+t('Runtime Architecture','运行架构图')+'</button>'
+      +'<button type="button" data-mdd-toggle="'+esc(m.id)+'" data-mdd-mode="flow" aria-pressed="'+String(mode==='flow')+'">'+t('Execution Flow','执行流程图')+'</button>'
+      +'</div><span class="meta">'+t('Click diagram for interactive walkthrough','点击大图进入交互拆解')+'</span></div>'
+      +'<a class="img-frame" href="'+esc(safe('docs/methodologies/'+m.id+'.html?view='+mode))+'"><img src="'+esc(imgSrc)+'" width="1200" height="'+(mode==='flow'?490:630)+'" alt="'+esc(m.name+' · '+(mode==='flow'?'Execution Flow':'Runtime Architecture'))+'" loading="lazy" decoding="async"></a>'
+      +'<p class="method-dd-result"><strong>'+t('Author-reported results: ','作者报告结果：')+'</strong>'+esc(res)+'</p>'
+      +'</div></article>';
+  }).join('');
+  $('methodology-grid').querySelectorAll('[data-mdd-toggle]').forEach(btn=>btn.onclick=()=>{
+    methodDdView.set(btn.dataset.mddToggle,btn.dataset.mddMode);
+    renderMethodologyDeepdives();
+  });
+}
 function renderImplementations(){
+  renderMethodologyDeepdives();
   const entries=[
     ['genericagent','GenericAgent','14,395','Minimal model–tool loop and file-based experience assets. A self-evolving label is not proof of meta-recursion.','最小模型—工具循环与文件化经验资产；self-evolving 标签不是元递归证明。'],
     ['gepa','GEPA','7,288','Reflective mutation and complementary candidates. The outer optimizer and underlying model are typically fixed.','反思变异与互补候选；外层优化器和底层模型通常冻结。'],

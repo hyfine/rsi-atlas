@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-specrsi">
+<title id="ma-title-specrsi">SpecRSI 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-specrsi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-specrsi" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#67e8f9" stop-opacity=".15"/><stop offset="100%" stop-color="#67e8f9" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-specrsi" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-specrsi-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-specrsi-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-specrsi-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-specrsi-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-specrsi-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-specrsi" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-specrsi-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#67e8f9"/></marker>
+  <marker id="ma-specrsi-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-specrsi-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-specrsi)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-specrsi)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-specrsi)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#67e8f9" fill-opacity=".14" stroke="#67e8f9" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L3 (Outer GVO Improver)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">SpecRSI · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">腾讯 AMS · 小红书 · 中国科学院大学 · 北京大学 · 腾讯混元 · 北航 · 2026-10-12</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">内层 VATS 动态分配“投机草拟 vs 补齐校验”且只采纳完整验证版本 → 外层 GVO 在冻结评估契约下更新改进器</text>
+  <g><rect x="30" y="100" width="740" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="48" y="124" fill="#67e8f9" font-size="13" font-weight="650">内层：投机草拟与选择性校验（VATS · 改进器轮内冻结）</text></g>
+<g><rect x="800" y="100" width="370" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="818" y="124" fill="#67e8f9" font-size="13" font-weight="650">外层：轮间改进器更新（GVO · 契约固定）</text></g>
+  <path d="M152.5 215L295 178" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-specrsi-main)"/>
+<path d="M152.5 311L295 358" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-specrsi-main)"/>
+<path d="M397.5 221L152.5 215" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-specrsi-feed)"/>
+<path d="M500 358L540 263" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-specrsi-main)"/>
+<path d="M830 189L642.5 215" fill="none" stroke="#7c94ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4" marker-end="url(#ma-specrsi-frozen)"/>
+<path d="M745 263L830 356" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-specrsi-main)"/>
+<path d="M985 402L985 474L152 474L152.5 311" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-specrsi-feed)"/>
+  <g class="arch-node" data-node="0" data-component="vats"><rect class="node-box" x="55" y="215" width="195" height="96" rx="14" fill="url(#ng-specrsi-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-specrsi)"/><rect x="67" y="224" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="87.2" y="236" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="152.5" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">VATS 预算调度器</text><text x="152.5" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">按预期已验证续跑回报分配行动</text></g>
+<g class="arch-node" data-node="1" data-component="draft"><rect class="node-box" x="295" y="135" width="205" height="86" rx="14" fill="url(#ng-specrsi-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-specrsi)"/><rect x="307" y="144" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="337.1" y="156" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="397.5" y="184" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">投机草拟分支</text><text x="397.5" y="204" text-anchor="middle" fill="#9fb7cd" font-size="11.5">基于未全评父代提前构造后继</text></g>
+<g class="arch-node" data-node="2" data-component="check"><rect class="node-box" x="295" y="315" width="205" height="86" rx="14" fill="url(#ng-specrsi-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-specrsi)"/><rect x="307" y="324" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="327.2" y="336" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="397.5" y="364" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">选择性补齐校验</text><text x="397.5" y="384" text-anchor="middle" fill="#9fb7cd" font-size="11.5">仅对高回报分支追加真实评估</text></g>
+<g class="arch-node" data-node="3" data-component="adopt"><rect class="node-box" x="540" y="215" width="205" height="96" rx="14" fill="url(#ng-specrsi-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-specrsi)"/><rect x="552" y="224" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="578.8" y="236" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="642.5" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">严格采纳闸门</text><text x="642.5" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">仅完整通过真实校验者可晋级</text></g>
+<g class="arch-node" data-node="4" data-component="contract"><rect class="node-box" x="830" y="145" width="310" height="88" rx="14" fill="url(#ng-specrsi-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-specrsi)"/><rect x="842" y="154" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="868.8" y="166" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="985" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">固定真实评估契约</text><text x="985" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">外层不可篡改的统一验收基线</text></g>
+<g class="arch-node" data-node="5" data-component="gvo"><rect class="node-box" x="830" y="310" width="310" height="92" rx="14" fill="url(#ng-specrsi-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-specrsi)"/><rect x="842" y="319" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="872.1" y="331" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="985" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">GVO 外层改进器更新</text><text x="985" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">汇总完整搜索轨迹优化下一轮改进器</text></g>
+  <g><rect x="193" y="185.5" width="62" height="20" rx="10" fill="#081221" stroke="#67e8f9" stroke-opacity=".55" stroke-width="1"/><text x="224" y="199" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">草拟预算</text></g>
+  <g><rect x="193" y="323.5" width="62" height="20" rx="10" fill="#081221" stroke="#67e8f9" stroke-opacity=".55" stroke-width="1"/><text x="224" y="337" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">校验预算</text></g>
+  <g><rect x="221" y="194.5" width="108" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="275" y="208" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">部分评估节点入树</text></g>
+  <g><rect x="489" y="299.5" width="62" height="20" rx="10" fill="#081221" stroke="#67e8f9" stroke-opacity=".55" stroke-width="1"/><text x="520" y="313" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">完整评估</text></g>
+  <g><rect x="705" y="190.5" width="62" height="20" rx="10" fill="#081221" stroke="#7c94ad" stroke-opacity=".55" stroke-width="1"/><text x="736" y="204" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">校验标准</text></g>
+  <g><rect x="757" y="298.5" width="62" height="20" rx="10" fill="#081221" stroke="#67e8f9" stroke-opacity=".55" stroke-width="1"/><text x="788" y="312" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">搜索轨迹</text></g>
+  <g><rect x="433.75" y="450.5" width="270.5" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="569" y="464" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">轮间更新改进器 → 强化下轮投机草拟与预算分配</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#67e8f9"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：内层：草拟/验证中的 Agent 搜索树与采纳版本；外层：改进器策略（轮间由 GVO 更新）</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：单轮搜索期间改进器冻结；真实外部评估器与校验契约全程冻结</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：把投机解码思想搬进 Agent 演化：父代未跑完全量评测即提前草拟后继，但严格只采纳完整验证合格版本</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 arxiv:2610.16491 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-specrsi">
+<title id="mf-title-specrsi">SpecRSI 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-specrsi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-specrsi" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#67e8f9" stop-opacity=".14"/><stop offset="100%" stop-color="#67e8f9" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-specrsi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-specrsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#67e8f9"/></marker>
+  <marker id="mfb-specrsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-specrsi)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-specrsi)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">SpecRSI · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">投机草拟—校验分离：用 VATS 树搜索 + GVO 外层学习打破评测预算瓶颈</text>
+  <path d="M342 152H444" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-specrsi)"/>
+  <path d="M752 152H854" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-specrsi)"/>
+  <path d="M1010 202V260" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-specrsi)"/>
+  <path d="M858 314H756" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-specrsi)"/>
+  <path d="M448 314H346" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-specrsi)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-specrsi)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-specrsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">预测续跑回报</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">VATS 根据当前搜索树节点的部分评估与方差，</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">估计继续草拟与补齐校验的预期净回报。</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-specrsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">投机草拟后继</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">无需等待父代跑完全部测试，</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">提前延伸多步修改链以探索深层协同改进。</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-specrsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">按需分配真实验证</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">仅对高潜力草拟路径补齐剩余真实评估调用，</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">把昂贵评测集中在胜率最高分支。</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-specrsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">严格全检采纳</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">草拟不等于采纳——只有跑完全部真实评估且满足合格条件的版本才能取代</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">incumbent。</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-specrsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">收集完整搜索反馈</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">一轮搜索结束后汇总全部草拟、剪枝与验证结果，</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">保持真实评估契约不变。</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-specrsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">GVO 轮间更新改进器</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">外层群体校验优化（GVO）更新改进器参数/策略，</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">提升下一轮投机草拟命中率并迁移跨骨干。</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：把投机解码思想搬进 Agent 演化：父代未跑完全量评测即提前草拟后继，但严格只采纳完整验证合格版本</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：等评估调用预算下：5 项科学优化终端收益超 Janus 60.0%–96.3%、AUBC 提升 32.1%–91.6%；跨 20 个骨干模型领先 MetaRSI-v…</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"specrsi","record_id":"arxiv:2610.16491","name":"SpecRSI","subtitle_zh":"投机草拟—校验分离：用 VATS 树搜索 + GVO 外层学习打破评测预算瓶颈","subtitle_en":"Speculative Draft–Verify RSI: Inner VATS Tree Search + Outer GVO Improver Learning","date":"2026-10-12","families":["D","E","F"],"depth":"L3 (Outer GVO Improver)","accent":"#67e8f9","institutions_zh":"腾讯 AMS · 小红书 · 中国科学院大学 · 北京大学 · 腾讯混元 · 北航","institutions_en":"Tencent AMS · Xiaohongshu · UCAS · Peking University · Tencent Hunyuan · Beihang","primary_url":"https://arxiv.org/abs/2610.16491","official_repo":"https://github.com/SpecRSI-GPR/SpecRSI","signature_zh":"把投机解码思想搬进 Agent 演化：父代未跑完全量评测即提前草拟后继，但严格只采纳完整验证合格版本","signature_en":"Brings speculative decoding to RSI: drafts successors ahead of full parent evaluation while adopting only fully verified versions","highlight_zh":"直击 RSI 最大工程瓶颈——全量评估每一步中间候选会迅速烧干预算，而步数太少又错过跨步组合收益。SpecRSI 内层用验证感知树搜索（VATS）动态权衡“继续草拟”与“补做校验”，外层用群体校验优化（GVO）在冻结真实评估契约下更新改进器。","highlight_en":"Breaks the evaluation-budget bottleneck by decoupling speculative drafting from verified adoption: inner VATS allocates budget between drafting and checks, while outer GVO updates the improver from completed searches under a fixed verification contract.","mutable_zh":"内层：草拟/验证中的 Agent 搜索树与采纳版本；外层：改进器策略（轮间由 GVO 更新）","mutable_en":"Inner loop: speculative agent search tree & verified incumbent; Outer loop: improver updated between searches by GVO","frozen_zh":"单轮搜索期间改进器冻结；真实外部评估器与校验契约全程冻结","frozen_en":"Improver frozen during each inner search; real evaluator and verification contract stay strictly fixed","reported_results_zh":"等评估调用预算下：5 项科学优化终端收益超 Janus 60.0%–96.3%、AUBC 提升 32.1%–91.6%；跨 20 个骨干模型领先 MetaRSI-v1 1.30–2.70pp；SWE-Pro 胜率 +6.0pp 且省 9.2% token（作者报告）。","reported_results_en":"Matched eval-call budget: +60.0–96.3% terminal gain over Janus across 5 science tasks, +1.30–2.70pp over MetaRSI-v1 across 20 backbones, +6.0pp SWE-Pro at 9.2% lower tokens (author-reported).","caveats_zh":"单轮搜索内改进器不在线自改；依赖可靠且固定的真实评估契约兜底；本次未执行公开仓库实验复现。","caveats_en":"Improver updates occur only between completed searches; relies on a fixed real verification contract; not independently re-executed.","architecture":{"caption_zh":"内层 VATS 动态分配“投机草拟 vs 补齐校验”且只采纳完整验证版本 → 外层 GVO 在冻结评估契约下更新改进器","caption_en":"Inner VATS allocates budget between speculative drafting and verification with strict verified adoption; outer GVO updates the improver under a fixed evaluator","regions":[{"label":"内层：投机草拟与选择性校验（VATS · 改进器轮内冻结）","x":30,"y":100,"w":740,"h":350},{"label":"外层：轮间改进器更新（GVO · 契约固定）","x":800,"y":100,"w":370,"h":350}],"nodes":[{"id":"vats","label":"VATS 预算调度器","sub":"按预期已验证续跑回报分配行动","role":"meta","x":55,"y":215,"w":195,"h":96},{"id":"draft","label":"投机草拟分支","sub":"基于未全评父代提前构造后继","role":"mutable","x":295,"y":135,"w":205,"h":86},{"id":"check","label":"选择性补齐校验","sub":"仅对高回报分支追加真实评估","role":"gate","x":295,"y":315,"w":205,"h":86},{"id":"adopt","label":"严格采纳闸门","sub":"仅完整通过真实校验者可晋级","role":"frozen","x":540,"y":215,"w":205,"h":96},{"id":"contract","label":"固定真实评估契约","sub":"外层不可篡改的统一验收基线","role":"frozen","x":830,"y":145,"w":310,"h":88},{"id":"gvo","label":"GVO 外层改进器更新","sub":"汇总完整搜索轨迹优化下一轮改进器","role":"mutable","x":830,"y":310,"w":310,"h":92}],"edges":[{"from":"vats","to":"draft","ports":"top-left","label":"草拟预算","kind":"main"},{"from":"vats","to":"check","ports":"bottom-left","label":"校验预算","kind":"main"},{"from":"draft","to":"vats","ports":"bottom-top","label":"部分评估节点入树","kind":"feedback"},{"from":"check","to":"adopt","ports":"right-left","label":"完整评估","kind":"main"},{"from":"contract","to":"adopt","ports":"left-top","label":"校验标准","kind":"frozen"},{"from":"adopt","to":"gvo","ports":"right-left","label":"搜索轨迹","kind":"main"},{"from":"gvo","to":"vats","ports":"bottom-bottom","via":[[985,474],[152,474]],"label":"轮间更新改进器 → 强化下轮投机草拟与预算分配","kind":"feedback"}]},"flow":[{"label":"预测续跑回报","detail_zh":"VATS 根据当前搜索树节点的部分评估与方差，估计继续草拟与补齐校验的预期净回报。","detail_en":"VATS estimates expected verified continuation return across partially evaluated tree nodes."},{"label":"投机草拟后继","detail_zh":"无需等待父代跑完全部测试，提前延伸多步修改链以探索深层协同改进。","detail_en":"Draft multi-step successor edits ahead of full predecessor evaluation to reach deeper gains."},{"label":"按需分配真实验证","detail_zh":"仅对高潜力草拟路径补齐剩余真实评估调用，把昂贵评测集中在胜率最高分支。","detail_en":"Selectively spend real evaluator calls on promising speculative continuations."},{"label":"严格全检采纳","detail_zh":"草拟不等于采纳——只有跑完全部真实评估且满足合格条件的版本才能取代 incumbent。","detail_en":"Enforce strict adoption: only fully verified, admissible versions can become the new incumbent."},{"label":"收集完整搜索反馈","detail_zh":"一轮搜索结束后汇总全部草拟、剪枝与验证结果，保持真实评估契约不变。","detail_en":"Collect completed search outcomes under the unchanged verification contract."},{"label":"GVO 轮间更新改进器","detail_zh":"外层群体校验优化（GVO）更新改进器参数/策略，提升下一轮投机草拟命中率并迁移跨骨干。","detail_en":"Update the improver via Group Verification Optimization between searches to boost future search."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

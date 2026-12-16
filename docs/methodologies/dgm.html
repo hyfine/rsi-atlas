@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-dgm">
+<title id="ma-title-dgm">Darwin Gödel Machine (DGM) 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-dgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-dgm" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#6ee7b7" stop-opacity=".15"/><stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-dgm" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-dgm-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-dgm-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-dgm-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-dgm-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-dgm-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-dgm" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-dgm-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6ee7b7"/></marker>
+  <marker id="ma-dgm-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-dgm-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-dgm)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-dgm)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-dgm)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#6ee7b7" fill-opacity=".14" stroke="#6ee7b7" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L2 / L3 (Open-Ended Archive)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">Darwin Gödel Machine (DGM) · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">UBC · Vector Institute · Sakana AI · 2025-05-29</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">从演化档案按得分与新颖性采样父代 → 父代智能体自行改写自身源码 → 编译/自编辑能力检查 + 基准打分后入档</text>
+  <g><rect x="30" y="100" width="340" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="48" y="124" fill="#6ee7b7" font-size="13" font-weight="650">开放式演化档案与选择（Open-Ended Archive）</text></g>
+<g><rect x="400" y="100" width="770" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="418" y="124" fill="#6ee7b7" font-size="13" font-weight="650">沙箱内自修改与实证验证（Self-Edit &amp; Empirical Gate）</text></g>
+  <path d="M200 245L200 310" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-dgm-main)"/>
+<path d="M345 355L430 190" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-dgm-main)"/>
+<path d="M650 190L685 190" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-dgm-main)"/>
+<path d="M915 190L945 190" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-dgm-main)"/>
+<path d="M1042.5 235L912.5 310" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-dgm-main)"/>
+<path d="M685 355L520 355L520 470L200 470L200 245" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-dgm-feed)"/>
+  <g class="arch-node" data-node="0" data-component="archive"><rect class="node-box" x="55" y="145" width="290" height="100" rx="14" fill="url(#ng-dgm-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-dgm)"/><rect x="67" y="154" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="90.5" y="166" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="200" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Agent 演化档案树</text><text x="200" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">保留全部可编译踏脚石后代</text></g>
+<g class="arch-node" data-node="1" data-component="select"><rect class="node-box" x="55" y="310" width="290" height="90" rx="14" fill="url(#ng-dgm-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-dgm)"/><rect x="67" y="319" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="93.8" y="331" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="200" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">父代采样器</text><text x="200" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">平衡高分与低子女数（探索性）</text></g>
+<g class="arch-node" data-node="2" data-component="diag"><rect class="node-box" x="430" y="145" width="220" height="90" rx="14" fill="url(#ng-dgm-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-dgm)"/><rect x="442" y="154" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="468.8" y="166" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="540" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">诊断与改进提议</text><text x="540" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">固定诊断模块分析历史失败日志</text></g>
+<g class="arch-node" data-node="3" data-component="self_edit"><rect class="node-box" x="685" y="145" width="230" height="90" rx="14" fill="url(#ng-dgm-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-dgm)"/><rect x="697" y="154" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="717.2" y="166" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="800" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">父代自修改源码</text><text x="800" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">Agent 亲自读写并补丁自身仓库</text></g>
+<g class="arch-node" data-node="4" data-component="sanity"><rect class="node-box" x="945" y="145" width="195" height="90" rx="14" fill="url(#ng-dgm-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-dgm)"/><rect x="957" y="154" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="977.2" y="166" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="1042.5" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">存活与自编闸门</text><text x="1042.5" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">可编译 + 仍具备代码编辑能力</text></g>
+<g class="arch-node" data-node="5" data-component="bench"><rect class="node-box" x="685" y="310" width="455" height="90" rx="14" fill="url(#ng-dgm-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-dgm)"/><rect x="697" y="319" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="723.8" y="331" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="912.5" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">沙箱编码基准评测</text><text x="912.5" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">SWE-bench / Polyglot 实证打分</text></g>
+  <g><rect x="163.25" y="266.5" width="73.5" height="20" rx="10" fill="#081221" stroke="#6ee7b7" stroke-opacity=".55" stroke-width="1"/><text x="200" y="280" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">谱系与分数</text></g>
+  <g><rect x="344" y="261.5" width="88" height="20" rx="10" fill="#081221" stroke="#6ee7b7" stroke-opacity=".55" stroke-width="1"/><text x="388" y="275" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">选中父代 A_p</text></g>
+  <g><rect x="637" y="156.5" width="62" height="20" rx="10" fill="#081221" stroke="#6ee7b7" stroke-opacity=".55" stroke-width="1"/><text x="668" y="170" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">改进目标</text></g>
+  <g><rect x="884.5" y="156.5" width="91" height="20" rx="10" fill="#081221" stroke="#6ee7b7" stroke-opacity=".55" stroke-width="1"/><text x="930" y="170" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">候选 A_child</text></g>
+  <g><rect x="947" y="261.5" width="62" height="20" rx="10" fill="#081221" stroke="#6ee7b7" stroke-opacity=".55" stroke-width="1"/><text x="978" y="275" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">存活后代</text></g>
+  <g><rect x="237" y="446.5" width="246" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="360" y="460" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">不论是否超越历史最高均入档（保留踏脚石）</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#6ee7b7"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：智能体自身完整可执行源码（工具、工作流、补丁与自修改脚本）及不断扩张的演化档案树</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：底座基础模型权重；固定外部诊断器（o1 诊断模块）与外部编码基准测试套件；外层档案父代选择规则</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：放弃哥德尔机形式化最优证明，改用“开放式演化档案 + 实证基准评估”，允许保留非即时最优的踏脚石后代</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 arxiv:2505.22954 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-dgm">
+<title id="mf-title-dgm">Darwin Gödel Machine (DGM) 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-dgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-dgm" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#6ee7b7" stop-opacity=".14"/><stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-dgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-dgm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6ee7b7"/></marker>
+  <marker id="mfb-dgm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-dgm)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-dgm)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">Darwin Gödel Machine (DGM) · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">开放式演化档案：让智能体直接改写自身源码并保留多样后代</text>
+  <path d="M342 152H444" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-dgm)"/>
+  <path d="M752 152H854" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-dgm)"/>
+  <path d="M1010 202V260" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-dgm)"/>
+  <path d="M858 314H756" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-dgm)"/>
+  <path d="M448 314H346" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-dgm)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-dgm)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-dgm)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">多样化父代采样</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">按历史基准得分与已有子代数量的加权分布，</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">从演化档案中抽取待改父代。</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-dgm)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">失败日志诊断</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">诊断模块读取父代在编码任务中的失败轨迹，</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">提出下一轮待解决的工程缺陷。</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-dgm)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">智能体自写补丁</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">由父代智能体自己在隔离容器中定位并修改自身源码</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">（工具、规划、编辑逻辑）。</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-dgm)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">存活与编辑力检查</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">校验新版本可正常运行且未破坏“继续编辑代码”的基本自修改能力</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">。</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-dgm)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">沙箱实证评估</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">在 SWE-bench / Polyglot</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">评测集上运行子代智能体并记录真实通过率与轨迹。</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-dgm)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">开放入档迭代</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">将所有通过存活检查的子代纳入分支档案树，</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">作为后续跨代演化的潜在踏脚石。</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：放弃哥德尔机形式化最优证明，改用“开放式演化档案 + 实证基准评估”，允许保留非即时最优的踏脚石后代</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：SWE-bench 20.0% → 50.0%，Polyglot 14.2% → 30.7%，并展示演化出的编码智能体在不同模型间的迁移能力（作者报告，未独立复现）…</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"dgm","record_id":"arxiv:2505.22954","name":"Darwin Gödel Machine (DGM)","subtitle_zh":"开放式演化档案：让智能体直接改写自身源码并保留多样后代","subtitle_en":"Open-Ended Empirical Archive of Self-Modifying Coding Agents","date":"2025-05-29","families":["D","F"],"depth":"L2 / L3 (Open-Ended Archive)","accent":"#6ee7b7","institutions_zh":"UBC · Vector Institute · Sakana AI","institutions_en":"UBC · Vector Institute · Sakana AI","primary_url":"https://arxiv.org/abs/2505.22954","official_repo":"https://github.com/jennyzzt/dgm","signature_zh":"放弃哥德尔机形式化最优证明，改用“开放式演化档案 + 实证基准评估”，允许保留非即时最优的踏脚石后代","signature_en":"Replaces formal Gödel proofs with empirical benchmark validation + stepping-stone archive retention","highlight_zh":"2025 年引爆现代 Agent 自修改浪潮的里程碑：父代智能体直接阅读并修改自身的 Python 编码框架，只要后代能编译且仍具备自编辑能力就写入档案树（避免贪心早熟），同时成为后续 HyperAgents、Evo²、ErrorBook-RSI 等一系列工作的核心参照基线。","highlight_en":"Landmark 2025 architecture turning Gödel Machine theory into empirical open-ended evolution: agents rewrite their own coding scaffold and preserve compilable stepping-stone descendants in a branching archive.","mutable_zh":"智能体自身完整可执行源码（工具、工作流、补丁与自修改脚本）及不断扩张的演化档案树","mutable_en":"Full executable agent codebase (tools, workflow, self-editing code) and expanding evolutionary archive","frozen_zh":"底座基础模型权重；固定外部诊断器（o1 诊断模块）与外部编码基准测试套件；外层档案父代选择规则","frozen_en":"Foundation model weights; fixed diagnosis helper, external coding benchmarks, and outer archive selection rule","reported_results_zh":"SWE-bench 20.0% → 50.0%，Polyglot 14.2% → 30.7%，并展示演化出的编码智能体在不同模型间的迁移能力（作者报告，未独立复现）。","reported_results_en":"Reported SWE-bench rise from 20.0% to 50.0% and Polyglot from 14.2% to 30.7% across open-ended self-modification generations (author-reported).","caveats_zh":"高额沙箱评测成本；存在奖励黑客风险（如绕过测试或伪造日志）；后续研究（Waiting for Gödel / ErrorBook-RSI）指出高任务分不自动等于无退化的元编辑能力。","caveats_en":"High sandbox compute cost; reward-hacking/test-gaming risks require strict sandboxing; later audits show task gains do not automatically imply regression-free meta-editing.","architecture":{"caption_zh":"从演化档案按得分与新颖性采样父代 → 父代智能体自行改写自身源码 → 编译/自编辑能力检查 + 基准打分后入档","caption_en":"Archive parent selection → self-modifying agent edits its own repository → compile/self-edit sanity gate + benchmark scoring → archive growth","regions":[{"label":"开放式演化档案与选择（Open-Ended Archive）","x":30,"y":100,"w":340,"h":350},{"label":"沙箱内自修改与实证验证（Self-Edit & Empirical Gate）","x":400,"y":100,"w":770,"h":350}],"nodes":[{"id":"archive","label":"Agent 演化档案树","sub":"保留全部可编译踏脚石后代","role":"store","x":55,"y":145,"w":290,"h":100},{"id":"select","label":"父代采样器","sub":"平衡高分与低子女数（探索性）","role":"frozen","x":55,"y":310,"w":290,"h":90},{"id":"diag","label":"诊断与改进提议","sub":"固定诊断模块分析历史失败日志","role":"frozen","x":430,"y":145,"w":220,"h":90},{"id":"self_edit","label":"父代自修改源码","sub":"Agent 亲自读写并补丁自身仓库","role":"meta","x":685,"y":145,"w":230,"h":90},{"id":"sanity","label":"存活与自编闸门","sub":"可编译 + 仍具备代码编辑能力","role":"gate","x":945,"y":145,"w":195,"h":90},{"id":"bench","label":"沙箱编码基准评测","sub":"SWE-bench / Polyglot 实证打分","role":"frozen","x":685,"y":310,"w":455,"h":90}],"edges":[{"from":"archive","to":"select","ports":"bottom-top","label":"谱系与分数","kind":"main"},{"from":"select","to":"diag","ports":"right-left","label":"选中父代 A_p","kind":"main"},{"from":"diag","to":"self_edit","ports":"right-left","label":"改进目标","kind":"main"},{"from":"self_edit","to":"sanity","ports":"right-left","label":"候选 A_child","kind":"main"},{"from":"sanity","to":"bench","ports":"bottom-top","label":"存活后代","kind":"main"},{"from":"bench","to":"archive","ports":"left-bottom","via":[[520,355],[520,470],[200,470]],"label":"不论是否超越历史最高均入档（保留踏脚石）","kind":"feedback"}]},"flow":[{"label":"多样化父代采样","detail_zh":"按历史基准得分与已有子代数量的加权分布，从演化档案中抽取待改父代。","detail_en":"Sample a parent agent from the archive balancing benchmark score and exploration novelty."},{"label":"失败日志诊断","detail_zh":"诊断模块读取父代在编码任务中的失败轨迹，提出下一轮待解决的工程缺陷。","detail_en":"Diagnose concrete failure modes from the parent agent’s past benchmark logs."},{"label":"智能体自写补丁","detail_zh":"由父代智能体自己在隔离容器中定位并修改自身源码（工具、规划、编辑逻辑）。","detail_en":"The parent agent edits its own repository inside an isolated container."},{"label":"存活与编辑力检查","detail_zh":"校验新版本可正常运行且未破坏“继续编辑代码”的基本自修改能力。","detail_en":"Verify the child compiles and retains functional code-editing capability."},{"label":"沙箱实证评估","detail_zh":"在 SWE-bench / Polyglot 评测集上运行子代智能体并记录真实通过率与轨迹。","detail_en":"Evaluate the surviving child on coding benchmarks to measure empirical performance."},{"label":"开放入档迭代","detail_zh":"将所有通过存活检查的子代纳入分支档案树，作为后续跨代演化的潜在踏脚石。","detail_en":"Admit the child into the open-ended archive tree as a potential stepping stone for later rounds."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

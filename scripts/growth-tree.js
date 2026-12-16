@@ -41,6 +41,8 @@ function grtCreateController(shell) {
     plannedMethodIds: grtPublicData.nodes.map(n => n.methodId),
     branchCount: branchElements.length,
     branchcount: branchElements.length,
+    familyCount: grtPublicData.familyCount ?? 6,
+    timelineEraCount: grtPublicData.timelineEraCount ?? 0,
     subbranchCount: grtPublicData.subbranchCount,
     decorativeLeafCount: grtPublicData.decorativeLeaves.length,
     decorativeleafcount: grtPublicData.decorativeLeaves.length,
@@ -83,7 +85,8 @@ function grtCreateController(shell) {
       const timeline = shell.querySelector('.grt-timeline');
       const viewBox = svg.viewBox.baseVal;
       const methodFont = parseFloat(getComputedStyle(shell.querySelector('.grt-method-name')).fontSize);
-      const routeFont = parseFloat(getComputedStyle(shell.querySelector('.grt-route-label')).fontSize);
+      const routeNode = shell.querySelector('.grt-route-label') || shell.querySelector('.grt-family-kicker');
+      const routeFont = routeNode ? parseFloat(getComputedStyle(routeNode).fontSize) : methodFont;
       let top = 0;
       for (let ancestor = stage; ancestor; ancestor = ancestor.offsetParent) top += ancestor.offsetTop;
       const reserve = timeline.getBoundingClientRect().height + parseFloat(getComputedStyle(timeline).marginTop) + 10;
@@ -104,7 +107,7 @@ function grtCreateController(shell) {
       timelineBottom: shell.querySelector('.grt-timeline').getBoundingClientRect().bottom + window.scrollY,
       fitScale,
       fitMethodFontPx: parseFloat(getComputedStyle(shell.querySelector('.grt-method-name')).fontSize) * fitScale,
-      fitRouteFontPx: parseFloat(getComputedStyle(shell.querySelector('.grt-route-label')).fontSize) * fitScale,
+      fitRouteFontPx: (shell.querySelector('.grt-route-label') || shell.querySelector('.grt-family-kicker') ? parseFloat(getComputedStyle(shell.querySelector('.grt-route-label') || shell.querySelector('.grt-family-kicker')).fontSize) : 16) * fitScale,
       firstScreenFit: shell.querySelector('.grt-timeline').getBoundingClientRect().bottom + window.scrollY <= window.innerHeight,
       geometryMode: desktop ? 'viewport-breakout-and-readable-fit' : 'contained-mobile-overview'
     };

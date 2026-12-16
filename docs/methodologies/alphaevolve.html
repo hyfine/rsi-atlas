@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-alphaevolve">
+<title id="ma-title-alphaevolve">AlphaEvolve 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-alphaevolve" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-alphaevolve" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#a5b4fc" stop-opacity=".15"/><stop offset="100%" stop-color="#a5b4fc" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-alphaevolve" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-alphaevolve-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-alphaevolve-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-alphaevolve-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-alphaevolve-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-alphaevolve-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-alphaevolve" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-alphaevolve-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#a5b4fc"/></marker>
+  <marker id="ma-alphaevolve-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-alphaevolve-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-alphaevolve)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-alphaevolve)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-alphaevolve)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#a5b4fc" fill-opacity=".14" stroke="#a5b4fc" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L1 / L2 (Program + Meta-Prompt)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">AlphaEvolve · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">Google DeepMind · 2025-06-16</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">MAP-Elites 程序库 + 独立元提示库 → 异构 LLM 集成生成 Diff → 由快到慢级联自动验证器回写多维指标</text>
+  <g><rect x="30" y="100" width="330" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="48" y="124" fill="#a5b4fc" font-size="13" font-weight="650">双演化数据库（Programs &amp; Meta-Prompts）</text></g>
+<g><rect x="390" y="100" width="780" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="408" y="124" fill="#a5b4fc" font-size="13" font-weight="650">异构提议与级联验证（Ensemble Diff &amp; Cascade Eval）</text></g>
+  <path d="M335 193L517.5 215" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-alphaevolve-main)"/>
+<path d="M335 355L517.5 311" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-alphaevolve-main)"/>
+<path d="M615 263L650 191" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-alphaevolve-main)"/>
+<path d="M762.5 237L762.5 310" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-alphaevolve-main)"/>
+<path d="M875 355L915 263" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-alphaevolve-main)"/>
+<path d="M1030 311L1030 478L195 478L195 241" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-alphaevolve-feed)"/>
+  <g class="arch-node" data-node="0" data-component="prog_db"><rect class="node-box" x="55" y="145" width="280" height="96" rx="14" fill="url(#ng-alphaevolve-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-alphaevolve)"/><rect x="67" y="154" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="90.5" y="166" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="195" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">演化程序数据库</text><text x="195" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">MAP-Elites / 岛屿多样性档案</text></g>
+<g class="arch-node" data-node="1" data-component="prompt_db"><rect class="node-box" x="55" y="310" width="280" height="90" rx="14" fill="url(#ng-alphaevolve-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-alphaevolve)"/><rect x="67" y="319" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="87.2" y="331" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="195" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Meta-Prompt 库</text><text x="195" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">可选演化变异提示模板</text></g>
+<g class="arch-node" data-node="2" data-component="sampler"><rect class="node-box" x="420" y="215" width="195" height="96" rx="14" fill="url(#ng-alphaevolve-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-alphaevolve)"/><rect x="432" y="224" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="462.1" y="236" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="517.5" y="259" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">上下文提示构造器</text><text x="517.5" y="279" text-anchor="middle" fill="#9fb7cd" font-size="11.5">拼装父程序 + 灵感样本 +</text><text x="517.5" y="295" text-anchor="middle" fill="#9fb7cd" font-size="11.5">历史分</text></g>
+<g class="arch-node" data-node="3" data-component="llm"><rect class="node-box" x="650" y="145" width="225" height="92" rx="14" fill="url(#ng-alphaevolve-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-alphaevolve)"/><rect x="662" y="154" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="688.8" y="166" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="762.5" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">异构 LLM 集成</text><text x="762.5" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">Flash 广度采样 + Pro 深度突破</text></g>
+<g class="arch-node" data-node="4" data-component="diff"><rect class="node-box" x="650" y="310" width="225" height="90" rx="14" fill="url(#ng-alphaevolve-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-alphaevolve)"/><rect x="662" y="319" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="692.1" y="331" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="762.5" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">Diff 补丁应用器</text><text x="762.5" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">精准替换 EVOLVE-BLOCK 代码块</text></g>
+<g class="arch-node" data-node="5" data-component="cascade"><rect class="node-box" x="915" y="215" width="230" height="96" rx="14" fill="url(#ng-alphaevolve-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-alphaevolve)"/><rect x="927" y="224" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="947.2" y="236" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="1030" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">级联自动验证器</text><text x="1030" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">快检淘汰 → 完整基准 → 多目标评分</text></g>
+  <g><rect x="391.75" y="192.5" width="68.5" height="20" rx="10" fill="#081221" stroke="#a5b4fc" stroke-opacity=".55" stroke-width="1"/><text x="426" y="206" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">父代+灵感</text></g>
+  <g><rect x="395" y="321.5" width="62" height="20" rx="10" fill="#081221" stroke="#a5b4fc" stroke-opacity=".55" stroke-width="1"/><text x="426" y="335" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">演化提示</text></g>
+  <g><rect x="602" y="215.5" width="62" height="20" rx="10" fill="#081221" stroke="#a5b4fc" stroke-opacity=".55" stroke-width="1"/><text x="633" y="229" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">丰富提示</text></g>
+  <g><rect x="693.25" y="262.5" width="139.5" height="20" rx="10" fill="#081221" stroke="#a5b4fc" stroke-opacity=".55" stroke-width="1"/><text x="763" y="276" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">SEARCH/REPLACE Diff</text></g>
+  <g><rect x="858.25" y="297.5" width="73.5" height="20" rx="10" fill="#081221" stroke="#a5b4fc" stroke-opacity=".55" stroke-width="1"/><text x="895" y="311" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">可执行程序</text></g>
+  <g><rect x="462.5" y="454.5" width="301" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="613" y="468" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">多维分数与特征回写入库（并可选反馈 Meta-Prompt）</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#a5b4fc"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：人工标注的 EVOLVE-BLOCK 可变程序源码、演化程序数据库；可选的独立元提示（Meta-Prompt）数据库</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：Gemini 底层模型权重；人工编写的确定性自动评估函数与级联测试边界；外层分布式调度框架</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：可演化代码区块 Diff + MAP-Elites 多样性程序库 + 廉价到昂贵的级联验证 + 独立元提示演化库</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 arxiv:2506.13131 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-alphaevolve">
+<title id="mf-title-alphaevolve">AlphaEvolve 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-alphaevolve" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-alphaevolve" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#a5b4fc" stop-opacity=".14"/><stop offset="100%" stop-color="#a5b4fc" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-alphaevolve" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-alphaevolve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#a5b4fc"/></marker>
+  <marker id="mfb-alphaevolve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-alphaevolve)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-alphaevolve)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">AlphaEvolve · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">演化程序数据库 + 级联自动验证器驱动科学算法发现</text>
+  <path d="M342 152H444" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-alphaevolve)"/>
+  <path d="M752 152H854" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-alphaevolve)"/>
+  <path d="M1010 202V260" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-alphaevolve)"/>
+  <path d="M858 314H756" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-alphaevolve)"/>
+  <path d="M448 314H346" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-alphaevolve)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-alphaevolve)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-alphaevolve)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">采样父代与灵感</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">从 MAP-Elites</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">程序库抽取高分父程序与若干高多样性灵感程序，并…</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-alphaevolve)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">异构模型生成 Diff</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">混合调度低延迟模型与高推理模型，以 SEARCH/</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">REPLACE Diff 形式提出局部算法改写。</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-alphaevolve)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">应用并语法检查</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">将 Diff 精准注入 EVOLVE-BLOCK，</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">第一时间拦截语法与运行时崩溃。</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-alphaevolve)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">级联自动评估</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">由廉价快测逐步升级至昂贵完整验证，在多指标（</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">正确性/速度/复杂度）上打分。</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-alphaevolve)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">多维档案更新</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">依据得分与行为特征写入程序数据库，</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">保留帕累托前沿与跨岛多样性。</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-alphaevolve)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">元提示协同演化</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">可选地根据下游生成成功率演化 Meta-Prompt</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">数据库，提升后续轮次提案命中率。</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：可演化代码区块 Diff + MAP-Elites 多样性程序库 + 廉价到昂贵的级联验证 + 独立元提示演化库</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：发现 48 次标量乘法的 4×4 复矩阵乘法算法（打破 Strassen 1969 记录），提升 Gemini 关键算子速度 23% 与 Google 集群调度效率…</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"alphaevolve","record_id":"arxiv:2506.13131","name":"AlphaEvolve","subtitle_zh":"演化程序数据库 + 级联自动验证器驱动科学算法发现","subtitle_en":"Evolutionary Program Database + Automated Verification Cascades for Algorithmic Discovery","date":"2025-06-16","families":["D","F"],"depth":"L1 / L2 (Program + Meta-Prompt)","accent":"#a5b4fc","institutions_zh":"Google DeepMind","institutions_en":"Google DeepMind","primary_url":"https://arxiv.org/abs/2506.13131","official_repo":null,"signature_zh":"可演化代码区块 Diff + MAP-Elites 多样性程序库 + 廉价到昂贵的级联验证 + 独立元提示演化库","signature_en":"Diff-based code evolution + MAP-Elites program database + tiered evaluation cascades + meta-prompt evolution","highlight_zh":"将 FunSearch 升级为工程级全文件程序演化引擎：协同快模型（广度探索）与强模型（深度突破）生成 Diff，通过级联验证器过滤低效解并同时优化多目标指标，已发现刷新 56 年纪录的 4×4 复矩阵乘法算法并直接优化 Google 数据中心调度与 TPU/Gemini 训练算子。","highlight_en":"Scales LLM evolutionary search to full multi-function codebases with fast/frontier model ensembles, MAP-Elites diversity, evaluation cascades, and optional meta-prompt co-evolution—discovering new matrix multiplication and systems kernels.","mutable_zh":"人工标注的 EVOLVE-BLOCK 可变程序源码、演化程序数据库；可选的独立元提示（Meta-Prompt）数据库","mutable_en":"Marked EVOLVE-BLOCK source code, evolutionary program archive, and optional meta-prompt database","frozen_zh":"Gemini 底层模型权重；人工编写的确定性自动评估函数与级联测试边界；外层分布式调度框架","frozen_en":"Gemini model weights; human-authored deterministic evaluators & cascades; outer evolutionary controller","reported_results_zh":"发现 48 次标量乘法的 4×4 复矩阵乘法算法（打破 Strassen 1969 记录），提升 Gemini 关键算子速度 23% 与 Google 集群调度效率 0.7%（作者报告，未独立复现）。","reported_results_en":"Discovered 48-multiplication 4×4 complex matrix multiplication, 23% faster Gemini kernel, and 0.7% Google fleet scheduling recovery (author-reported).","caveats_zh":"强依赖可编程、低延迟且防作弊的确定性自动评估器；属于“固定外层优化器驱动的程序发现”，不等于模型自主改写自身训练算法。","caveats_en":"Strictly requires fast, cheat-resistant automated evaluators; evolving programs under a fixed outer optimizer is distinct from autonomous weight/algorithm self-rewriting.","architecture":{"caption_zh":"MAP-Elites 程序库 + 独立元提示库 → 异构 LLM 集成生成 Diff → 由快到慢级联自动验证器回写多维指标","caption_en":"MAP-Elites program & meta-prompt databases feed heterogeneous LLM ensembles producing diffs filtered by fast-to-slow evaluation cascades","regions":[{"label":"双演化数据库（Programs & Meta-Prompts）","x":30,"y":100,"w":330,"h":350},{"label":"异构提议与级联验证（Ensemble Diff & Cascade Eval）","x":390,"y":100,"w":780,"h":350}],"nodes":[{"id":"prog_db","label":"演化程序数据库","sub":"MAP-Elites / 岛屿多样性档案","role":"store","x":55,"y":145,"w":280,"h":96},{"id":"prompt_db","label":"Meta-Prompt 库","sub":"可选演化变异提示模板","role":"meta","x":55,"y":310,"w":280,"h":90},{"id":"sampler","label":"上下文提示构造器","sub":"拼装父程序 + 灵感样本 + 历史分","role":"mutable","x":420,"y":215,"w":195,"h":96},{"id":"llm","label":"异构 LLM 集成","sub":"Flash 广度采样 + Pro 深度突破","role":"frozen","x":650,"y":145,"w":225,"h":92},{"id":"diff","label":"Diff 补丁应用器","sub":"精准替换 EVOLVE-BLOCK 代码块","role":"mutable","x":650,"y":310,"w":225,"h":90},{"id":"cascade","label":"级联自动验证器","sub":"快检淘汰 → 完整基准 → 多目标评分","role":"gate","x":915,"y":215,"w":230,"h":96}],"edges":[{"from":"prog_db","to":"sampler","ports":"right-top","label":"父代+灵感","kind":"main"},{"from":"prompt_db","to":"sampler","ports":"right-bottom","label":"演化提示","kind":"main"},{"from":"sampler","to":"llm","ports":"right-left","label":"丰富提示","kind":"main"},{"from":"llm","to":"diff","ports":"bottom-top","label":"SEARCH/REPLACE Diff","kind":"main"},{"from":"diff","to":"cascade","ports":"right-left","label":"可执行程序","kind":"main"},{"from":"cascade","to":"prog_db","ports":"bottom-bottom","via":[[1030,478],[195,478]],"label":"多维分数与特征回写入库（并可选反馈 Meta-Prompt）","kind":"feedback"}]},"flow":[{"label":"采样父代与灵感","detail_zh":"从 MAP-Elites 程序库抽取高分父程序与若干高多样性灵感程序，并载入当前提示模板。","detail_en":"Sample a parent plus diverse inspiration programs from the archive alongside prompt instructions."},{"label":"异构模型生成 Diff","detail_zh":"混合调度低延迟模型与高推理模型，以 SEARCH/REPLACE Diff 形式提出局部算法改写。","detail_en":"Query fast and frontier LLMs in parallel to propose targeted SEARCH/REPLACE code diffs."},{"label":"应用并语法检查","detail_zh":"将 Diff 精准注入 EVOLVE-BLOCK，第一时间拦截语法与运行时崩溃。","detail_en":"Apply diffs to marked EVOLVE-BLOCK regions and reject syntax or runtime failures early."},{"label":"级联自动评估","detail_zh":"由廉价快测逐步升级至昂贵完整验证，在多指标（正确性/速度/复杂度）上打分。","detail_en":"Run evaluation cascades from cheap smoke tests up to full multi-objective scoring."},{"label":"多维档案更新","detail_zh":"依据得分与行为特征写入程序数据库，保留帕累托前沿与跨岛多样性。","detail_en":"Insert scored programs into the diversity-preserving archive across quality-diversity cells."},{"label":"元提示协同演化","detail_zh":"可选地根据下游生成成功率演化 Meta-Prompt 数据库，提升后续轮次提案命中率。","detail_en":"Optionally co-evolve the meta-prompt archive using downstream mutation success feedback."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

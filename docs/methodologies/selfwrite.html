@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-selfwrite">
+<title id="ma-title-selfwrite">SELFWRITE 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-selfwrite" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-selfwrite" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#d8b4fe" stop-opacity=".15"/><stop offset="100%" stop-color="#d8b4fe" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-selfwrite" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-selfwrite-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-selfwrite-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-selfwrite-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-selfwrite-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-selfwrite-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-selfwrite" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-selfwrite-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#d8b4fe"/></marker>
+  <marker id="ma-selfwrite-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-selfwrite-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-selfwrite)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-selfwrite)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-selfwrite)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#d8b4fe" fill-opacity=".14" stroke="#d8b4fe" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#d8b4fe" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L2 / L3 (White-Box Weight Code)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">SELFWRITE · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">未核验（v1 首页仅列作者名） · 2026-11-22</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">当前模型 M_g 答题并读取自身正误激活 → 在持久 Python 沙箱编写低秩权重编辑程序 → 隐藏门控择优合并为 M_{g+1} 接管下一代</text>
+  <g><rect x="30" y="100" width="720" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="48" y="124" fill="#d8b4fe" font-size="13" font-weight="650">白盒内省与程序化编辑（White-Box Python Sandbox · 无梯度）</text></g>
+<g><rect x="780" y="100" width="390" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="798" y="124" fill="#d8b4fe" font-size="13" font-weight="650">严格门控与代际权重交接（Gate &amp; Handoff）</text></g>
+  <path d="M155 215L295 178" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-selfwrite-main)"/>
+<path d="M392.5 221L392.5 315" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-selfwrite-main)"/>
+<path d="M155 311L295 358" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-selfwrite-main)"/>
+<path d="M490 358L530 263" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-selfwrite-main)"/>
+<path d="M725 263L810 191" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-selfwrite-main)"/>
+<path d="M975 237L975 310" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-selfwrite-main)"/>
+<path d="M975 402L975 478L155 478L155 311" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-selfwrite-feed)"/>
+  <g class="arch-node" data-node="0" data-component="model"><rect class="node-box" x="55" y="215" width="200" height="96" rx="14" fill="url(#ng-selfwrite-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-selfwrite)"/><rect x="67" y="224" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="87.2" y="236" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="155" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">当前模型 M_g</text><text x="155" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">既作解题者，又作白盒权重程序员</text></g>
+<g class="arch-node" data-node="1" data-component="batch"><rect class="node-box" x="295" y="135" width="195" height="86" rx="14" fill="url(#ng-selfwrite-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-selfwrite)"/><rect x="307" y="144" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="333.8" y="156" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="392.5" y="184" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">新训练题推理</text><text x="392.5" y="204" text-anchor="middle" fill="#9fb7cd" font-size="11.5">区分答对轨迹 vs 答错轨迹</text></g>
+<g class="arch-node" data-node="2" data-component="act"><rect class="node-box" x="295" y="315" width="195" height="86" rx="14" fill="url(#ng-selfwrite-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-selfwrite)"/><rect x="307" y="324" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="330.5" y="336" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="392.5" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">白盒激活与权重探针</text><text x="392.5" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">提取层激活对比 · SVD</text><text x="392.5" y="395" text-anchor="middle" fill="#9fb7cd" font-size="11.5">奇异方向</text></g>
+<g class="arch-node" data-node="3" data-component="prog"><rect class="node-box" x="530" y="215" width="195" height="96" rx="14" fill="url(#ng-selfwrite-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-selfwrite)"/><rect x="542" y="224" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="572.1" y="236" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="627.5" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">自编权重编辑程序</text><text x="627.5" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">Python 构造秩一投影/低秩 ΔW</text></g>
+<g class="arch-node" data-node="4" data-component="gate"><rect class="node-box" x="810" y="145" width="330" height="92" rx="14" fill="url(#ng-selfwrite-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-selfwrite)"/><rect x="822" y="154" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="842.2" y="166" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="975" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">隐藏门控集单次评测</text><text x="975" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">严格优于 M_g 方可晋级（防泄漏）</text></g>
+<g class="arch-node" data-node="5" data-component="merge"><rect class="node-box" x="810" y="310" width="330" height="92" rx="14" fill="url(#ng-selfwrite-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-selfwrite)"/><rect x="822" y="319" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="852.1" y="331" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="975" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">合并产出 M_{g+1}</text><text x="975" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">永久写入低秩编辑 · 移交下代自编辑</text></g>
+  <g><rect x="194" y="185.5" width="62" height="20" rx="10" fill="#081221" stroke="#d8b4fe" stroke-opacity=".55" stroke-width="1"/><text x="225" y="199" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">生成解答</text></g>
+  <g><rect x="356.25" y="256.5" width="73.5" height="20" rx="10" fill="#081221" stroke="#d8b4fe" stroke-opacity=".55" stroke-width="1"/><text x="393" y="270" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">正误样本对</text></g>
+  <g><rect x="182.5" y="323.5" width="85" height="20" rx="10" fill="#081221" stroke="#d8b4fe" stroke-opacity=".55" stroke-width="1"/><text x="225" y="337" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">读取自身张量</text></g>
+  <g><rect x="467.5" y="299.5" width="85" height="20" rx="10" fill="#081221" stroke="#d8b4fe" stroke-opacity=".55" stroke-width="1"/><text x="510" y="313" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">激活差异方向</text></g>
+  <g><rect x="721.5" y="215.5" width="93" height="20" rx="10" fill="#081221" stroke="#d8b4fe" stroke-opacity=".55" stroke-width="1"/><text x="768" y="229" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">候选 ΔW 列表</text></g>
+  <g><rect x="921" y="262.5" width="108" height="20" rx="10" fill="#081221" stroke="#d8b4fe" stroke-opacity=".55" stroke-width="1"/><text x="975" y="276" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">最优严格提升编辑</text></g>
+  <g><rect x="441.5" y="454.5" width="247" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="565" y="468" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">后继模型 M_{g+1} 亲自编写下一代权重修改</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#d8b4fe"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：模型自身实际权重矩阵 M_g → M_{g+1}（经由低秩/秩一白盒编辑合并）</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：无网络 Python 工具沙箱与白盒原语接口（SVD/激活抽取/张量计算）；隐藏门控验证集与单次评分规则</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：零反向传播、零梯度工具——模型在 Python 沙箱白盒读取自身激活与奇异方向，编程构造秩一权重编辑并交由编辑后模型续写</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 arxiv:2611.29513 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-selfwrite">
+<title id="mf-title-selfwrite">SELFWRITE 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-selfwrite" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-selfwrite" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#d8b4fe" stop-opacity=".14"/><stop offset="100%" stop-color="#d8b4fe" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-selfwrite" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-selfwrite" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#d8b4fe"/></marker>
+  <marker id="mfb-selfwrite" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-selfwrite)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-selfwrite)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">SELFWRITE · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">无梯度白盒自权重编辑：LLM 亲自写 Python 程序改写自身参数</text>
+  <path d="M342 152H444" fill="none" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-selfwrite)"/>
+  <path d="M752 152H854" fill="none" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-selfwrite)"/>
+  <path d="M1010 202V260" fill="none" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-selfwrite)"/>
+  <path d="M858 314H756" fill="none" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-selfwrite)"/>
+  <path d="M448 314H346" fill="none" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-selfwrite)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-selfwrite)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-selfwrite)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">新题批量自测</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">当前代模型 M_g 在新鲜训练数学题上采样推理，</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">切分出答对与答错样本集合。</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-selfwrite)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">白盒激活内省</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">在隔离 Python 会话中调用工具 GPU，</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">抽取各层正误激活对比与权重奇异方向。</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-selfwrite)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">编程构造低秩 ΔW</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">模型编写 Python 张量计算脚本（</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">如投影剔除错误对比方向），生成多份候选低秩编辑…</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-selfwrite)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">热加载候选权重</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">通过 vLLM LoRA</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">热加载接口将候选低秩增量临时挂载到 M_g，无须…</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-selfwrite)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">隐藏门控严格筛选</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">每个候选仅在隐藏门控集评分一次，</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">只接受严格超越当前 M_g 的最佳编辑。</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-selfwrite)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">合并交接 M_{g+1}</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">将胜出 ΔW 合并进主权重得到 M_{g+1}，</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">由改写后的新模型开启下一代白盒自编辑。</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：零反向传播、零梯度工具——模型在 Python 沙箱白盒读取自身激活与奇异方向，编程构造秩一权重编辑并交由编辑后模型续写</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：Qwen3.8-27B / DAPO-Math 经过 5 代零梯度自编辑：门控准确率 73.95% → 76.45%，盲测集 avg@4 76.30% → 77.7…</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"selfwrite","record_id":"arxiv:2611.29513","name":"SELFWRITE","subtitle_zh":"无梯度白盒自权重编辑：LLM 亲自写 Python 程序改写自身参数","subtitle_en":"Gradient-Free Recursive Self-Editing: LLMs Program Their Own Low-Rank Weight Edits","date":"2026-11-22","families":["A","F"],"depth":"L2 / L3 (White-Box Weight Code)","accent":"#d8b4fe","institutions_zh":"未核验（v1 首页仅列作者名）","institutions_en":"Unverified (v1 lists author names only)","primary_url":"https://arxiv.org/abs/2611.29513","official_repo":null,"signature_zh":"零反向传播、零梯度工具——模型在 Python 沙箱白盒读取自身激活与奇异方向，编程构造秩一权重编辑并交由编辑后模型续写","signature_en":"Zero backprop & zero gradients: model inspects its own activations in Python, programs low-rank weight edits, and hands off to the edited model","highlight_zh":"打破“只要改权重就必须交给 SGD”的惯例：每代模型在持久 Python 会话中直接比对自身答对与答错题目的中间层激活差异，组合奇异值分解与秩一投影编程算出权重增量，经隐藏门控严格合并后，由权重已被改写的新模型 M_{g+1} 亲自编写下一代修改程序。","highlight_en":"Breaks the assumption that SGD must write every weight change: each generation inspects its own right vs. wrong layer activations in Python, programs a white-box low-rank edit, merges strictly improving edits on a hidden gate, and hands off to M_{g+1}.","mutable_zh":"模型自身实际权重矩阵 M_g → M_{g+1}（经由低秩/秩一白盒编辑合并）","mutable_en":"Actual model weight matrices M_g → M_{g+1} via merged low-rank/rank-one programmatic edits","frozen_zh":"无网络 Python 工具沙箱与白盒原语接口（SVD/激活抽取/张量计算）；隐藏门控验证集与单次评分规则","frozen_en":"Network-isolated Python sandbox & white-box tensor primitives; hidden gate set & strict-improvement merger","reported_results_zh":"Qwen3.8-27B / DAPO-Math 经过 5 代零梯度自编辑：门控准确率 73.95% → 76.45%，盲测集 avg@4 76.30% → 77.75%、pass@4 82.60% → 84.80%（作者报告，未独立复现）。","reported_results_en":"5 gradient-free generations on Qwen3.8-27B / DAPO-Math: gate 73.95%→76.45%, unseen test avg@4 76.30%→77.75%, pass@4 82.60%→84.80% (author-reported).","caveats_zh":"依赖外部隐藏门控验证集筛选候选；目前仅验证 5 代数学基准，长期稳定性未知；v1 首页未披露机构且尚无官方公开源码。","caveats_en":"Relies on a hidden external gate set; tested only for 5 math generations; v1 header omits affiliations and no official repo is verified.","architecture":{"caption_zh":"当前模型 M_g 答题并读取自身正误激活 → 在持久 Python 沙箱编写低秩权重编辑程序 → 隐藏门控择优合并为 M_{g+1} 接管下一代","caption_en":"Current model M_g inspects its own right/wrong activations in Python to program low-rank weight edits; hidden gate merges best edit into M_{g+1}","regions":[{"label":"白盒内省与程序化编辑（White-Box Python Sandbox · 无梯度）","x":30,"y":100,"w":720,"h":350},{"label":"严格门控与代际权重交接（Gate & Handoff）","x":780,"y":100,"w":390,"h":350}],"nodes":[{"id":"model","label":"当前模型 M_g","sub":"既作解题者，又作白盒权重程序员","role":"meta","x":55,"y":215,"w":200,"h":96},{"id":"batch","label":"新训练题推理","sub":"区分答对轨迹 vs 答错轨迹","role":"frozen","x":295,"y":135,"w":195,"h":86},{"id":"act","label":"白盒激活与权重探针","sub":"提取层激活对比 · SVD 奇异方向","role":"store","x":295,"y":315,"w":195,"h":86},{"id":"prog","label":"自编权重编辑程序","sub":"Python 构造秩一投影/低秩 ΔW","role":"mutable","x":530,"y":215,"w":195,"h":96},{"id":"gate","label":"隐藏门控集单次评测","sub":"严格优于 M_g 方可晋级（防泄漏）","role":"gate","x":810,"y":145,"w":330,"h":92},{"id":"merge","label":"合并产出 M_{g+1}","sub":"永久写入低秩编辑 · 移交下代自编辑","role":"mutable","x":810,"y":310,"w":330,"h":92}],"edges":[{"from":"model","to":"batch","ports":"top-left","label":"生成解答","kind":"main"},{"from":"batch","to":"act","ports":"bottom-top","label":"正误样本对","kind":"main"},{"from":"model","to":"act","ports":"bottom-left","label":"读取自身张量","kind":"main"},{"from":"act","to":"prog","ports":"right-left","label":"激活差异方向","kind":"main"},{"from":"prog","to":"gate","ports":"right-left","label":"候选 ΔW 列表","kind":"main"},{"from":"gate","to":"merge","ports":"bottom-top","label":"最优严格提升编辑","kind":"main"},{"from":"merge","to":"model","ports":"bottom-bottom","via":[[975,478],[155,478]],"label":"后继模型 M_{g+1} 亲自编写下一代权重修改","kind":"feedback"}]},"flow":[{"label":"新题批量自测","detail_zh":"当前代模型 M_g 在新鲜训练数学题上采样推理，切分出答对与答错样本集合。","detail_en":"Run current model M_g on fresh training problems and split right vs. wrong outputs."},{"label":"白盒激活内省","detail_zh":"在隔离 Python 会话中调用工具 GPU，抽取各层正误激活对比与权重奇异方向。","detail_en":"Inspect layer activation contrasts and singular directions in a persistent Python sandbox."},{"label":"编程构造低秩 ΔW","detail_zh":"模型编写 Python 张量计算脚本（如投影剔除错误对比方向），生成多份候选低秩编辑。","detail_en":"Model authors Python programs using rank-one projections and tensor primitives to build ΔW."},{"label":"热加载候选权重","detail_zh":"通过 vLLM LoRA 热加载接口将候选低秩增量临时挂载到 M_g，无须任何反向传播。","detail_en":"Hot-load candidate low-rank edits onto M_g replicas without running any gradient step."},{"label":"隐藏门控严格筛选","detail_zh":"每个候选仅在隐藏门控集评分一次，只接受严格超越当前 M_g 的最佳编辑。","detail_en":"Grade each candidate once on a hidden gate set and accept only the best strictly improving edit."},{"label":"合并交接 M_{g+1}","detail_zh":"将胜出 ΔW 合并进主权重得到 M_{g+1}，由改写后的新模型开启下一代白盒自编辑。","detail_en":"Merge the winning edit into M_{g+1}, which then reads its own updated weights for generation g+1."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

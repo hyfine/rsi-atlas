@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-errorbook-rsi">
+<title id="ma-title-errorbook-rsi">ErrorBook-RSI 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-errorbook-rsi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-errorbook-rsi" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#fda4af" stop-opacity=".15"/><stop offset="100%" stop-color="#fda4af" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-errorbook-rsi" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-errorbook-rsi-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-errorbook-rsi-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-errorbook-rsi-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-errorbook-rsi-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-errorbook-rsi-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-errorbook-rsi" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-errorbook-rsi-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#fda4af"/></marker>
+  <marker id="ma-errorbook-rsi-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-errorbook-rsi-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-errorbook-rsi)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-errorbook-rsi)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-errorbook-rsi)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#fda4af" fill-opacity=".14" stroke="#fda4af" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L3 (Zero-Shot Meta Transfer)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">ErrorBook-RSI · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">哈尔滨工业大学 · 哈工大北京研究院 · 腾讯 · 2026-12-10</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">父子逐题对比编译双账本 Error Book → 触发一次定点外科修复（修退化且锁收益）→ 噪声校准门控晋级并可递归演化元改进器</text>
+  <g><rect x="30" y="100" width="730" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="48" y="124" fill="#fda4af" font-size="13" font-weight="650">任务层：双账本编译与外科修复（EB-Task）</text></g>
+<g><rect x="790" y="100" width="380" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="808" y="124" fill="#fda4af" font-size="13" font-weight="650">元层级：零样本可迁移元改进器（EB-Meta）</text></g>
+  <path d="M147.5 215L275 178" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-errorbook-rsi-main)"/>
+<path d="M147.5 307L275 358" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-errorbook-rsi-main)"/>
+<path d="M480 178L627.5 215" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-errorbook-rsi-main)"/>
+<path d="M480 358L627.5 307" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-errorbook-rsi-main)"/>
+<path d="M735 261L820 190" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-errorbook-rsi-main)"/>
+<path d="M980 145L980 118L147 118L147.5 215" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-errorbook-rsi-feed)"/>
+<path d="M980 235L980 310" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-errorbook-rsi-main)"/>
+<path d="M820 355L627 355L627.5 307" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-errorbook-rsi-feed)"/>
+  <g class="arch-node" data-node="0" data-component="parent"><rect class="node-box" x="55" y="215" width="185" height="92" rx="14" fill="url(#ng-errorbook-rsi-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-errorbook-rsi)"/><rect x="67" y="224" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="93.8" y="236" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="147.5" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">父代 vs 候选评测</text><text x="147.5" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">同题集配对输出逐项胜负表</text></g>
+<g class="arch-node" data-node="1" data-component="reg"><rect class="node-box" x="275" y="135" width="205" height="86" rx="14" fill="url(#ng-errorbook-rsi-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-errorbook-rsi)"/><rect x="287" y="144" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="307.2" y="156" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="377.5" y="184" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">账本 A：待修退化</text><text x="377.5" y="204" text-anchor="middle" fill="#9fb7cd" font-size="11.5">父对子错条目（控制附带损伤）</text></g>
+<g class="arch-node" data-node="2" data-component="gain"><rect class="node-box" x="275" y="315" width="205" height="86" rx="14" fill="url(#ng-errorbook-rsi-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-errorbook-rsi)"/><rect x="287" y="324" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="310.5" y="336" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="377.5" y="364" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">账本 B：待保收益</text><text x="377.5" y="384" text-anchor="middle" fill="#9fb7cd" font-size="11.5">父错子对条目（严禁修复回退）</text></g>
+<g class="arch-node" data-node="3" data-component="repair"><rect class="node-box" x="520" y="215" width="215" height="92" rx="14" fill="url(#ng-errorbook-rsi-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-errorbook-rsi)"/><rect x="532" y="224" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="562.1" y="236" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="627.5" y="264" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">单步外科修复器</text><text x="627.5" y="284" text-anchor="middle" fill="#9fb7cd" font-size="11.5">针对账本 A 补丁并守护账本 B</text></g>
+<g class="arch-node" data-node="4" data-component="gate"><rect class="node-box" x="820" y="145" width="320" height="90" rx="14" fill="url(#ng-errorbook-rsi-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-errorbook-rsi)"/><rect x="832" y="154" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="852.2" y="166" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="980" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">噪声校准验收门</text><text x="980" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">扣除自噪声底线判净收益晋级</text></g>
+<g class="arch-node" data-node="5" data-component="meta"><rect class="node-box" x="820" y="310" width="320" height="90" rx="14" fill="url(#ng-errorbook-rsi-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-errorbook-rsi)"/><rect x="832" y="319" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="852.2" y="331" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="980" y="359" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">EB-Meta 元改进器演化</text><text x="980" y="379" text-anchor="middle" fill="#9fb7cd" font-size="11.5">锁定预算优化跨领域反退化编辑器</text></g>
+  <g><rect x="185.75" y="185.5" width="50.5" height="20" rx="10" fill="#081221" stroke="#fda4af" stroke-opacity=".55" stroke-width="1"/><text x="211" y="199" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">退化项</text></g>
+  <g><rect x="185.75" y="321.5" width="50.5" height="20" rx="10" fill="#081221" stroke="#fda4af" stroke-opacity=".55" stroke-width="1"/><text x="211" y="335" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">新解项</text></g>
+  <g><rect x="523" y="185.5" width="62" height="20" rx="10" fill="#081221" stroke="#fda4af" stroke-opacity=".55" stroke-width="1"/><text x="554" y="199" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">修复清单</text></g>
+  <g><rect x="528.75" y="321.5" width="50.5" height="20" rx="10" fill="#081221" stroke="#fda4af" stroke-opacity=".55" stroke-width="1"/><text x="554" y="335" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">回归锁</text></g>
+  <g><rect x="741.25" y="214.5" width="73.5" height="20" rx="10" fill="#081221" stroke="#fda4af" stroke-opacity=".55" stroke-width="1"/><text x="778" y="228" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">修复后候选</text></g>
+  <g><rect x="510" y="94.5" width="108" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="564" y="108" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">净胜则晋级新父代</text></g>
+  <g><rect x="926" y="261.5" width="108" height="20" rx="10" fill="#081221" stroke="#fda4af" stroke-opacity=".55" stroke-width="1"/><text x="980" y="275" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">超额损失审计信号</text></g>
+  <g><rect x="615" y="321.5" width="218" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="724" y="335" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">更新元修复/提议策略（可零样本迁移）</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#fda4af"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：任务级（EB-Task）：任务智能体代码与 Error Book；元级（EB-Meta）：领域无关的元改进器源码</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：底层基础模型权重；盲测留出集与同起点噪声标定基线；锁定搜索预算</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：同起点审计揭示 HyperAgents 附带退化黑洞 → 双账本（待修退化 vs 待保收益）+ 单步外科修复 + 噪声校准门控</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 arxiv:2612.16674 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-errorbook-rsi">
+<title id="mf-title-errorbook-rsi">ErrorBook-RSI 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-errorbook-rsi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-errorbook-rsi" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#fda4af" stop-opacity=".14"/><stop offset="100%" stop-color="#fda4af" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-errorbook-rsi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-errorbook-rsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#fda4af"/></marker>
+  <marker id="mfb-errorbook-rsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-errorbook-rsi)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-errorbook-rsi)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">ErrorBook-RSI · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">双账本错误书 + 外科修复：根治 RSI 中的“附带退化失控”</text>
+  <path d="M342 152H444" fill="none" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-errorbook-rsi)"/>
+  <path d="M752 152H854" fill="none" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-errorbook-rsi)"/>
+  <path d="M1010 202V260" fill="none" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-errorbook-rsi)"/>
+  <path d="M858 314H756" fill="none" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-errorbook-rsi)"/>
+  <path d="M448 314H346" fill="none" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-errorbook-rsi)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-errorbook-rsi)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-errorbook-rsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">生成候选与配对跑分</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">由当前父代产出候选修改，</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">并在同批评估题上对比父代与候选逐题结果。</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-errorbook-rsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">编译双账本 Error Book</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">拆出“父对子错（待修退化）”与“父错子对（</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">待保收益）”两份结构化账本。</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-errorbook-rsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">单步定点外科修复</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">对照双账本执行一次精准补丁修复，</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">专门消除附带退化而不破坏新获能力。</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-errorbook-rsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">噪声校准门控</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">结合预先测量的模型自噪声尺度判定真实净提升，</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">拒绝噪声带内的虚假涨分。</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-errorbook-rsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">盲测验证与留档</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">晋级版本成为下一代父代，</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">在完全隔离的盲测集审计净收益与退化率。</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-errorbook-rsi)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">EB-Meta 元层递归</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">在锁定预算下用相同反退化机制演化元改进器自身，</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">并零样本迁移至未见任务领域。</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：同起点审计揭示 HyperAgents 附带退化黑洞 → 双账本（待修退化 vs 待保收益）+ 单步外科修复 + 噪声校准门控</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：EB-Task 在 IMO-GradingBench 击败贪心选择（8 胜 2 平 0 负，+3.6pp，p=0.0039），三代 Peer Review 退化降 …</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"errorbook-rsi","record_id":"arxiv:2612.16674","name":"ErrorBook-RSI","subtitle_zh":"双账本错误书 + 外科修复：根治 RSI 中的“附带退化失控”","subtitle_en":"Two-Ledger Error Books & Surgical Repair to Control Collateral Regressions in RSI","date":"2026-12-10","families":["C","D","E","F"],"depth":"L3 (Zero-Shot Meta Transfer)","accent":"#fda4af","institutions_zh":"哈尔滨工业大学 · 哈工大北京研究院 · 腾讯","institutions_en":"Harbin Institute of Technology · HIT Beijing · Tencent","primary_url":"https://arxiv.org/abs/2612.16674","official_repo":"https://github.com/zampttt/rsi-recursion-audit","signature_zh":"同起点审计揭示 HyperAgents 附带退化黑洞 → 双账本（待修退化 vs 待保收益）+ 单步外科修复 + 噪声校准门控","signature_en":"Same-start audit exposes HyperAgents collateral regressions → Two-Ledger Error Book + surgical repair + noise-calibrated gate","highlight_zh":"切中 2026 年底 RSI 最痛的实证发现：演化后的元智能体虽然更能攻克新题（16.3% vs 10.5%），却把原本做对的题改错 17.8% 导致留出净退步！ErrorBook-RSI 把父子逐题差异编译为“退化修复账本 + 收益保护账本”，执行定点外科修复并在元层级（EB-Meta）实现零样本跨领域迁移。","highlight_en":"Exposes an asymmetric failure in HyperAgents (higher newly-solved rate cancelled by uncontrolled collateral regressions), then introduces a Two-Ledger Error Book + surgical repair + noise-calibrated gate transferring zero-shot at the meta level.","mutable_zh":"任务级（EB-Task）：任务智能体代码与 Error Book；元级（EB-Meta）：领域无关的元改进器源码","mutable_en":"Task level (EB-Task): task agent code & Error Book; Meta level (EB-Meta): domain-agnostic improver code","frozen_zh":"底层基础模型权重；盲测留出集与同起点噪声标定基线；锁定搜索预算","frozen_en":"Foundation model weights; blind held-out split, self-noise calibration baseline, and locked budget","reported_results_zh":"EB-Task 在 IMO-GradingBench 击败贪心选择（8 胜 2 平 0 负，+3.6pp，p=0.0039），三代 Peer Review 退化降 4.0pp；EB-Meta 仅在 Peer Review 演化却将未见父代超额损失砍掉近 90% 并零样本迁移至 IMO-GradingBench（作者报告）。","reported_results_en":"EB-Task beats greedy selection 8W-2T-0L (+3.6pp) on IMO-GradingBench and cuts Peer Review regressions by 4.0pp; EB-Meta cuts excess loss by ~90% and transfers zero-shot across domains (author-reported).","caveats_zh":"当前实验聚焦 IMO-GradingBench 与 Peer Review 评审任务，底层模型权重冻结，对大型多文件软件仓库的泛化仍待进一步验证。","caveats_en":"Evaluated on IMO-GradingBench and Peer Review with frozen model weights; multi-file software engineering transfer remains open.","architecture":{"caption_zh":"父子逐题对比编译双账本 Error Book → 触发一次定点外科修复（修退化且锁收益）→ 噪声校准门控晋级并可递归演化元改进器","caption_en":"Parent-vs-candidate diff compiles a Two-Ledger Error Book → one surgical repair fixing regressions while locking gains → noise-calibrated gate & EB-Meta","regions":[{"label":"任务层：双账本编译与外科修复（EB-Task）","x":30,"y":100,"w":730,"h":350},{"label":"元层级：零样本可迁移元改进器（EB-Meta）","x":790,"y":100,"w":380,"h":350}],"nodes":[{"id":"parent","label":"父代 vs 候选评测","sub":"同题集配对输出逐项胜负表","role":"frozen","x":55,"y":215,"w":185,"h":92},{"id":"reg","label":"账本 A：待修退化","sub":"父对子错条目（控制附带损伤）","role":"gate","x":275,"y":135,"w":205,"h":86},{"id":"gain","label":"账本 B：待保收益","sub":"父错子对条目（严禁修复回退）","role":"store","x":275,"y":315,"w":205,"h":86},{"id":"repair","label":"单步外科修复器","sub":"针对账本 A 补丁并守护账本 B","role":"mutable","x":520,"y":215,"w":215,"h":92},{"id":"gate","label":"噪声校准验收门","sub":"扣除自噪声底线判净收益晋级","role":"gate","x":820,"y":145,"w":320,"h":90},{"id":"meta","label":"EB-Meta 元改进器演化","sub":"锁定预算优化跨领域反退化编辑器","role":"meta","x":820,"y":310,"w":320,"h":90}],"edges":[{"from":"parent","to":"reg","ports":"top-left","label":"退化项","kind":"main"},{"from":"parent","to":"gain","ports":"bottom-left","label":"新解项","kind":"main"},{"from":"reg","to":"repair","ports":"right-top","label":"修复清单","kind":"main"},{"from":"gain","to":"repair","ports":"right-bottom","label":"回归锁","kind":"main"},{"from":"repair","to":"gate","ports":"right-left","label":"修复后候选","kind":"main"},{"from":"gate","to":"parent","ports":"top-top","via":[[980,118],[147,118]],"label":"净胜则晋级新父代","kind":"feedback"},{"from":"gate","to":"meta","ports":"bottom-top","label":"超额损失审计信号","kind":"main"},{"from":"meta","to":"repair","ports":"left-bottom","via":[[627,355]],"label":"更新元修复/提议策略（可零样本迁移）","kind":"feedback"}]},"flow":[{"label":"生成候选与配对跑分","detail_zh":"由当前父代产出候选修改，并在同批评估题上对比父代与候选逐题结果。","detail_en":"Generate a candidate edit and evaluate parent vs. candidate item-by-item."},{"label":"编译双账本 Error Book","detail_zh":"拆出“父对子错（待修退化）”与“父错子对（待保收益）”两份结构化账本。","detail_en":"Compile two ledgers: collateral regressions to fix vs. newly solved gains to preserve."},{"label":"单步定点外科修复","detail_zh":"对照双账本执行一次精准补丁修复，专门消除附带退化而不破坏新获能力。","detail_en":"Execute one surgical repair targeting regressions while protecting newly gained items."},{"label":"噪声校准门控","detail_zh":"结合预先测量的模型自噪声尺度判定真实净提升，拒绝噪声带内的虚假涨分。","detail_en":"Apply a noise-calibrated admission gate separating genuine net gains from evaluation noise."},{"label":"盲测验证与留档","detail_zh":"晋级版本成为下一代父代，在完全隔离的盲测集审计净收益与退化率。","detail_en":"Promote passing candidates as next-round parents and audit net gain on blind holdouts."},{"label":"EB-Meta 元层递归","detail_zh":"在锁定预算下用相同反退化机制演化元改进器自身，并零样本迁移至未见任务领域。","detail_en":"Recursively evolve domain-agnostic improvers (EB-Meta) under locked budgets for zero-shot transfer."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>
