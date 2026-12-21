@@ -1,14 +1,14 @@
 {
   "status": "passed",
-  "checked_at": "2026-12-16T04:03:21.073Z",
+  "checked_at": "2026-12-21T03:19:25.612Z",
   "schema_and_links": {
     "ok": true,
-    "publication_files": 232,
-    "local_links_checked": 722,
-    "methods": 107,
+    "publication_files": 239,
+    "local_links_checked": 748,
+    "methods": 108,
     "recent_methods": 73,
     "dynamic_scenes": 10,
-    "primary_checks": 37,
+    "primary_checks": 38,
     "warnings": 0
   },
   "browser": "real_headless_chrome_via_CDP",

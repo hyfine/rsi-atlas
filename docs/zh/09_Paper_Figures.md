@@ -184,6 +184,7 @@
 | MinRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.07676) |
 | PESCO-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.11856) |
 | RSI Meta-Analysis | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.14864) |
+| Anthropic RSI Pace Model | 尚未逐图核验，仅链接 | [原文](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf) |
 | ErrorBook-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.16674) |
 | MDL-Gate + RSI-Verifier | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.19209) |
 | RSI-Compass | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.18769) |

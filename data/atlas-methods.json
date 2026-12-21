@@ -1,6 +1,6 @@
 {
-  "cutoff": "2026-12-16",
-  "window_start": "2025-12-16",
+  "cutoff": "2026-12-21",
+  "window_start": "2025-12-21",
   "taxonomy_semantics": "author_operational_categories_not_field_standard_or_certification",
   "relationship_semantics": "taxonomy_chronology_and_explicit_feedback_are_distinct",
   "families": {
@@ -2175,7 +2175,7 @@
       ],
       "significance_and_limits": "Sequential Rollout 让相似任务链继承技能库，用技能整合奖励联合优化生成和使用；作者主要结果依赖带专家经验的 SFT 起点，不能转述成零监督通用演化。",
       "kind": "method",
-      "in_recent_window": true,
+      "in_recent_window": false,
       "local_pdf_retained": false,
       "full_text_review_claimed": false,
       "evidence": "catalog_primary_abstract_reviewed:v2; 2026 revision not treated as first publication; no full-text verification in this pass",
@@ -7861,6 +7861,86 @@
       "revision_date": null
     },
     {
+      "id": "anthropic:wp-2026-04",
+      "method": "Anthropic RSI Pace Model",
+      "title": "Recursive Self-Improvement and the Pace of AI Progress",
+      "date": "2026-12-10",
+      "first_public_date": "2026-12-10",
+      "primary_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "source_doc": "https://www.anthropic.com/research/working-papers/2026-04",
+      "families": [
+        "E",
+        "F"
+      ],
+      "kind": "theory",
+      "growth_route": "F1",
+      "mechanism": "建立四参数（研发回报 λ、算力弹性/自动化 s_K、短板任务 θ、想法难度 β）RSI 经济学模型解释 AECI 在 2025-10 后斜率翻倍（15.3→32.3 分/年）：无调控时 69% 情景（上升弹性 94%）在 2028 年底前破 300 分；爆发情形下新模型 1 个月研发等待期（推迟 3.4 月）等效于永久冻结算力与研究员。",
+      "significance_and_limits": "把前沿实验室 AECI 加速数据、短板任务 Baumol 效应与“调控前沿”政策（冻结投入 vs 新模型等待期）纳入统一宏观动力学框架；参数网格占比并非主观概率，且高度依赖 AECI 指标与生产函数稳定性假设。",
+      "limitations": [
+        "Grid percentages (69% baseline, 94% rising elasticity, 39%–96% across 95% CI resamples) reflect parameter-grid coverage rather than calibrated probabilities.",
+        "Relies on Anthropic’s internal AECI index (as of 4 Dec 2026), which concentrates on verifiable benchmarks and jointly estimates task difficulty and capability without an independent ruler.",
+        "Assumes a stable idea-production function unless weak links bind; authors emphasize intelligence gains do not automatically translate into rapid GDP or physical-world progress.",
+        "Full 45-page PDF (including Appendices A–D) read on 2026-12-21; economic model projections are not independently re-estimated."
+      ],
+      "reading_scope": "全文精读（2026-12-21）：本地官方 PDF 物理第 1–45 页完整阅读（含正文 §1–§8、16 图、Table 1、Appendix A–D 及 Table D1–D4）+ 官方工作论文发布页核验。",
+      "chapter": "docs/zh/15_Anthropic_RSI_Economic_Model.md",
+      "en": {
+        "summary": "Economic model of RSI (λ, s_K, θ, β) interpreting Anthropic’s AECI slope doubling (15.3→32.3 pts/yr after Oct 2025): absent pacing, 69% of 216 parameter cases (94% under rising compute elasticity) exceed AECI 300 by end of 2028; in explosive regimes, a 1-month waiting period before using new models for AI R&D delays AECI 300 as much as permanently freezing compute and researchers."
+      },
+      "latest_version": "WP 2026-04",
+      "version_date": "2026-12-10",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "full_pdf_45_pages_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://www.anthropic.com/research/working-papers/2026-04",
+          "first_submission": {
+            "version": "WP 2026-04",
+            "date": "2026-12-10"
+          },
+          "latest_submission": {
+            "version": "WP 2026-04",
+            "date": "2026-12-10"
+          },
+          "evidence": "The Anthropic Institute Working Paper 2026-04 official publication page & PDF page 1 date (December 10, 2026)."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update",
+      "in_recent_window": true,
+      "institution_links": [
+        {
+          "record_id": "anthropic:wp-2026-04",
+          "institution_id": "anthropic",
+          "relation": "author_affiliation",
+          "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=1",
+          "evidence": "PDF page 1 footnote: C. Jones, Hermle, B. Jones, Korinek, and McCrory are at Anthropic."
+        },
+        {
+          "record_id": "anthropic:wp-2026-04",
+          "institution_id": "stanford-university",
+          "relation": "author_affiliation",
+          "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=1",
+          "evidence": "PDF page 1 footnote: Tonetti is at Stanford GSB."
+        },
+        {
+          "record_id": "anthropic:wp-2026-04",
+          "institution_id": "the-anthropic-institute",
+          "relation": "publisher",
+          "source_url": "https://www.anthropic.com/research/working-papers/2026-04",
+          "evidence": "Published as The Anthropic Institute Working Paper No. 2026-04."
+        }
+      ],
+      "institution_ids": [
+        "anthropic",
+        "stanford-university",
+        "the-anthropic-institute"
+      ],
+      "affiliation_reading_scope": "PDF page 1 author footnote and official Anthropic Institute Working Paper 2026-04 page verified on 2026-12-21.",
+      "revision_date": null
+    },
+    {
       "id": "arxiv:2612.16674",
       "method": "ErrorBook-RSI",
       "title": "Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books",
@@ -8412,14 +8492,20 @@
     ]
   },
   "verification": {
-    "checked_on": "2026-12-16",
-    "window_start": "2025-12-16",
-    "cutoff": "2026-12-16",
+    "checked_on": "2026-12-21",
+    "window_start": "2025-12-21",
+    "cutoff": "2026-12-21",
     "scope": "selected_primary_sources_not_exhaustive",
     "verification_method": "direct_arxiv_abstract_and_submission_history; selected_method_sections",
     "latest_verified_first_submission": "2026-12-11",
     "independent_experiments_reproduced": false,
     "papers": [
+      {
+        "id": "anthropic:wp-2026-04",
+        "date": "2026-12-10",
+        "version": "WP 2026-04",
+        "level": "entire_45_pages_read_local_pdf"
+      },
       {
         "id": "arxiv:2612.19209",
         "date": "2026-12-11",
@@ -8657,7 +8743,8 @@
       "Failure to discover later papers is not evidence that no such papers exist.",
       "Inherited full-text reading notes retain their original scope and are not counted as new full-text reviews.",
       "Autonomous update on 2026-12-14 verified 12 additional arXiv papers (first submissions from 2026-10-12 through 2026-12-09) directly via arXiv submission histories and HTML/PDF first-page headers.",
-      "Autonomous update on 2026-12-16 verified 7 additional arXiv papers (first submissions from 2026-11-30 through 2026-12-11) covering statistical gating, regression control, evaluation suites, long-horizon co-evolution, and embodied RSI."
+      "Autonomous update on 2026-12-16 verified 7 additional arXiv papers (first submissions from 2026-11-30 through 2026-12-11) covering statistical gating, regression control, evaluation suites, long-horizon co-evolution, and embodied RSI.",
+      "Full 45-page deep-dive reading on 2026-12-21 verified Anthropic Institute Working Paper 2026-04 (Jones et al., 2026-12-10), including Appendices A-D and Tables 1 & D1-D4."
     ]
   },
   "family_architectures": [
@@ -11569,6 +11656,12 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "anthropic:wp-2026-04",
+      "method": "Anthropic RSI Pace Model",
+      "primary_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2612.16674",
       "method": "ErrorBook-RSI",
       "primary_url": "https://arxiv.org/abs/2612.16674",
@@ -13383,6 +13476,18 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
+      "id": "the-anthropic-institute",
+      "name": "The Anthropic Institute",
+      "name_zh": "Anthropic 研究所（The Anthropic Institute）",
+      "type": "research_institute",
+      "aliases": [
+        "The Anthropic Institute"
+      ],
+      "sources": [
+        "https://www.anthropic.com/research/working-papers/2026-04"
       ]
     },
     {
@@ -22493,9 +22598,231 @@
   },
   "methodology_deepdives": {
     "schema_version": 1,
-    "updated_on": "2026-12-16",
+    "updated_on": "2026-12-21",
     "selection_criteria": "Selected for institutional authority, mechanism distinctiveness across A-F families, empirical influence, and contrast in mutable vs. frozen boundaries. Not an exhaustive ranking or independent experimental replication.",
     "methodologies": [
+      {
+        "id": "anthropic-rsi-pace",
+        "record_id": "anthropic:wp-2026-04",
+        "name": "Anthropic RSI Pace Model",
+        "subtitle_zh": "宏观 RSI 经济学动力学：四参数净反馈比、短板效应与前沿调控政策",
+        "subtitle_en": "Macroeconomic RSI Dynamics: Four-Parameter Feedback Ratio, Weak Links & Pacing Levers",
+        "date": "2026-12-10",
+        "families": [
+          "E",
+          "F"
+        ],
+        "depth": "Macro L2–L3 (R&D Feedback)",
+        "accent": "#5eead4",
+        "institutions_zh": "Anthropic · Stanford GSB · The Anthropic Institute",
+        "institutions_en": "Anthropic · Stanford GSB · The Anthropic Institute",
+        "primary_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+        "official_repo": null,
+        "signature_zh": "净反馈比 (λ·s_K·θ)/β ≷ 1 + CES 算力弹性上升 + Baumol 短板转移 + 新模型研发等待期 τ 政策仿真",
+        "signature_en": "Net feedback ratio (λ·s_K·θ)/β ≷ 1 + rising compute elasticity s_K(t) + Baumol weak links + new-model waiting-period τ pacing",
+        "highlight_zh": "用宏观内生增长理论把 Anthropic 内部 AECI 指数斜率翻倍（15.3→32.3 分/年）拆解为外生投入与内生正反馈两股力量：指出即便尚未达成全自动无人 L3，AI 接管部分研发释放人类聚焦短板就足以加速；并证明在爆发体制下，把新模型投入研发前等待 1 个月的延迟效果等同于永久冻结算力与研究员。",
+        "highlight_en": "Applies endogenous-growth economics to Anthropic’s AECI slope doubling (15.3→32.3 pts/yr), showing rapid acceleration occurs even before full automation and that in explosive regimes a 1-month waiting period before using new models for AI R&D equals permanently freezing compute and researchers.",
+        "mutable_zh": "AI 能力存量 Q_t（对数映射到 AECI）；有效研发算力 Q_t K_t 与任务自动化边界 i_t*；算力弹性 s_K(t) 与加权短板弹性 θ̄_t",
+        "mutable_en": "AI capability stock Q_t (mapped to AECI); effective research compute Q_t K_t; automation cutoff i_t*, rising s_K(t) & weak-link weight θ̄_t",
+        "frozen_zh": "想法生产函数结构参数（λ、β）与任务比较优势分布；外生投入趋势（算力 5×/年、研究员 2×/年，除 §6 政策干预外）",
+        "frozen_en": "Idea-production parameters (λ, β) and comparative-advantage profile; baseline exogenous input trends (5× compute, 2× researchers/yr unless paced)",
+        "reported_results_zh": "无调控时 216 组情景中 69%（上升弹性 94%、恒定弹性 44%，95% CI 为 39%–96%）在 2028 年底前破 AECI 300；爆发情形下 1/2/3 月等待期推迟 3.4/5.9/7.9 月，永久冻结仅推迟 3.4 月，冻结+3 月等待将占比压至 20%（完整中文精读见 docs/zh/15_Anthropic_RSI_Economic_Model.md）。",
+        "reported_results_en": "Absent pacing, 69% of 216 cases (94% rising, 44% constant; 95% CI 39%–96%) pass AECI 300 by end of 2028; in explosive cases 1/2/3-mo waits delay 3.4/5.9/7.9 mo vs 3.4 mo for permanent input freeze; freeze + 3-mo wait cuts share to 20%.",
+        "caveats_zh": "网格占比不是主观概率；AECI 聚焦可验证基准且联合估计难度存在函数形式误差；智力爆炸不等于近期 GDP 或物理世界同步爆炸；生产函数可能发生结构突变。",
+        "caveats_en": "Parameter-grid shares are not calibrated probabilities; AECI emphasizes verifiable tasks without an independent difficulty ruler; intelligence explosion ≠ immediate GDP explosion.",
+        "architecture": {
+          "caption_zh": "外生算力/研究员 + 能力增强有效算力 Q_{t-τ}K_t → 任务分配产出 R_t → 想法生产函数推进 Q_t → 净反馈比 (λs_Kθ)/β 决定爆发或收敛",
+          "caption_en": "Exogenous inputs + effective compute Q_{t-τ}K_t → task allocation R_t → idea production advances Q_t → net feedback ratio (λs_Kθ)/β governs takeoff vs transition",
+          "regions": [
+            {
+              "label": "宏观研发自动化闭环（Task Allocation & Idea Production）",
+              "x": 30,
+              "y": 100,
+              "w": 725,
+              "h": 350
+            },
+            {
+              "label": "体制判定与“调控前沿”干预（Regime & Pacing Levers）",
+              "x": 785,
+              "y": 100,
+              "w": 385,
+              "h": 350
+            }
+          ],
+          "nodes": [
+            {
+              "id": "inputs",
+              "label": "外生研发投入",
+              "sub": "算力 K_t (5×/yr) · 研究员 L_t (2×/yr)",
+              "role": "frozen",
+              "x": 52,
+              "y": 145,
+              "w": 205,
+              "h": 88
+            },
+            {
+              "id": "tasks",
+              "label": "任务分配与自动化",
+              "sub": "AI 接管 i < i* · 推升弹性 s_K(t) → 1",
+              "role": "mutable",
+              "x": 295,
+              "y": 145,
+              "w": 215,
+              "h": 88
+            },
+            {
+              "id": "idea",
+              "label": "想法生产函数",
+              "sub": "g_Q = q̄ R_t^λ Q_t^(-β)（踩脚 λ vs 难度 β）",
+              "role": "meta",
+              "x": 545,
+              "y": 145,
+              "w": 190,
+              "h": 88
+            },
+            {
+              "id": "weak",
+              "label": "短板任务约束",
+              "sub": "Baumol 效应把算力挤向最慢 θ_min",
+              "role": "gate",
+              "x": 295,
+              "y": 318,
+              "w": 215,
+              "h": 90
+            },
+            {
+              "id": "aeci",
+              "label": "能力存量与 AECI",
+              "sub": "AECI_t = const + c·ln Q_t（186→300）",
+              "role": "store",
+              "x": 545,
+              "y": 318,
+              "w": 190,
+              "h": 90
+            },
+            {
+              "id": "ratio",
+              "label": "净反馈比判定闸",
+              "sub": "(λ·s_K·θ)/β > 1 爆发 · < 1 半内生收敛",
+              "role": "gate",
+              "x": 815,
+              "y": 145,
+              "w": 325,
+              "h": 88
+            },
+            {
+              "id": "pacing",
+              "label": "前沿调控双杠杆",
+              "sub": "冻结/缩减投入 vs 新模型等待期 Q_{t-τ}",
+              "role": "mutable",
+              "x": 815,
+              "y": 318,
+              "w": 325,
+              "h": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": "inputs",
+              "to": "tasks",
+              "ports": "right-left",
+              "label": "K_t, L_t",
+              "kind": "main"
+            },
+            {
+              "from": "tasks",
+              "to": "idea",
+              "ports": "right-left",
+              "label": "研发投入 R_t",
+              "kind": "main"
+            },
+            {
+              "from": "weak",
+              "to": "tasks",
+              "ports": "top-bottom",
+              "label": "加权弹性 θ̄_t",
+              "kind": "frozen"
+            },
+            {
+              "from": "idea",
+              "to": "aeci",
+              "ports": "bottom-top",
+              "label": "能力增长 g_Qt",
+              "kind": "main"
+            },
+            {
+              "from": "aeci",
+              "to": "weak",
+              "ports": "left-right",
+              "label": "成本转移",
+              "kind": "main"
+            },
+            {
+              "from": "idea",
+              "to": "ratio",
+              "ports": "right-left",
+              "label": "λ, s_K, θ, β",
+              "kind": "main"
+            },
+            {
+              "from": "ratio",
+              "to": "pacing",
+              "ports": "bottom-top",
+              "label": "爆发/过渡对冲",
+              "kind": "main"
+            },
+            {
+              "from": "pacing",
+              "to": "tasks",
+              "ports": "bottom-bottom",
+              "via": [
+                [
+                  977,
+                  474
+                ],
+                [
+                  402,
+                  474
+                ]
+              ],
+              "label": "新模型等待滞后 Q_{t-τ} 自动削弱正反馈（消除奇点）",
+              "kind": "feedback"
+            }
+          ]
+        },
+        "flow": [
+          {
+            "label": "拟合 AECI 拐点",
+            "detail_zh": "从 18 个内部模型测得 2025-10 后斜率由 15.3 跃至 32.3 分/年，平均加速度 0.48/年。",
+            "detail_en": "Estimate 2.1× AECI slope jump (15.3→32.3 pts/yr) and 0.48/yr average acceleration."
+          },
+          {
+            "label": "约束识别外生与反馈",
+            "detail_zh": "利用 0.48 = λg_κ + b̃·ΔAECI 权衡：λ 越小越需强正反馈解释加速，恒定弹性分界在 λ≈0.35。",
+            "detail_en": "Decompose 0.48/yr acceleration into λg_κ input growth vs. endogenous RSI feedback."
+          },
+          {
+            "label": "引入上升算力弹性",
+            "detail_zh": "基于 CES 任务微观基础令 s_Kt 随有效算力升向 1，爆发条件松弛为 λ>β，94% 破 300。",
+            "detail_en": "Allow s_K(t)→1 via task-based CES microfoundations; 94% of cases exceed 300 by end of 2028."
+          },
+          {
+            "label": "叠加短板任务瓶颈",
+            "detail_zh": "引入异质性 θ_i 与互补弹性 σ_τ<1，触发先冲刺后收敛的 Baumol 算力转移路径。",
+            "detail_en": "Add weak-link heterogeneity θ_i (σ_τ<1) producing a near-term surge then long-run moderation."
+          },
+          {
+            "label": "仿真调控政策杠杆",
+            "detail_zh": "对比冻结算力/研究员（爆发仅延 3.4 月）与新模型等待期 τ（3 月等待延 7.9 月且消奇点）。",
+            "detail_en": "Contrast input freezes vs. new-model waiting periods τ across explosive and transition regimes."
+          },
+          {
+            "label": "重采样稳健性审计",
+            "detail_zh": "1,000 次基准重采样给出 95% CI（1.7×–2.6× → 39%–96%），并显式列出四大误导风险。",
+            "detail_en": "Audit 1,000 benchmark resamples (39%–96% by 2028) and document four major caveats."
+          }
+        ]
+      },
       {
         "id": "evo2",
         "record_id": "arxiv:2610.13025",

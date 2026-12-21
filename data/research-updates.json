@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-16",
+  "checked_on": "2026-12-21",
   "scope": "user_requested_primary_updates_plus_bounded_foundational_attributions; no_experiments_reproduced",
   "requested_ids": [
     "arxiv:2611.03178",
@@ -2903,6 +2903,55 @@
             "date": "2026-11-30"
           },
           "evidence": "arXiv submission history, UTC."
+        }
+      ],
+      "affiliation_status": "primary_verified",
+      "selection_role": "autonomous_update"
+    },
+    {
+      "id": "anthropic:wp-2026-04",
+      "method": "Anthropic RSI Pace Model",
+      "title": "Recursive Self-Improvement and the Pace of AI Progress",
+      "date": "2026-12-10",
+      "first_public_date": "2026-12-10",
+      "primary_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "source_doc": "https://www.anthropic.com/research/working-papers/2026-04",
+      "families": [
+        "E",
+        "F"
+      ],
+      "kind": "theory",
+      "growth_route": "F1",
+      "mechanism": "建立四参数（研发回报 λ、算力弹性/自动化 s_K、短板任务 θ、想法难度 β）RSI 经济学模型解释 AECI 在 2025-10 后斜率翻倍（15.3→32.3 分/年）：无调控时 69% 情景（上升弹性 94%）在 2028 年底前破 300 分；爆发情形下新模型 1 个月研发等待期（推迟 3.4 月）等效于永久冻结算力与研究员。",
+      "significance_and_limits": "把前沿实验室 AECI 加速数据、短板任务 Baumol 效应与“调控前沿”政策（冻结投入 vs 新模型等待期）纳入统一宏观动力学框架；参数网格占比并非主观概率，且高度依赖 AECI 指标与生产函数稳定性假设。",
+      "limitations": [
+        "Grid percentages (69% baseline, 94% rising elasticity, 39%–96% across 95% CI resamples) reflect parameter-grid coverage rather than calibrated probabilities.",
+        "Relies on Anthropic’s internal AECI index (as of 4 Dec 2026), which concentrates on verifiable benchmarks and jointly estimates task difficulty and capability without an independent ruler.",
+        "Assumes a stable idea-production function unless weak links bind; authors emphasize intelligence gains do not automatically translate into rapid GDP or physical-world progress.",
+        "Full 45-page PDF (including Appendices A–D) read on 2026-12-21; economic model projections are not independently re-estimated."
+      ],
+      "reading_scope": "全文精读（2026-12-21）：本地官方 PDF 物理第 1–45 页完整阅读（含正文 §1–§8、16 图、Table 1、Appendix A–D 及 Table D1–D4）+ 官方工作论文发布页核验。",
+      "chapter": "docs/zh/15_Anthropic_RSI_Economic_Model.md",
+      "en": {
+        "summary": "Economic model of RSI (λ, s_K, θ, β) interpreting Anthropic’s AECI slope doubling (15.3→32.3 pts/yr after Oct 2025): absent pacing, 69% of 216 parameter cases (94% under rising compute elasticity) exceed AECI 300 by end of 2028; in explosive regimes, a 1-month waiting period before using new models for AI R&D delays AECI 300 as much as permanently freezing compute and researchers."
+      },
+      "latest_version": "WP 2026-04",
+      "version_date": "2026-12-10",
+      "date_basis": "primary_first_submission_not_revision",
+      "date_status": "primary_verified",
+      "supervision_verification": "full_pdf_45_pages_and_affiliations",
+      "review_sources": [
+        {
+          "source_url": "https://www.anthropic.com/research/working-papers/2026-04",
+          "first_submission": {
+            "version": "WP 2026-04",
+            "date": "2026-12-10"
+          },
+          "latest_submission": {
+            "version": "WP 2026-04",
+            "date": "2026-12-10"
+          },
+          "evidence": "The Anthropic Institute Working Paper 2026-04 official publication page & PDF page 1 date (December 10, 2026)."
         }
       ],
       "affiliation_status": "primary_verified",

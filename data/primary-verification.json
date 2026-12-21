@@ -1,12 +1,18 @@
 {
-  "checked_on": "2026-12-16",
-  "window_start": "2025-12-16",
-  "cutoff": "2026-12-16",
+  "checked_on": "2026-12-21",
+  "window_start": "2025-12-21",
+  "cutoff": "2026-12-21",
   "scope": "selected_primary_sources_not_exhaustive",
   "verification_method": "direct_arxiv_abstract_and_submission_history; selected_method_sections",
   "latest_verified_first_submission": "2026-12-11",
   "independent_experiments_reproduced": false,
   "papers": [
+    {
+      "id": "anthropic:wp-2026-04",
+      "date": "2026-12-10",
+      "version": "WP 2026-04",
+      "level": "entire_45_pages_read_local_pdf"
+    },
     {
       "id": "arxiv:2612.19209",
       "date": "2026-12-11",
@@ -244,6 +250,7 @@
     "Failure to discover later papers is not evidence that no such papers exist.",
     "Inherited full-text reading notes retain their original scope and are not counted as new full-text reviews.",
     "Autonomous update on 2026-12-14 verified 12 additional arXiv papers (first submissions from 2026-10-12 through 2026-12-09) directly via arXiv submission histories and HTML/PDF first-page headers.",
-    "Autonomous update on 2026-12-16 verified 7 additional arXiv papers (first submissions from 2026-11-30 through 2026-12-11) covering statistical gating, regression control, evaluation suites, long-horizon co-evolution, and embodied RSI."
+    "Autonomous update on 2026-12-16 verified 7 additional arXiv papers (first submissions from 2026-11-30 through 2026-12-11) covering statistical gating, regression control, evaluation suites, long-horizon co-evolution, and embodied RSI.",
+    "Full 45-page deep-dive reading on 2026-12-21 verified Anthropic Institute Working Paper 2026-04 (Jones et al., 2026-12-10), including Appendices A-D and Tables 1 & D1-D4."
   ]
 }

@@ -2,6 +2,15 @@
 
 All notable dataset updates, architectural refactors and verification milestones in **RSI Atlas** are documented in this file.
 
+## [2026-12-21] — Full 45-Page Deep Dive: Anthropic Institute WP 2026-04
+
+### Research & Deep-Dive Additions
+- Advanced public snapshot cutoff from `2026-12-16` to `2026-12-21` (`recent_window_start: 2025-12-21`; **108** curated records, **202** verified institutions, **38** direct primary-source checks).
+- Completed full 45-page reading of Charles I. Jones et al., *Recursive Self-Improvement and the Pace of AI Progress* (The Anthropic Institute Working Paper No. 2026-04, published `2026-12-10`), adding:
+  - Comprehensive Chinese technical deep dive at `docs/zh/15_Anthropic_RSI_Economic_Model.md` with GitHub-verified TeX derivations (Equations 1–20 & Appendices A–D), complete Table 1 policy comparisons, and exact page-pinned citations to the official PDF.
+  - Two original, copyright-safe analytical SVG figures faithfully visualizing the paper's published numbers: `pics/anthropic-rsi-aeci-and-paths.svg` (Figure 1/2/16 AECI regime break & 2028 scenario breakdown) and `pics/anthropic-rsi-pacing-and-weaklinks.svg` (Table 1 pacing levers & 4-parameter net feedback ratio).
+  - 11th landmark methodology entry (`anthropic-rsi-pace`) on `#implementations` with custom dynamics architecture SVG, 6-stage modeling flow SVG, and offline interactive walkthrough (`docs/methodologies/anthropic-rsi-pace.html`), plus dedicated `#reading` room & temporal evolution tree integration.
+
 ## [2026-12-16] — Frontier Methodology Update & Full Visual / UX Redesign
 
 ### Research & Engineering Updates

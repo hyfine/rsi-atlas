@@ -2,16 +2,17 @@
 
 [返回仓库](../../README.md) · [算法详解](04_Algorithm_Handbook.md) · [筛选近期方法](../../index.html#methods)
 
-**当前快照截点：2026-12-16（近一年首发窗口：2025-12-16—2026-12-16）。**
+**当前快照截点：2026-12-21（近一年首发窗口：2025-12-21—2026-12-21）。**
 
-> 本章按核验波次保留历史口径与新增核验。2026-12-16 新增 7 篇一手前沿论文（总计 **107 条**精选研究记录，其中 2026-12 波次累计核验 19 篇）；四篇 Harness 重点精读见[10_Harness_Focus.md](10_Harness_Focus.md)，全部机构与更新表见[11_Institutions_and_Updates.md](11_Institutions_and_Updates.md)，完整条目以[交互时间轴](../../index.html#timeline)及[方法数据](../../data/atlas-methods.json)为准。
+> 本章按核验波次保留历史口径与新增核验。2026-12-21 完成 Anthropic 研究所最新工作论文 **WP 2026-04**（[45 页完整中文精读与原创分析图](15_Anthropic_RSI_Economic_Model.md)）全文研读，总计 **108 条**精选研究记录；四篇 Harness 重点精读见[10_Harness_Focus.md](10_Harness_Focus.md)，全部机构与更新表见[11_Institutions_and_Updates.md](11_Institutions_and_Updates.md)，完整条目以[交互时间轴](../../index.html#timeline)及[方法数据](../../data/atlas-methods.json)为准。
 
-## 0. 2026-12-16 最新前沿核验（2026-11-30—2026-12-11）
+## 0. 2026-12-16—2026-12-21 最新前沿核验（2026-11-30—2026-12-11）
 
-以下 7 篇方法论、统计门控、评测套件与具身 RSI 论文均经 arXiv 提交历史（v1 UTC 首发日）与 HTML 首页机构块直接核验：
+以下 8 篇方法论、经济学动力学、统计门控、评测套件与具身 RSI 论文均经一手来源与首页机构块直接核验：
 
 | 首发日期 | 方法/原始来源 | 主要贡献 | 需要保留的限制 |
 |---|---|---|---|
+| 2026-12-10 | [Anthropic RSI Pace Model (WP 2026-04)](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf) · [45 页全文精读](15_Anthropic_RSI_Economic_Model.md) | 建立四参数（$`\lambda, s_K, \theta, \beta`$）RSI 经济学模型解释 AECI 2025-10 后斜率翻倍（15.3→32.3 分/年）：无调控时 69%（上升弹性 94%）2028 年底破 300 分；爆发情形下新模型 1 月等待期等效永久冻结投入 | 网格占比非主观概率；依赖 AECI 可验证评测口径与生产函数稳定性；智力增益不等同近期 GDP 爆炸 |
 | 2026-12-11 | [MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209) | 将 Harness 过拟合拆为“低效记忆”与“省略校验的紧凑捷径”，提出零额外 rollout 的 Shannon 先验 + 校准 LoRA 级联验证与 LOHO 剪枝 | 任务模型权重冻结；阶段二验证头依赖域外校准训练 |
 | 2026-12-11 | [RSI-Compass](https://arxiv.org/abs/2612.18769) | 无泄漏容器化基准框架，解耦 Tier 0/1/2 自改进深度与跨任务泛化，实测中档外循环演化可追平强静态前沿，但激进更新在模型放大时触发负迁移 | 评测框架（v0.1 十任务），非新 RSI 算法 |
 | 2026-12-10 | [ErrorBook-RSI](https://arxiv.org/abs/2612.16674) | 同起点审计 HyperAgents 暴露“新解题上升但附带退化失控”，提出双账本 Error Book + 定点修复 + 噪声校准门控并在元层级零样本迁移 | 底层模型冻结；当前评测集中于 IMO-GradingBench 与同行评审 |

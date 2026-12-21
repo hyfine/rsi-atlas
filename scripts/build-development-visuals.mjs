@@ -143,6 +143,7 @@ function shortMethodLabel(name, maxPx) {
     .replace(/^ErrorBook-RSI/i, 'ErrorBook')
     .replace(/^Trustworthy RSI/i, 'Trust-RSI')
     .replace(/^Recursive Flint/i, 'Rec-Flint')
+    .replace(/^Anthropic RSI Pace Model/i, 'Anth-Pace')
     .trim();
   const charPx = ch => /[^\x00-\x7F]/.test(ch) ? 18.5 : /[WM@%&]/.test(ch) ? 15.8 : /[A-Z0-9+]/.test(ch) ? 13.0 : /[il1|.,:'`\- ]/.test(ch) ? 6.6 : 10.9;
   let px = 0, out = '';

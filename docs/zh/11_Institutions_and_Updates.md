@@ -2,7 +2,7 @@
 
 [返回首页](../../README.md) · [四篇 Harness 精读](10_Harness_Focus.md) · [机构时间轴](../../index.html#institutions)
 
-核验截点 2026-12-16。机构依据论文首页/作者块或官方发布者；同一作品可以有多个归属。**不是排他所有权、当前雇佣关系、机构认可或科研质量排名。** 类型是功能性工作分类，不是法人资格认定；无法确定的类型保留 unknown。
+核验截点 2026-12-21。机构依据论文首页/作者块或官方发布者；同一作品可以有多个归属。**不是排他所有权、当前雇佣关系、机构认可或科研质量排名。** 类型是功能性工作分类，不是法人资格认定；无法确定的类型保留 unknown。
 
 ## 所给更新的核验表
 
@@ -40,7 +40,7 @@
 | 2026-09-21 | [RRSI](https://arxiv.org/abs/2609.24972) | Google Cloud AI Research；University of North Carolina at Chapel Hill；Stanford University；Washington University in St. Louis | v3 / 2026-10-04 |
 | 2026-10-20 | [OO-Harness](https://arxiv.org/abs/2610.28380) | University of Illinois Urbana-Champaign；Google Cloud AI Research | v1 / 2026-10-20 |
 
-## 后续全网自主核验更新（19 条）
+## 后续全网自主核验更新（20 条）
 
 以下条目通过 arXiv 提交历史与 HTML/PDF 首页作者机构块直接核验，保持首发日与修订日分离；未列出机构块的论文保留“未核验机构”，不按作者姓名或邮箱域名反推。
 
@@ -65,6 +65,7 @@
 | 2026-12-04 | [CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756) | University of Oxford；Technical University of Munich；Stanford University；Mohamed bin Zayed University of Artificial Intelligence；Carnegie Mellon University | v1 / 2026-12-04 |
 | 2026-12-03 | [LoopEngine](https://arxiv.org/abs/2612.06147) | Nanyang Technological University；Fudan University；Beijing University of Posts and Telecommunications；National University of Singapore；Tsinghua University；GigaAI | v1 / 2026-12-03 |
 | 2026-11-30 | [WB-RSI](https://arxiv.org/abs/2611.41697) | Zhejiang University；Tsinghua University；The Hong Kong University of Science and Technology；University of Southern California；Shanghai Jiao Tong University；Shanghai Artificial Intelligence Laboratory | v1 / 2026-11-30 |
+| 2026-12-10 | [Anthropic RSI Pace Model](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf) | Anthropic；Stanford University；The Anthropic Institute | WP 2026-04 / 2026-12-10 |
 
 ## 日期与访问限制
 
@@ -83,7 +84,7 @@
 - **Alibaba Group**：[AgentEvolver](https://arxiv.org/abs/2511.10395)。[机构依据](https://arxiv.org/pdf/2511.10395v1#page=1)。
 - **Amazon**：[Adaptive Auto-Harness](https://arxiv.org/abs/2606.01770)。[机构依据](https://arxiv.org/html/2606.01770v3)。
 - **Ant Group**：[AReaL-RSI](https://arxiv.org/abs/2610.18083)。[机构依据](https://arxiv.org/html/2610.18083v1)。
-- **Anthropic**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)；[Constitutional AI](https://arxiv.org/abs/2212.08073)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
+- **Anthropic**：[Intelligence-explosion scenario analysis](https://arxiv.org/abs/2609.36054)；[Constitutional AI](https://arxiv.org/abs/2212.08073)；[Anthropic RSI Pace Model](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf)。[机构依据](https://arxiv.org/pdf/2609.36054v2#page=1)。
 - **ByteDance Inc.**：[TraceDance](https://arxiv.org/abs/2609.33295)；[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)。[机构依据](https://arxiv.org/pdf/2609.33295v1#page=1)。
 - **Calera Capital**：[DSPy](https://arxiv.org/abs/2310.03714)。[机构依据](https://arxiv.org/pdf/2310.03714v1#page=1)。
 - **Dashworks Technologies, Inc.**：[DSPy](https://arxiv.org/abs/2310.03714)。[机构依据](https://arxiv.org/pdf/2310.03714v1#page=1)。
@@ -156,7 +157,7 @@
 - **Shanghai Jiao Tong University**：[CoworkOS](https://arxiv.org/abs/2611.03178)；[RSIHub](https://arxiv.org/abs/2610.32253)；[HarnessPro](https://arxiv.org/abs/2610.26770)；[RSI-Master](https://arxiv.org/abs/2609.35561)；[The Last AI Built by Humans](https://arxiv.org/abs/2609.11873)；[MemRL](https://arxiv.org/abs/2601.03192)；[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)；[SelfImprove-Bench](https://arxiv.org/abs/2611.02797)；[WB-RSI](https://arxiv.org/abs/2611.41697)。[机构依据](https://arxiv.org/pdf/2611.03178v1#page=22)。
 - **Shenzhen University**：[GroundedRSI](https://arxiv.org/abs/2611.39595)。[机构依据](https://arxiv.org/html/2611.39595v2)。
 - **Singapore University of Technology and Design**：[Aspire](https://arxiv.org/abs/2608.31111)；[HarnessDev](https://arxiv.org/abs/2609.01437)。[机构依据](https://arxiv.org/pdf/2608.31111v1#page=1)。
-- **Stanford University**：[CogRSI](https://arxiv.org/abs/2611.01113)；[STaR](https://arxiv.org/abs/2203.14465)；[DSPy](https://arxiv.org/abs/2310.03714)；[GEPA](https://arxiv.org/abs/2507.19457)；[Voyager](https://arxiv.org/abs/2305.16291)；[RRSI](https://arxiv.org/abs/2609.24972)；[Self-Taught Optimizer (STOP)](https://arxiv.org/abs/2310.02304)；[TextGrad](https://arxiv.org/abs/2406.07496)；[Agent0](https://arxiv.org/abs/2511.16043)；[SAHOO](https://arxiv.org/abs/2603.06333)；[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)。[机构依据](https://arxiv.org/html/2611.01113v1)。
+- **Stanford University**：[CogRSI](https://arxiv.org/abs/2611.01113)；[STaR](https://arxiv.org/abs/2203.14465)；[DSPy](https://arxiv.org/abs/2310.03714)；[GEPA](https://arxiv.org/abs/2507.19457)；[Voyager](https://arxiv.org/abs/2305.16291)；[RRSI](https://arxiv.org/abs/2609.24972)；[Self-Taught Optimizer (STOP)](https://arxiv.org/abs/2310.02304)；[TextGrad](https://arxiv.org/abs/2406.07496)；[Agent0](https://arxiv.org/abs/2511.16043)；[SAHOO](https://arxiv.org/abs/2603.06333)；[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)；[Anthropic RSI Pace Model](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf)。[机构依据](https://arxiv.org/html/2611.01113v1)。
 - **Technical University of Munich**：[CoEvo-RSI (Long-Horizon)](https://arxiv.org/abs/2612.06756)。[机构依据](https://arxiv.org/html/2612.06756v1)。
 - **Tehran Polytechnic**：[Self-Instruct](https://arxiv.org/abs/2212.10560)。[机构依据](https://arxiv.org/pdf/2212.10560v2#page=1)。
 - **The Chinese University of Hong Kong**：[RSI-Dojo / RSI-Craft](https://arxiv.org/abs/2611.03698)。[机构依据](https://arxiv.org/pdf/2611.03698v1#page=1)。
@@ -259,6 +260,7 @@
 - **Max Planck Institute for Intelligent Systems**：[Recurrent Depth](https://arxiv.org/abs/2502.05171)；[PostTrainBench](https://arxiv.org/abs/2603.08640)。[机构依据](https://arxiv.org/pdf/2502.05171v2#page=1)。
 - **NeuroSpin**：[DreamCoder](https://arxiv.org/abs/2006.08381)。[机构依据](https://arxiv.org/pdf/2006.08381v1#page=1)。
 - **Shanghai Innovation Institute**：[MemRL](https://arxiv.org/abs/2601.03192)。[机构依据](https://arxiv.org/pdf/2601.03192v2#page=1)。
+- **The Anthropic Institute**：[Anthropic RSI Pace Model](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf)。[机构依据](https://www.anthropic.com/research/working-papers/2026-04)。
 - **Tübingen AI Center**：[Recurrent Depth](https://arxiv.org/abs/2502.05171)；[PostTrainBench](https://arxiv.org/abs/2603.08640)。[机构依据](https://arxiv.org/pdf/2502.05171v2#page=1)。
 
 ### nonprofit
@@ -298,7 +300,7 @@
 
 ## 归属覆盖与复核
 
-当前方法表 107 条，106 条具有一手归属链接；其余显示“机构未核验”，不当作“没有机构”。机构与归属数量不可直接相加当论文数，也不替代精读或复现。
+当前方法表 108 条，107 条具有一手归属链接；其余显示“机构未核验”，不当作“没有机构”。机构与归属数量不可直接相加当论文数，也不替代精读或复现。
 
 [机器可读机构与逐条来源](../../data/institutions.json) · [所给更新及访问状态](../../data/research-updates.json)。
 
@@ -412,6 +414,7 @@
 | [MinRSI](https://arxiv.org/abs/2612.07676) | Northeast Normal University（author_affiliation，[依据](https://arxiv.org/html/2612.07676v2)） |
 | [PESCO-RSI](https://arxiv.org/abs/2612.11856) | Classic Mate（author_affiliation，[依据](https://arxiv.org/html/2612.11856v1)） |
 | [RSI Meta-Analysis](https://arxiv.org/abs/2612.14864) | Universidad Pontificia Comillas（author_affiliation，[依据](https://arxiv.org/html/2612.14864v1)） |
+| [Anthropic RSI Pace Model](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf) | Anthropic（author_affiliation，[依据](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=1)）<br>Stanford University（author_affiliation，[依据](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=1)）<br>The Anthropic Institute（publisher，[依据](https://www.anthropic.com/research/working-papers/2026-04)） |
 | [ErrorBook-RSI](https://arxiv.org/abs/2612.16674) | Harbin Institute of Technology（author_affiliation，[依据](https://arxiv.org/html/2612.16674v1)）<br>Harbin Institute of Technology Beijing Research Institute（author_affiliation，[依据](https://arxiv.org/html/2612.16674v1)）<br>Tencent（author_affiliation，[依据](https://arxiv.org/html/2612.16674v1)） |
 | [MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209) | RightWay AI Research (RightWayAI, Inc.)（author_affiliation，[依据](https://arxiv.org/html/2612.19209v1)） |
 | [RSI-Compass](https://arxiv.org/abs/2612.18769) | Hypervolve（publisher，[依据](https://arxiv.org/html/2612.18769v1)） |

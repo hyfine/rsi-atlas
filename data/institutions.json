@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-16",
+  "checked_on": "2026-12-21",
   "semantics": "primary_author_affiliations_of_cited_version_or_publisher; timeline_dates_are_v1; nonexclusive_not_employment_ownership_or_quality",
   "institutions": [
     {
@@ -1797,6 +1797,18 @@
       ],
       "sources": [
         "https://arxiv.org/pdf/2610.16491v2#page=1"
+      ]
+    },
+    {
+      "id": "the-anthropic-institute",
+      "name": "The Anthropic Institute",
+      "name_zh": "Anthropic 研究所（The Anthropic Institute）",
+      "type": "research_institute",
+      "aliases": [
+        "The Anthropic Institute"
+      ],
+      "sources": [
+        "https://www.anthropic.com/research/working-papers/2026-04"
       ]
     },
     {
@@ -5091,6 +5103,27 @@
       "relation": "author_affiliation",
       "source_url": "https://arxiv.org/html/2611.41697v1",
       "evidence": "Author affiliation header (Qiaojun Yu): Shanghai Artificial Intelligence Laboratory."
+    },
+    {
+      "record_id": "anthropic:wp-2026-04",
+      "institution_id": "anthropic",
+      "relation": "author_affiliation",
+      "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=1",
+      "evidence": "PDF page 1 footnote: C. Jones, Hermle, B. Jones, Korinek, and McCrory are at Anthropic."
+    },
+    {
+      "record_id": "anthropic:wp-2026-04",
+      "institution_id": "stanford-university",
+      "relation": "author_affiliation",
+      "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=1",
+      "evidence": "PDF page 1 footnote: Tonetti is at Stanford GSB."
+    },
+    {
+      "record_id": "anthropic:wp-2026-04",
+      "institution_id": "the-anthropic-institute",
+      "relation": "publisher",
+      "source_url": "https://www.anthropic.com/research/working-papers/2026-04",
+      "evidence": "Published as The Anthropic Institute Working Paper No. 2026-04."
     }
   ],
   "attribution_reviews": [
@@ -5435,6 +5468,11 @@
       "record_id": "arxiv:2611.41697",
       "affiliation_status": "primary_verified",
       "reading_scope": "arXiv 2611.41697v1 HTML author affiliation header verified on 2026-12-16."
+    },
+    {
+      "record_id": "anthropic:wp-2026-04",
+      "affiliation_status": "primary_verified",
+      "reading_scope": "PDF page 1 author footnote and official Anthropic Institute Working Paper 2026-04 page verified on 2026-12-21."
     }
   ],
   "excluded_author_credits": [

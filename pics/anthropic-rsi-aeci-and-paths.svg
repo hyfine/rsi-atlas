@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-labelledby="anth-fig1-title anth-fig1-desc">
+<title id="anth-fig1-title">Anthropic WP 2026-04：AECI 前沿斜率翻倍与 2028 年底通往 300 分情景分布</title>
+<desc id="anth-fig1-desc">依据 Jones et al. (2026) Figure 1、Figure 2 与 Figure 16 公开数据原创重绘：左图展示 2025 年 10 月前后 AECI 斜率由 15.3 跃升至 32.3 点/年；右图对比恒定弹性、上升弹性、不均衡进步及 95% 置信区间下 2028 年底前突破 300 分的情景占比。</desc>
+<defs>
+  <linearGradient id="a1-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="a1-glow" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#5eead4" stop-opacity=".14"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="a1-bar-c" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f4b678" stop-opacity=".55"/><stop offset="100%" stop-color="#f4b678"/></linearGradient>
+  <linearGradient id="a1-bar-r" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient>
+  <linearGradient id="a1-bar-p" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5eead4" stop-opacity=".55"/><stop offset="100%" stop-color="#5eead4"/></linearGradient>
+  <linearGradient id="a1-bar-u" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6ee7b7" stop-opacity=".55"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient>
+</defs>
+<rect width="1280" height="600" rx="22" fill="url(#a1-bg)"/>
+<rect width="1280" height="600" rx="22" fill="url(#a1-glow)"/>
+<rect x="1" y="1" width="1278" height="598" rx="21" fill="none" stroke="#223850"/>
+
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="32" y="22" width="236" height="24" rx="12" fill="#5eead4" fill-opacity=".13" stroke="#5eead4" stroke-opacity=".42"/>
+  <text x="150" y="38" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700" font-family="ui-monospace,monospace">ANTHROPIC INSTITUTE WP 2026-04</text>
+  <text x="284" y="42" fill="#f3f8fe" font-size="22" font-weight="750">AECI 加速拐点与 2028 年底通往 300 分情景汇总</text>
+  <text x="1248" y="38" text-anchor="end" fill="#8ea8c2" font-size="12" font-family="ui-monospace,monospace">Data: Dec 4, 2026 · Published Dec 10, 2026</text>
+
+  <!-- Left Panel: AECI Frontier Slope Doubling -->
+  <rect x="32" y="68" width="596" height="476" rx="16" fill="#0c1829" stroke="#21364f"/>
+  <text x="54" y="98" fill="#f1f6fc" font-size="16.5" font-weight="700">A. AECI 前沿斜率翻倍（依据原论文 Figure 1 / p.2）</text>
+  <text x="54" y="119" fill="#91abc4" font-size="12">2025 年 10 月前后：年均增量由 15.3 点跃升至 32.3 点（2.1×，95% CI: 1.7×–2.6×）</text>
+
+  <!-- Gridlines Y: 110..200 mapped to y=476..160 -->
+  <g stroke="#1c3047" stroke-dasharray="3 5" stroke-width="1">
+    <line x1="92" y1="160" x2="598" y2="160"/>
+    <line x1="92" y1="230" x2="598" y2="230"/>
+    <line x1="92" y1="300" x2="598" y2="300"/>
+    <line x1="92" y1="370" x2="598" y2="370"/>
+    <line x1="92" y1="440" x2="598" y2="440"/>
+  </g>
+  <g fill="#7d98b2" font-size="11" font-family="ui-monospace,monospace" text-anchor="end">
+    <text x="84" y="164">200</text>
+    <text x="84" y="234">180</text>
+    <text x="84" y="304">160</text>
+    <text x="84" y="374">140</text>
+    <text x="84" y="444">120</text>
+  </g>
+  <g fill="#7d98b2" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">
+    <text x="108" y="494">2024.01</text>
+    <text x="271" y="494">2025.01</text>
+    <text x="394" y="494" fill="#f4c26b">2025.10</text>
+    <text x="434" y="494">2026.01</text>
+    <text x="584" y="494">2026.12</text>
+  </g>
+  <!-- Regime break line Oct 2025 (x=394) -->
+  <line x1="394" y1="146" x2="394" y2="474" stroke="#f4c26b" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <!-- Pre-Oct 2025 trend: 124 (Mar 2024, x=135, y=426) to 148 (Oct 2025, x=394, y=342) -->
+  <path d="M135 426 L394 342" fill="none" stroke="#f4b678" stroke-width="3" stroke-linecap="round"/>
+  <!-- Counterfactual 2025 pace continuation to Dec 2026: 166 (x=584, y=279) -->
+  <path d="M394 342 L584 279" fill="none" stroke="#f4b678" stroke-opacity=".42" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <!-- Post-Oct 2025 trend: 148 (x=394, y=342) to 186 (Dec 2026, x=584, y=209) -->
+  <path d="M394 342 L584 209" fill="none" stroke="#5eead4" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Frontier milestone dots -->
+  <g fill="#f4b678" stroke="#0c1829" stroke-width="2">
+    <circle cx="135" cy="426" r="5"/>
+    <circle cx="188" cy="405" r="4.5"/>
+    <circle cx="242" cy="394" r="4.5"/>
+    <circle cx="305" cy="369" r="4.5"/>
+    <circle cx="348" cy="358" r="4.5"/>
+    <circle cx="394" cy="342" r="5.5" fill="#f4c26b"/>
+  </g>
+  <g fill="#5eead4" stroke="#0c1829" stroke-width="2">
+    <circle cx="445" cy="307" r="4.5"/>
+    <circle cx="478" cy="272" r="4.5"/>
+    <circle cx="518" cy="251" r="4.5"/>
+    <circle cx="556" cy="224" r="4.5"/>
+    <circle cx="584" cy="209" r="6.5" fill="#6ff2db"/>
+  </g>
+
+  <!-- Callouts -->
+  <rect x="132" y="328" width="142" height="28" rx="8" fill="#2c2215" stroke="#f4b678" stroke-opacity=".6"/>
+  <text x="203" y="346" text-anchor="middle" fill="#f6c785" font-size="12" font-weight="700">15.3 分 / 年</text>
+  <rect x="378" y="182" width="150" height="28" rx="8" fill="#103235" stroke="#5eead4" stroke-opacity=".75"/>
+  <text x="453" y="200" text-anchor="middle" fill="#6ff2db" font-size="12" font-weight="750">32.3 分 / 年（2.1×）</text>
+  <text x="582" y="195" text-anchor="end" fill="#f3f8fe" font-size="12" font-weight="700">Model 7 ≈ 186</text>
+  <text x="135" y="450" fill="#9fb6cb" font-size="10.5">Claude 3 Opus (~124)</text>
+  <text x="394" y="466" text-anchor="middle" fill="#f4c26b" font-size="10.5">斜率拐点：2025-10-03</text>
+  <text x="586" y="297" text-anchor="end" fill="#948063" font-size="10.5">若按 2025 速率外推</text>
+  <text x="54" y="528" fill="#88a2ba" font-size="11.5">标尺意义：2 年涨 53 分（133→186）；历史每 +5 分对应 METR 50% 任务时长翻倍</text>
+
+  <!-- Right Panel: Paths to AECI 300 by End of 2028 -->
+  <rect x="652" y="68" width="596" height="476" rx="16" fill="#0c1829" stroke="#21364f"/>
+  <text x="674" y="98" fill="#f1f6fc" font-size="16.5" font-weight="700">B. 无人工减速时 2028 年底前突破 300 分比例（Figure 2 &amp; 16）</text>
+  <text x="674" y="119" fill="#91abc4" font-size="12">网格参数情景占比（非主观概率）：AECI 300 距当前 ≥ 当前距 GPT-2（+114 vs ~80 分）</text>
+
+  <!-- Horizontal bars for key model families -->
+  <g transform="translate(674 146)">
+    <!-- Row 1: Pooled Baseline -->
+    <text x="0" y="18" fill="#f1f6fc" font-size="14" font-weight="700">核心汇总（216 组恒定 + 上升弹性）</text>
+    <text x="550" y="18" text-anchor="end" fill="#5eead4" font-size="14" font-weight="750">69% · 中位 2028-06</text>
+    <rect x="0" y="28" width="550" height="24" rx="7" fill="#132438"/>
+    <rect x="0" y="28" width="380" height="24" rx="7" fill="url(#a1-bar-p)"/>
+    <text x="12" y="44" fill="#06121f" font-size="11.5" font-weight="750">149 / 216 情景在 2028 年底前 ≥ 300</text>
+
+    <!-- Row 2: Rising compute elasticity -->
+    <text x="0" y="84" fill="#e6effa" font-size="13.5" font-weight="650">算力弹性上升 s_Kt ↑（108 组，σ = 1.1）</text>
+    <text x="550" y="84" text-anchor="end" fill="#7dd3fc" font-size="13.5" font-weight="750">94% · 中位 2028-01</text>
+    <rect x="0" y="94" width="550" height="24" rx="7" fill="#132438"/>
+    <rect x="0" y="94" width="517" height="24" rx="7" fill="url(#a1-bar-r)"/>
+    <text x="12" y="110" fill="#06121f" font-size="11.5" font-weight="750">82% 情景出现有限时间奇点（爆炸）</text>
+
+    <!-- Row 3: Constant compute elasticity -->
+    <text x="0" y="150" fill="#e6effa" font-size="13.5" font-weight="650">恒定算力弹性 s_K（108 组，s_K ∈ {0.5, 0.75, 0.9}）</text>
+    <text x="550" y="150" text-anchor="end" fill="#f4b678" font-size="13.5" font-weight="750">44% · 中位 2029-02</text>
+    <rect x="0" y="160" width="550" height="24" rx="7" fill="#132438"/>
+    <rect x="0" y="160" width="242" height="24" rx="7" fill="url(#a1-bar-c)"/>
+    <text x="252" y="176" fill="#d9e6f3" font-size="11.5">λ ≲ 0.35 时爆发，λ ≳ 0.35 时半内生收敛</text>
+
+    <!-- Row 4: Uneven progress -->
+    <text x="0" y="216" fill="#e6effa" font-size="13.5" font-weight="650">不均衡进步 / 短板任务（θ = 0.5 三代表路径）</text>
+    <text x="550" y="216" text-anchor="end" fill="#6ee7b7" font-size="13.5" font-weight="750">1 / 3 破 300（260–335）</text>
+    <rect x="0" y="226" width="550" height="24" rx="7" fill="#132438"/>
+    <rect x="0" y="226" width="183" height="24" rx="7" fill="url(#a1-bar-u)"/>
+    <text x="193" y="242" fill="#d9e6f3" font-size="11.5">2% 慢任务: 335 · 10% 慢任务: 290 · 2% 最难: 260</text>
+  </g>
+
+  <!-- Robustness Box (Section 7, Figure 16) -->
+  <rect x="674" y="424" width="550" height="100" rx="12" fill="#102035" stroke="#28425e"/>
+  <rect x="674" y="436" width="4" height="76" rx="2" fill="#d8b4fe"/>
+  <text x="692" y="449" fill="#d8b4fe" font-size="12.5" font-weight="700">AECI 测量稳健性（1,000 次基准重采样 · 原论文 Section 7 / Figure 16）</text>
+  <text x="692" y="473" fill="#dce8f5" font-size="12.5">• 95% CI 下界（斜率 1.7×）：39% 情景 2028 年底 ≥ 300（恒定 6% / 上升 71%，推迟 9 月）</text>
+  <text x="692" y="494" fill="#dce8f5" font-size="12.5">• 95% CI 上界（斜率 2.6×）：96% 情景 2028 年底 ≥ 300（恒定 92% / 上升 100%，提前 7 月）</text>
+  <text x="692" y="514" fill="#90aac4" font-size="11.5">• 仅维持 2026 线性趋势外推：2028 年底 254 分，2030 年 6 月达 300 分</text>
+
+  <text x="640" y="576" text-anchor="middle" fill="#7792ac" font-size="11.5">注：本图为 RSI Atlas 依据 Anthropic Institute WP 2026-04（Jones et al., 2026-12-10）公开数据原创绘制的分析图，未复制受版权保护原图；原图见官方 PDF p.2、p.5、p.31。</text>
+</g>
+</svg>

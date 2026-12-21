@@ -2,7 +2,7 @@
 
 [技术全景](01_RSI_Technical_Panorama.md) · [算法手册](04_Algorithm_Handbook.md) · [最新研究](06_Latest_Year_Research.md) · [动态图](../../index.html#timeline)
 
-截至 2026-12-16，精选 107 条研究与相关发布记录，其中 73 条日期落在 2025-12-16—2026-12-16。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
+截至 2026-12-21，精选 108 条研究与相关发布记录，其中 73 条日期落在 2025-12-21—2026-12-21。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
 
 ![分类关系，不是技术继承](../../pics/rsi-family.svg)
 
@@ -118,6 +118,7 @@
 | 2026-12-04 | [MinRSI](https://arxiv.org/abs/2612.07676) | A, B | 方法 | 对比脚手架监督自训练（ScafRSI）与极简方案 MinRSI（直接从基座模型出发，仅用二值答案校验、rank-32 LoRA 与 Dr. GRPO）；记录了代码推理呈倒 U 型瞬态脚手架现象以及在线工具演化至第 17 轮时的准确率坍塌。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
 | 2026-12-07 | [PESCO-RSI](https://arxiv.org/abs/2612.11856) | D, E, F | 框架 | 宪法式多阶 RSI 架构：以不可变 SHA-256 锁定验证内核（Ring 0）隔离可变任务策略（Order 1）、演化提议档案与多文件补丁合成器（Order 2）及遥测驱动元优化器（Order 3），并用单次暴露留出账本、ONS 投注鞅、SAFFRON 在线 FDR 与七道故障闭锁急停控制晋级。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-12-09 | [RSI Meta-Analysis](https://arxiv.org/abs/2612.14864) | A, E | 综述 | 对 55 项可验证数学与编程权重更新 RSI 研究（720 条结果序列）进行配对对数优势比统计元分析：多轮自训练平均 +0.35 log-odds、在线 RL +0.63，但所有预测区间均包含负收益，且三轮增量递减未见加速。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-10 | [Anthropic RSI Pace Model](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf) | E, F | 理论/议程 | 建立四参数（研发回报 λ、算力弹性/自动化 s_K、短板任务 θ、想法难度 β）RSI 经济学模型解释 AECI 在 2025-10 后斜率翻倍（15.3→32.3 分/年）：无调控时 69% 情景（上升弹性 94%）在 2028 年底前破 300 分；爆发情形下新模型 1 个月研发等待期（推迟 3.4 月）等效于永久冻结算力与研究员。 | [详解](15_Anthropic_RSI_Economic_Model.md) |
 | 2026-12-10 | [ErrorBook-RSI](https://arxiv.org/abs/2612.16674) | C, D, E, F | 方法 | 同起点审计 HyperAgents（DGM-H）发现非对称双通道失效：演化后的元智能体提高了新解出题比例，却未抑制附带退化导致留出净收益为负；为此提出 ErrorBook-RSI，将父子差异编译为“待修复退化 / 待保留收益”双账本 Error Book，执行定点外科修复与噪声校准门控，并可在元层级（EB-Meta）零样本迁移。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-12-11 | [MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209) | D, E | 方法 | 把 Harness 过拟合拆为“信息低效记忆”与“信息紧凑捷径（绕过校验/前置条件）”两类，在单个冻结 Qwen3-1.7B 底座上构建零额外 rollout 的两阶段验证级联：阶段一 MDL-Gate 计算无参 Shannon 先验与非退化界，阶段二 RSI-Verifier 以校准 LoRA 头加单次批量 LOHO 剪枝拦截捷径修改。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-12-11 | [RSI-Compass](https://arxiv.org/abs/2612.18769) | E, F | 基准/环境 | 构建无泄漏容器化评测套件，将“改进轮数（Tier 0 静态研究 / Tier 1 单轮自改进 / Tier 2 留出受控递归加速）”与“配对任务泛化跨度”解耦，覆盖后训练、多模态配方、Harness 工程与 AI4S 十项长程研究任务；实测表明外循环自改进可令中档智能体追平强静态模型，但激进演化会在放大目标模型时触发负迁移。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |

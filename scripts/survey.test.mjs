@@ -71,7 +71,8 @@ test('real Chrome: survey is discoverable, bilingual, responsive and implementat
   }
   await evaluate(`location.hash='implementations'`);
   await waitFor(`!document.getElementById('implementations').hidden`);
-  assert.equal(await evaluate(`document.querySelectorAll('#methodology-grid [data-methodology]').length`),10);
+  const expectedDeepdives=JSON.parse(fs.readFileSync(path.join(root,'data/methodology-deepdives.json'),'utf8')).methodologies.length;
+  assert.equal(await evaluate(`document.querySelectorAll('#methodology-grid [data-methodology]').length`),expectedDeepdives);
   await evaluate(`document.querySelector('[data-mdd-toggle="evo2"][data-mdd-mode="flow"]').click()`);
   assert.ok(await evaluate(`document.querySelector('[data-methodology="evo2"] img').src.endsWith('/pics/methodologies/evo2-flow.svg')`));
   await evaluate(`document.querySelector('[data-mdd-toggle="evo2"][data-mdd-mode="arch"]').click()`);

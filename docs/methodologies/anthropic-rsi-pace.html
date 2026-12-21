@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSI Atlas · 方法论运行架构与执行流程</title>
+<style>
+:root{color-scheme:dark;--bg:#070e1a;--panel:#0e1828;--card:#132136;--line:#233852;--text:#f1f6fc;--muted:#9fb6cb;--accent:#5eead4;--gold:#f4c26b;--blue:#7dd3fc}
+body.light{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--card:#eef3f7;--line:#cbd6e2;--text:#122336;--muted:#4b6178;--accent:#087262;--gold:#8c5b11;--blue:#265b9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 40% at 50% -10%,#14304a42,transparent 70%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1260px,calc(100% - 36px));margin:auto;padding:24px 0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.crumbs{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,3.2vw,40px);margin:4px 0 8px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:920px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.accent{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.badge.gold{border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+button,select{font:inherit;font-size:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:border-color .18s,background .18s}
+button:hover,select:hover{border-color:var(--accent)}
+button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 48px #02081230}
+.view[hidden]{display:none}
+.diagram svg{width:100%;height:auto;display:block;border-radius:12px}
+.arch-node{cursor:pointer}.arch-node.selected .node-box{stroke:#ffffff;stroke-width:3}
+.flow-step-g{cursor:pointer}.flow-step-g.selected .flow-card-rect{stroke:var(--accent);stroke-width:3}
+.detail{margin-top:14px;padding:15px 19px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+.detail h3{margin:0 0 6px;font-size:18px;color:var(--accent)}
+.detail p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.step-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .18s}
+.step-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step-card strong{display:block;font-size:14px;margin-bottom:5px}
+.step-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col h2{margin:0 0 8px;font-size:17px}
+.two-col p{margin:0;font-size:13.5px;color:var(--muted)}
+.sig-box{padding:16px 20px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:18px}
+.sig-box strong{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sig-box p{margin:0;font-size:14px;color:var(--text)}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.two-col,.step-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px)}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumbs"><a href="../../index.html#implementations">← 返回 RSI Atlas 方法论与实现</a> · <a href="README.md">10 项方法论总索引</a> · <a id="doc-link" href="#">中文深度解析文档 ↗</a> · <a id="paper-link" target="_blank" rel="noopener noreferrer" href="#">原始论文 arXiv ↗</a><span id="repo-wrap"></span></div>
+  <header>
+    <h1 id="m-name"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="badges" id="m-badges"></div>
+  </header>
+  <div class="sig-box">
+    <strong>核心创新与差异化特色 · SIGNATURE MECHANISM</strong>
+    <p id="m-highlight"></p>
+  </div>
+  <nav class="toolbar" aria-label="视图切换">
+    <button type="button" id="tab-arch" class="active">运行架构图（Runtime Architecture）</button>
+    <button type="button" id="tab-flow">执行流程图（Execution Flow）</button>
+    <button type="button" id="theme-btn">切换明暗</button>
+    <a id="svg-dl" href="#">打开当前 SVG ↗</a>
+  </nav>
+  <section id="view-arch" class="view panel">
+    <div class="diagram" id="arch-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ma-title-anthropic-rsi-pace">
+<title id="ma-title-anthropic-rsi-pace">Anthropic RSI Pace Model 运行架构图 · Runtime Architecture</title>
+<defs>
+  <linearGradient id="mabg-anthropic-rsi-pace" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0d1d31"/></linearGradient>
+  <radialGradient id="maglow-anthropic-rsi-pace" cx="78%" cy="18%" r="55%"><stop offset="0%" stop-color="#5eead4" stop-opacity=".15"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+  <pattern id="madots-anthropic-rsi-pace" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#89b0d1" fill-opacity=".11"/></pattern>
+  <linearGradient id="ng-anthropic-rsi-pace-mutable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#103137"/><stop offset="100%" stop-color="#0d1d2e"/></linearGradient><linearGradient id="ng-anthropic-rsi-pace-frozen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162132"/><stop offset="100%" stop-color="#0f1726"/></linearGradient><linearGradient id="ng-anthropic-rsi-pace-gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2315"/><stop offset="100%" stop-color="#141c2b"/></linearGradient><linearGradient id="ng-anthropic-rsi-pace-meta" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251a37"/><stop offset="100%" stop-color="#111b2e"/></linearGradient><linearGradient id="ng-anthropic-rsi-pace-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10263b"/><stop offset="100%" stop-color="#0d1b2d"/></linearGradient>
+  <filter id="ms-anthropic-rsi-pace" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#020812" flood-opacity=".38"/></filter>
+  <marker id="ma-anthropic-rsi-pace-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#5eead4"/></marker>
+  <marker id="ma-anthropic-rsi-pace-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+  <marker id="ma-anthropic-rsi-pace-frozen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c94ad"/></marker>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#mabg-anthropic-rsi-pace)"/>
+<rect width="1200" height="630" rx="22" fill="url(#madots-anthropic-rsi-pace)"/>
+<rect width="1200" height="630" rx="22" fill="url(#maglow-anthropic-rsi-pace)"/>
+<rect x="1" y="1" width="1198" height="628" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="30" y="22" width="176" height="24" rx="12" fill="#5eead4" fill-opacity=".14" stroke="#5eead4" stroke-opacity=".45"/>
+  <text x="118" y="38" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700" font-family="ui-monospace,monospace">Macro L2–L3 (R&amp;D Feedback)</text>
+  <text x="220" y="42" fill="#f3f8fe" font-size="24" font-weight="750">Anthropic RSI Pace Model · 运行架构</text>
+  <text x="1168" y="38" text-anchor="end" fill="#9fb6cb" font-size="12.5" font-family="ui-monospace,monospace">Anthropic · Stanford GSB · The Anthropic Institute · 2026-12-10</text>
+  <text x="32" y="75" fill="#9fb6cb" font-size="13.5">外生算力/研究员 + 能力增强有效算力 Q_{t-τ}K_t → 任务分配产出 R_t → 想法生产函数推进 Q_t → 净反馈比 (λs_Kθ)/β 决定爆发或收敛</text>
+  <g><rect x="30" y="100" width="725" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="48" y="124" fill="#5eead4" font-size="13" font-weight="650">宏观研发自动化闭环（Task Allocation &amp; Idea Production）</text></g>
+<g><rect x="785" y="100" width="385" height="350" rx="18" fill="#0d1c30" fill-opacity=".72" stroke="#28425e" stroke-width="1.3" stroke-dasharray="6 6"/><text x="803" y="124" fill="#5eead4" font-size="13" font-weight="650">体制判定与“调控前沿”干预（Regime &amp; Pacing Levers）</text></g>
+  <path d="M257 189L295 189" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-anthropic-rsi-pace-main)"/>
+<path d="M510 189L545 189" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-anthropic-rsi-pace-main)"/>
+<path d="M402.5 318L402.5 233" fill="none" stroke="#7c94ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4" marker-end="url(#ma-anthropic-rsi-pace-frozen)"/>
+<path d="M640 233L640 318" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-anthropic-rsi-pace-main)"/>
+<path d="M545 363L510 363" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-anthropic-rsi-pace-main)"/>
+<path d="M735 189L815 189" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-anthropic-rsi-pace-main)"/>
+<path d="M977.5 233L977.5 318" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma-anthropic-rsi-pace-main)"/>
+<path d="M977.5 408L977 474L402 474L402.5 233" fill="none" stroke="#f4c26b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ma-anthropic-rsi-pace-feed)"/>
+  <g class="arch-node" data-node="0" data-component="inputs"><rect class="node-box" x="52" y="145" width="205" height="88" rx="14" fill="url(#ng-anthropic-rsi-pace-frozen)" stroke="#64748b" stroke-width="1.5" filter="url(#ms-anthropic-rsi-pace)"/><rect x="64" y="154" width="53.599999999999994" height="17" rx="8.5" fill="#64748b" fill-opacity=".16"/><text x="90.8" y="166" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">FROZEN</text><text x="154.5" y="189" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">外生研发投入</text><text x="154.5" y="209" text-anchor="middle" fill="#9fb7cd" font-size="11.5">算力 K_t (5×/yr) · 研究员</text><text x="154.5" y="225" text-anchor="middle" fill="#9fb7cd" font-size="11.5">L_t (2×/yr)</text></g>
+<g class="arch-node" data-node="1" data-component="tasks"><rect class="node-box" x="295" y="145" width="215" height="88" rx="14" fill="url(#ng-anthropic-rsi-pace-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-anthropic-rsi-pace)"/><rect x="307" y="154" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="337.1" y="166" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="402.5" y="189" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">任务分配与自动化</text><text x="402.5" y="209" text-anchor="middle" fill="#9fb7cd" font-size="11.5">AI 接管 i &lt; i* · 推升弹性</text><text x="402.5" y="225" text-anchor="middle" fill="#9fb7cd" font-size="11.5">s_K(t) → 1</text></g>
+<g class="arch-node" data-node="2" data-component="idea"><rect class="node-box" x="545" y="145" width="190" height="88" rx="14" fill="url(#ng-anthropic-rsi-pace-meta)" stroke="#d8b4fe" stroke-width="2" filter="url(#ms-anthropic-rsi-pace)"/><rect x="557" y="154" width="40.4" height="17" rx="8.5" fill="#d8b4fe" fill-opacity=".16"/><text x="577.2" y="166" text-anchor="middle" fill="#e0c3ff" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">META</text><text x="640" y="189" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">想法生产函数</text><text x="640" y="209" text-anchor="middle" fill="#9fb7cd" font-size="11.5">g_Q = q̄ R_t^λ Q_t^(-β)</text><text x="640" y="225" text-anchor="middle" fill="#9fb7cd" font-size="11.5">（踩脚 λ vs 难度 β）</text></g>
+<g class="arch-node" data-node="3" data-component="weak"><rect class="node-box" x="295" y="318" width="215" height="90" rx="14" fill="url(#ng-anthropic-rsi-pace-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-anthropic-rsi-pace)"/><rect x="307" y="327" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="327.2" y="339" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="402.5" y="367" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">短板任务约束</text><text x="402.5" y="387" text-anchor="middle" fill="#9fb7cd" font-size="11.5">Baumol 效应把算力挤向最慢 θ_min</text></g>
+<g class="arch-node" data-node="4" data-component="aeci"><rect class="node-box" x="545" y="318" width="190" height="90" rx="14" fill="url(#ng-anthropic-rsi-pace-store)" stroke="#7dd3fc" stroke-width="2" filter="url(#ms-anthropic-rsi-pace)"/><rect x="557" y="327" width="47" height="17" rx="8.5" fill="#7dd3fc" fill-opacity=".16"/><text x="580.5" y="339" text-anchor="middle" fill="#93ddfd" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">STORE</text><text x="640" y="362" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">能力存量与 AECI</text><text x="640" y="382" text-anchor="middle" fill="#9fb7cd" font-size="11.5">AECI_t = const + c·ln Q_t</text><text x="640" y="398" text-anchor="middle" fill="#9fb7cd" font-size="11.5">（186→300）</text></g>
+<g class="arch-node" data-node="5" data-component="ratio"><rect class="node-box" x="815" y="145" width="325" height="88" rx="14" fill="url(#ng-anthropic-rsi-pace-gate)" stroke="#f4c26b" stroke-width="2" filter="url(#ms-anthropic-rsi-pace)"/><rect x="827" y="154" width="40.4" height="17" rx="8.5" fill="#f4c26b" fill-opacity=".16"/><text x="847.2" y="166" text-anchor="middle" fill="#f6cb77" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">GATE</text><text x="977.5" y="194" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">净反馈比判定闸</text><text x="977.5" y="214" text-anchor="middle" fill="#9fb7cd" font-size="11.5">(λ·s_K·θ)/β &gt; 1 爆发 · &lt; 1 半内生收敛</text></g>
+<g class="arch-node" data-node="6" data-component="pacing"><rect class="node-box" x="815" y="318" width="325" height="90" rx="14" fill="url(#ng-anthropic-rsi-pace-mutable)" stroke="#5eead4" stroke-width="2" filter="url(#ms-anthropic-rsi-pace)"/><rect x="827" y="327" width="60.199999999999996" height="17" rx="8.5" fill="#5eead4" fill-opacity=".16"/><text x="857.1" y="339" text-anchor="middle" fill="#6ff2db" font-size="9.5" font-weight="750" font-family="ui-monospace,monospace" letter-spacing=".6">MUTABLE</text><text x="977.5" y="367" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">前沿调控双杠杆</text><text x="977.5" y="387" text-anchor="middle" fill="#9fb7cd" font-size="11.5">冻结/缩减投入 vs 新模型等待期 Q_{t-τ}</text></g>
+  <g><rect x="242" y="155.5" width="68" height="20" rx="10" fill="#081221" stroke="#5eead4" stroke-opacity=".55" stroke-width="1"/><text x="276" y="169" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">K_t, L_t</text></g>
+  <g><rect x="484" y="155.5" width="88" height="20" rx="10" fill="#081221" stroke="#5eead4" stroke-opacity=".55" stroke-width="1"/><text x="528" y="169" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">研发投入 R_t</text></g>
+  <g><rect x="350.75" y="264.5" width="104.5" height="20" rx="10" fill="#081221" stroke="#7c94ad" stroke-opacity=".55" stroke-width="1"/><text x="403" y="278" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">加权弹性 θ̄_t</text></g>
+  <g><rect x="592.75" y="264.5" width="94.5" height="20" rx="10" fill="#081221" stroke="#5eead4" stroke-opacity=".55" stroke-width="1"/><text x="640" y="278" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">能力增长 g_Qt</text></g>
+  <g><rect x="497" y="329.5" width="62" height="20" rx="10" fill="#081221" stroke="#5eead4" stroke-opacity=".55" stroke-width="1"/><text x="528" y="343" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">成本转移</text></g>
+  <g><rect x="720.5" y="155.5" width="109" height="20" rx="10" fill="#081221" stroke="#5eead4" stroke-opacity=".55" stroke-width="1"/><text x="775" y="169" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">λ, s_K, θ, β</text></g>
+  <g><rect x="932.25" y="264.5" width="91.5" height="20" rx="10" fill="#081221" stroke="#5eead4" stroke-opacity=".55" stroke-width="1"/><text x="978" y="278" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">爆发/过渡对冲</text></g>
+  <g><rect x="535.25" y="450.5" width="309.5" height="20" rx="10" fill="#081221" stroke="#f4c26b" stroke-opacity=".55" stroke-width="1"/><text x="690" y="464" text-anchor="middle" fill="#e8f1fb" font-size="11" font-weight="550">新模型等待滞后 Q_{t-τ} 自动削弱正反馈（消除奇点）</text></g>
+  <rect x="30" y="512" width="1140" height="86" rx="14" fill="#0c192b" stroke="#243c56"/>
+  <rect x="30" y="524" width="4" height="62" rx="2" fill="#5eead4"/>
+  <text x="50" y="541" fill="#f1f6fc" font-size="13.5" font-weight="650">可变持久态：AI 能力存量 Q_t（对数映射到 AECI）；有效研发算力 Q_t K_t 与任务自动化边界 i_t*；算力弹性 s_K(t) 与加权短板弹性 θ̄_t</text>
+  <text x="50" y="566" fill="#f4c26b" font-size="13">冻结边界：想法生产函数结构参数（λ、β）与任务比较优势分布；外生投入趋势（算力 5×/年、研究员 2×/年，除 §6 政策干预外）</text>
+  <text x="50" y="588" fill="#88a2ba" font-size="12">核心特色：净反馈比 (λ·s_K·θ)/β ≷ 1 + CES 算力弹性上升 + Baumol 短板转移 + 新模型研发等待期 τ 政策仿真</text>
+  <text x="600" y="618" text-anchor="middle" fill="#6f8ba4" font-size="11.5">RSI Atlas 原创方法论架构图 · 依据一手论文 anthropic:wp-2026-04 绘制 · 实线为主数据流，金色虚线为跨轮回流/元更新</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="arch-detail" aria-live="polite"></div>
+  </section>
+  <section id="view-flow" class="view panel" hidden>
+    <div class="controls">
+      <button type="button" id="btn-play" aria-pressed="false">▶ 播放流程</button>
+      <button type="button" id="btn-next">下一步</button>
+      <button type="button" id="btn-reset">复位</button>
+      <select id="sel-speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1400" selected>标准</option><option value="700">快速</option></select>
+      <span id="step-pos" class="badge accent">01 / 06</span>
+    </div>
+    <div class="diagram" id="flow-frame"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="mf-title-anthropic-rsi-pace">
+<title id="mf-title-anthropic-rsi-pace">Anthropic RSI Pace Model 执行流程图 · Execution Flow</title>
+<defs>
+  <linearGradient id="mfbg-anthropic-rsi-pace" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="mfglow-anthropic-rsi-pace" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#5eead4" stop-opacity=".14"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mfcard-anthropic-rsi-pace" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152942"/><stop offset="100%" stop-color="#0f1e33"/></linearGradient>
+  <marker id="mfa-anthropic-rsi-pace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#5eead4"/></marker>
+  <marker id="mfb-anthropic-rsi-pace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f4c26b"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#mfbg-anthropic-rsi-pace)"/>
+<rect width="1200" height="490" rx="22" fill="url(#mfglow-anthropic-rsi-pace)"/>
+<rect x="1" y="1" width="1198" height="488" rx="21" fill="none" stroke="#22374f"/>
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <text x="600" y="42" text-anchor="middle" fill="#f3f8fe" font-size="24" font-weight="750">Anthropic RSI Pace Model · 六阶段执行闭环</text>
+  <text x="600" y="70" text-anchor="middle" fill="#9fb6cb" font-size="13.5">宏观 RSI 经济学动力学：四参数净反馈比、短板效应与前沿调控政策</text>
+  <path d="M342 152H444" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-anthropic-rsi-pace)"/>
+  <path d="M752 152H854" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-anthropic-rsi-pace)"/>
+  <path d="M1010 202V260" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-anthropic-rsi-pace)"/>
+  <path d="M858 314H756" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-anthropic-rsi-pace)"/>
+  <path d="M448 314H346" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mfa-anthropic-rsi-pace)"/>
+  <path d="M38 314H18Q12 314 12 308V158Q12 152 18 152H36" fill="none" stroke="#f4c26b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mfb-anthropic-rsi-pace)"/>
+  <g class="flow-step-g" data-step="0"><rect class="flow-card-rect" x="38" y="100" width="304" height="104" rx="14" fill="url(#mfcard-anthropic-rsi-pace)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="100" width="50" height="3" rx="1.5" fill="#5eead4"/><rect x="152" y="110" width="76" height="19" rx="9.5" fill="#5eead4" fill-opacity=".16"/><text x="190" y="123" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 01</text><text x="190" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">拟合 AECI 拐点</text><text x="190" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">从 18 个内部模型测得 2025-10 后斜率由 15.3</text><text x="190" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">跃至 32.3 分/年，平均加速度 0.48/年。</text></g>
+  <g class="flow-step-g" data-step="1"><rect class="flow-card-rect" x="448" y="100" width="304" height="104" rx="14" fill="url(#mfcard-anthropic-rsi-pace)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="100" width="50" height="3" rx="1.5" fill="#7dd3fc"/><rect x="562" y="110" width="76" height="19" rx="9.5" fill="#7dd3fc" fill-opacity=".16"/><text x="600" y="123" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 02</text><text x="600" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">约束识别外生与反馈</text><text x="600" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">利用 0.48 = λg_κ + b̃·ΔAECI 权衡：λ</text><text x="600" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">越小越需强正反馈解释加速，恒定弹性分界在 λ≈…</text></g>
+  <g class="flow-step-g" data-step="2"><rect class="flow-card-rect" x="858" y="100" width="304" height="104" rx="14" fill="url(#mfcard-anthropic-rsi-pace)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="100" width="50" height="3" rx="1.5" fill="#a5b4fc"/><rect x="972" y="110" width="76" height="19" rx="9.5" fill="#a5b4fc" fill-opacity=".16"/><text x="1010" y="123" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 03</text><text x="1010" y="148" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">引入上升算力弹性</text><text x="1010" y="170" text-anchor="middle" fill="#9fb7cd" font-size="11.2">基于 CES 任务微观基础令 s_Kt 随有效算力升向 1</text><text x="1010" y="187" text-anchor="middle" fill="#88a2ba" font-size="11.2">，爆发条件松弛为 λ&gt;β，94% 破 300。</text></g>
+  <g class="flow-step-g" data-step="3"><rect class="flow-card-rect" x="858" y="262" width="304" height="104" rx="14" fill="url(#mfcard-anthropic-rsi-pace)" stroke="#2a4562" stroke-width="1.5"/><rect x="876" y="262" width="50" height="3" rx="1.5" fill="#f4b678"/><rect x="972" y="272" width="76" height="19" rx="9.5" fill="#f4b678" fill-opacity=".16"/><text x="1010" y="285" text-anchor="middle" fill="#f4b678" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 04</text><text x="1010" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">叠加短板任务瓶颈</text><text x="1010" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">引入异质性 θ_i 与互补弹性 σ_τ&lt;1，</text><text x="1010" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">触发先冲刺后收敛的 Baumol 算力转移路径。</text></g>
+  <g class="flow-step-g" data-step="4"><rect class="flow-card-rect" x="448" y="262" width="304" height="104" rx="14" fill="url(#mfcard-anthropic-rsi-pace)" stroke="#2a4562" stroke-width="1.5"/><rect x="466" y="262" width="50" height="3" rx="1.5" fill="#d8b4fe"/><rect x="562" y="272" width="76" height="19" rx="9.5" fill="#d8b4fe" fill-opacity=".16"/><text x="600" y="285" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 05</text><text x="600" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">仿真调控政策杠杆</text><text x="600" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">对比冻结算力/研究员（爆发仅延 3.4 月）</text><text x="600" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">与新模型等待期 τ（3 月等待延 7.9 月且消奇点…</text></g>
+  <g class="flow-step-g" data-step="5"><rect class="flow-card-rect" x="38" y="262" width="304" height="104" rx="14" fill="url(#mfcard-anthropic-rsi-pace)" stroke="#2a4562" stroke-width="1.5"/><rect x="56" y="262" width="50" height="3" rx="1.5" fill="#fcd34d"/><rect x="152" y="272" width="76" height="19" rx="9.5" fill="#fcd34d" fill-opacity=".16"/><text x="190" y="285" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="750" font-family="ui-monospace,monospace">STEP 06</text><text x="190" y="310" text-anchor="middle" fill="#f3f8fe" font-size="15.5" font-weight="700">重采样稳健性审计</text><text x="190" y="332" text-anchor="middle" fill="#9fb7cd" font-size="11.2">1,000 次基准重采样给出 95% CI（1.7×–2.6×</text><text x="190" y="349" text-anchor="middle" fill="#88a2ba" font-size="11.2">→ 39%–96%），并显式列出四大误导风险。</text></g>
+  <rect x="42" y="388" width="1116" height="54" rx="12" fill="#0c192b" stroke="#243c56"/>
+  <rect x="42" y="398" width="4" height="34" rx="2" fill="#f4c26b"/>
+  <text x="62" y="414" fill="#f4c26b" font-size="13" font-weight="650">跨轮回流与核心特色：净反馈比 (λ·s_K·θ)/β ≷ 1 + CES 算力弹性上升 + Baumol 短板转移 + 新模型研发等待期 τ 政策仿真</text>
+  <text x="62" y="434" fill="#99b2c8" font-size="12">代表结果（作者报告）：无调控时 216 组情景中 69%（上升弹性 94%、恒定弹性 44%，95% CI 为 39%–96%）在 2028 年底前破 AECI 300；爆发情形下 1/…</text>
+  <text x="600" y="472" text-anchor="middle" fill="#6f8ba4" font-size="11.5">交互版 HTML 支持逐步高亮播放与完整中英双语边界说明 · 金色虚线表示后继交接，不保证每轮必升</text>
+</g>
+</svg>
+</div>
+    <div class="detail" id="flow-detail" aria-live="polite"></div>
+    <div class="step-grid" id="step-grid"></div>
+  </section>
+  <section class="two-col">
+    <div class="panel"><h2>可变持久对象（What Changes &amp; Persists）</h2><p id="m-mutable"></p><h2 style="margin-top:16px">冻结与安全边界（What Stays Frozen）</h2><p id="m-frozen"></p></div>
+    <div class="panel"><h2>作者报告结果（Author-Reported Results）</h2><p id="m-results"></p><h2 style="margin-top:16px">关键局限与核验边界（Caveats &amp; Limits）</h2><p id="m-caveats"></p></div>
+  </section>
+  <footer>
+    <span>RSI Atlas · 纯离线可打开 · 机制架构与动态流程为基于一手论文绘制的分析视图，非独立实验复现。</span>
+    <span id="m-id"></span>
+  </footer>
+</div>
+<script type="application/json" id="methodology-data">{"id":"anthropic-rsi-pace","record_id":"anthropic:wp-2026-04","name":"Anthropic RSI Pace Model","subtitle_zh":"宏观 RSI 经济学动力学：四参数净反馈比、短板效应与前沿调控政策","subtitle_en":"Macroeconomic RSI Dynamics: Four-Parameter Feedback Ratio, Weak Links & Pacing Levers","date":"2026-12-10","families":["E","F"],"depth":"Macro L2–L3 (R&D Feedback)","accent":"#5eead4","institutions_zh":"Anthropic · Stanford GSB · The Anthropic Institute","institutions_en":"Anthropic · Stanford GSB · The Anthropic Institute","primary_url":"https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf","official_repo":null,"signature_zh":"净反馈比 (λ·s_K·θ)/β ≷ 1 + CES 算力弹性上升 + Baumol 短板转移 + 新模型研发等待期 τ 政策仿真","signature_en":"Net feedback ratio (λ·s_K·θ)/β ≷ 1 + rising compute elasticity s_K(t) + Baumol weak links + new-model waiting-period τ pacing","highlight_zh":"用宏观内生增长理论把 Anthropic 内部 AECI 指数斜率翻倍（15.3→32.3 分/年）拆解为外生投入与内生正反馈两股力量：指出即便尚未达成全自动无人 L3，AI 接管部分研发释放人类聚焦短板就足以加速；并证明在爆发体制下，把新模型投入研发前等待 1 个月的延迟效果等同于永久冻结算力与研究员。","highlight_en":"Applies endogenous-growth economics to Anthropic’s AECI slope doubling (15.3→32.3 pts/yr), showing rapid acceleration occurs even before full automation and that in explosive regimes a 1-month waiting period before using new models for AI R&D equals permanently freezing compute and researchers.","mutable_zh":"AI 能力存量 Q_t（对数映射到 AECI）；有效研发算力 Q_t K_t 与任务自动化边界 i_t*；算力弹性 s_K(t) 与加权短板弹性 θ̄_t","mutable_en":"AI capability stock Q_t (mapped to AECI); effective research compute Q_t K_t; automation cutoff i_t*, rising s_K(t) & weak-link weight θ̄_t","frozen_zh":"想法生产函数结构参数（λ、β）与任务比较优势分布；外生投入趋势（算力 5×/年、研究员 2×/年，除 §6 政策干预外）","frozen_en":"Idea-production parameters (λ, β) and comparative-advantage profile; baseline exogenous input trends (5× compute, 2× researchers/yr unless paced)","reported_results_zh":"无调控时 216 组情景中 69%（上升弹性 94%、恒定弹性 44%，95% CI 为 39%–96%）在 2028 年底前破 AECI 300；爆发情形下 1/2/3 月等待期推迟 3.4/5.9/7.9 月，永久冻结仅推迟 3.4 月，冻结+3 月等待将占比压至 20%（完整中文精读见 docs/zh/15_Anthropic_RSI_Economic_Model.md）。","reported_results_en":"Absent pacing, 69% of 216 cases (94% rising, 44% constant; 95% CI 39%–96%) pass AECI 300 by end of 2028; in explosive cases 1/2/3-mo waits delay 3.4/5.9/7.9 mo vs 3.4 mo for permanent input freeze; freeze + 3-mo wait cuts share to 20%.","caveats_zh":"网格占比不是主观概率；AECI 聚焦可验证基准且联合估计难度存在函数形式误差；智力爆炸不等于近期 GDP 或物理世界同步爆炸；生产函数可能发生结构突变。","caveats_en":"Parameter-grid shares are not calibrated probabilities; AECI emphasizes verifiable tasks without an independent difficulty ruler; intelligence explosion ≠ immediate GDP explosion.","architecture":{"caption_zh":"外生算力/研究员 + 能力增强有效算力 Q_{t-τ}K_t → 任务分配产出 R_t → 想法生产函数推进 Q_t → 净反馈比 (λs_Kθ)/β 决定爆发或收敛","caption_en":"Exogenous inputs + effective compute Q_{t-τ}K_t → task allocation R_t → idea production advances Q_t → net feedback ratio (λs_Kθ)/β governs takeoff vs transition","regions":[{"label":"宏观研发自动化闭环（Task Allocation & Idea Production）","x":30,"y":100,"w":725,"h":350},{"label":"体制判定与“调控前沿”干预（Regime & Pacing Levers）","x":785,"y":100,"w":385,"h":350}],"nodes":[{"id":"inputs","label":"外生研发投入","sub":"算力 K_t (5×/yr) · 研究员 L_t (2×/yr)","role":"frozen","x":52,"y":145,"w":205,"h":88},{"id":"tasks","label":"任务分配与自动化","sub":"AI 接管 i \u003c i* · 推升弹性 s_K(t) → 1","role":"mutable","x":295,"y":145,"w":215,"h":88},{"id":"idea","label":"想法生产函数","sub":"g_Q = q̄ R_t^λ Q_t^(-β)（踩脚 λ vs 难度 β）","role":"meta","x":545,"y":145,"w":190,"h":88},{"id":"weak","label":"短板任务约束","sub":"Baumol 效应把算力挤向最慢 θ_min","role":"gate","x":295,"y":318,"w":215,"h":90},{"id":"aeci","label":"能力存量与 AECI","sub":"AECI_t = const + c·ln Q_t（186→300）","role":"store","x":545,"y":318,"w":190,"h":90},{"id":"ratio","label":"净反馈比判定闸","sub":"(λ·s_K·θ)/β > 1 爆发 · \u003c 1 半内生收敛","role":"gate","x":815,"y":145,"w":325,"h":88},{"id":"pacing","label":"前沿调控双杠杆","sub":"冻结/缩减投入 vs 新模型等待期 Q_{t-τ}","role":"mutable","x":815,"y":318,"w":325,"h":90}],"edges":[{"from":"inputs","to":"tasks","ports":"right-left","label":"K_t, L_t","kind":"main"},{"from":"tasks","to":"idea","ports":"right-left","label":"研发投入 R_t","kind":"main"},{"from":"weak","to":"tasks","ports":"top-bottom","label":"加权弹性 θ̄_t","kind":"frozen"},{"from":"idea","to":"aeci","ports":"bottom-top","label":"能力增长 g_Qt","kind":"main"},{"from":"aeci","to":"weak","ports":"left-right","label":"成本转移","kind":"main"},{"from":"idea","to":"ratio","ports":"right-left","label":"λ, s_K, θ, β","kind":"main"},{"from":"ratio","to":"pacing","ports":"bottom-top","label":"爆发/过渡对冲","kind":"main"},{"from":"pacing","to":"tasks","ports":"bottom-bottom","via":[[977,474],[402,474]],"label":"新模型等待滞后 Q_{t-τ} 自动削弱正反馈（消除奇点）","kind":"feedback"}]},"flow":[{"label":"拟合 AECI 拐点","detail_zh":"从 18 个内部模型测得 2025-10 后斜率由 15.3 跃至 32.3 分/年，平均加速度 0.48/年。","detail_en":"Estimate 2.1× AECI slope jump (15.3→32.3 pts/yr) and 0.48/yr average acceleration."},{"label":"约束识别外生与反馈","detail_zh":"利用 0.48 = λg_κ + b̃·ΔAECI 权衡：λ 越小越需强正反馈解释加速，恒定弹性分界在 λ≈0.35。","detail_en":"Decompose 0.48/yr acceleration into λg_κ input growth vs. endogenous RSI feedback."},{"label":"引入上升算力弹性","detail_zh":"基于 CES 任务微观基础令 s_Kt 随有效算力升向 1，爆发条件松弛为 λ>β，94% 破 300。","detail_en":"Allow s_K(t)→1 via task-based CES microfoundations; 94% of cases exceed 300 by end of 2028."},{"label":"叠加短板任务瓶颈","detail_zh":"引入异质性 θ_i 与互补弹性 σ_τ\u003c1，触发先冲刺后收敛的 Baumol 算力转移路径。","detail_en":"Add weak-link heterogeneity θ_i (σ_τ\u003c1) producing a near-term surge then long-run moderation."},{"label":"仿真调控政策杠杆","detail_zh":"对比冻结算力/研究员（爆发仅延 3.4 月）与新模型等待期 τ（3 月等待延 7.9 月且消奇点）。","detail_en":"Contrast input freezes vs. new-model waiting periods τ across explosive and transition regimes."},{"label":"重采样稳健性审计","detail_zh":"1,000 次基准重采样给出 95% CI（1.7×–2.6× → 39%–96%），并显式列出四大误导风险。","detail_en":"Audit 1,000 benchmark resamples (39%–96% by 2028) and document four major caveats."}]}</script>
+<script>
+'use strict';
+const m=JSON.parse(document.getElementById('methodology-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=`${m.name} · 运行架构与执行流程 · RSI Atlas`;
+$('m-name').textContent=m.name;
+$('m-sub').textContent=`${m.subtitle_zh} — ${m.subtitle_en}`;
+$('m-highlight').textContent=`${m.highlight_zh}（${m.signature_zh}）`;
+$('m-mutable').textContent=m.mutable_zh;
+$('m-frozen').textContent=m.frozen_zh;
+$('m-results').textContent=m.reported_results_zh;
+$('m-caveats').textContent=m.caveats_zh;
+$('m-id').textContent=`${m.record_id} · First public ${m.date}`;
+$('doc-link').href=`${m.id}.md`;
+$('paper-link').href=m.primary_url;
+if(m.official_repo)$('repo-wrap').innerHTML=` · <a target="_blank" rel="noopener noreferrer" href="${esc(m.official_repo)}">官方仓库 ↗</a>`;
+$('m-badges').innerHTML=[
+  `<span class="badge accent">${esc(m.depth)}</span>`,
+  `<span class="badge gold">v1 · ${esc(m.date)}</span>`,
+  `<span class="badge">${esc(m.institutions_zh)}</span>`,
+  ...m.families.map(f=>`<span class="badge">Family ${esc(f)}</span>`)
+].join('');
+const roleNames={mutable:'可变持久状态 (MUTABLE)',frozen:'冻结边界 (FROZEN)',gate:'验收/门控闸门 (GATE)',meta:'元改进/编排器 (META)',store:'持久化档案/库 (STORE)'};
+function selectArch(index){
+  const node=m.architecture.nodes[index];if(!node)return;
+  $('arch-frame').querySelectorAll('.arch-node').forEach(el=>el.classList.toggle('selected',Number(el.dataset.node)===index));
+  $('arch-detail').innerHTML=`<h3>${esc(node.label)} · ${esc(roleNames[node.role]||node.role)}</h3><p>${esc(node.sub)}</p>`;
+}
+$('arch-frame').querySelectorAll('.arch-node').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>selectArch(Number(el.dataset.node));
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+let step=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('btn-play').textContent='▶ 播放流程';$('btn-play').setAttribute('aria-pressed','false');}
+function renderStep(){
+  const cur=m.flow[step];
+  $('step-pos').textContent=`${String(step+1).padStart(2,'0')} / ${String(m.flow.length).padStart(2,'0')}`;
+  $('flow-detail').innerHTML=`<h3>STEP 0${step+1} · ${esc(cur.label)}</h3><p>${esc(cur.detail_zh)}</p><p style="margin-top:6px;opacity:.8">${esc(cur.detail_en)}</p>`;
+  $('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>el.classList.toggle('selected',Number(el.dataset.step)===step));
+  $('step-grid').innerHTML=m.flow.map((item,i)=>`<div class="step-card ${i===step?'current':''}" data-card="${i}"><strong>0${i+1} · ${esc(item.label)}</strong><p>${esc(item.detail_zh)}</p></div>`).join('');
+  $('step-grid').querySelectorAll('[data-card]').forEach(card=>card.onclick=()=>{stop();step=Number(card.dataset.card);renderStep();});
+  $('btn-next').disabled=step>=m.flow.length-1;
+}
+$('flow-frame').querySelectorAll('.flow-step-g').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  const pick=()=>{stop();step=Number(el.dataset.step);renderStep();};
+  el.addEventListener('click',pick);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+function showTab(kind){
+  stop();
+  $('view-arch').hidden=kind!=='arch';
+  $('view-flow').hidden=kind!=='flow';
+  $('tab-arch').classList.toggle('active',kind==='arch');
+  $('tab-flow').classList.toggle('active',kind==='flow');
+  $('svg-dl').href=`../../pics/methodologies/${m.id}-${kind==='arch'?'architecture':'flow'}.svg`;
+}
+$('tab-arch').onclick=()=>showTab('arch');
+$('tab-flow').onclick=()=>showTab('flow');
+$('theme-btn').onclick=()=>document.body.classList.toggle('light');
+$('btn-next').onclick=()=>{stop();step=Math.min(step+1,m.flow.length-1);renderStep();};
+$('btn-reset').onclick=()=>{stop();step=0;renderStep();};
+$('btn-play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(step>=m.flow.length-1)step=0;
+  renderStep();
+  $('btn-play').textContent='⏸ 暂停';$('btn-play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{step++;renderStep();if(step>=m.flow.length-1)stop();},Number($('sel-speed').value));
+};
+$('sel-speed').onchange=stop;
+selectArch(0);renderStep();
+const qView=new URLSearchParams(location.search).get('view');
+showTab(qView==='flow'?'flow':'arch');
+window.methodologyReady=true;
+</script>
+</body>
+</html>

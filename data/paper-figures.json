@@ -895,6 +895,12 @@
       "status": "link_only_not_reviewed"
     },
     {
+      "id": "anthropic:wp-2026-04",
+      "method": "Anthropic RSI Pace Model",
+      "primary_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "status": "link_only_not_reviewed"
+    },
+    {
       "id": "arxiv:2612.16674",
       "method": "ErrorBook-RSI",
       "primary_url": "https://arxiv.org/abs/2612.16674",

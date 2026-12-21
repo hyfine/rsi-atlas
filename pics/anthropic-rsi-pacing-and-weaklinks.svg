@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="580" viewBox="0 0 1280 580" role="img" aria-labelledby="anth-fig2-title anth-fig2-desc">
+<title id="anth-fig2-title">Anthropic WP 2026-04：短板任务约束与“调控前沿”政策效果定量对比</title>
+<desc id="anth-fig2-desc">依据 Jones et al. (2026) Section 5–6、Figure 11、Figure 15 与 Table 1 公开数据原创重绘：左图对比冻结研究投入与引入新模型等待期在爆发/过渡情形下的延迟效果；右图展示四参数净反馈比决定爆发、过渡与先快后慢三种动力学体制。</desc>
+<defs>
+  <linearGradient id="a2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07101d"/><stop offset="100%" stop-color="#0e1e33"/></linearGradient>
+  <radialGradient id="a2-glow" cx="22%" cy="18%" r="55%"><stop offset="0%" stop-color="#f4c26b" stop-opacity=".13"/><stop offset="100%" stop-color="#f4c26b" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="580" rx="22" fill="url(#a2-bg)"/>
+<rect width="1280" height="580" rx="22" fill="url(#a2-glow)"/>
+<rect x="1" y="1" width="1278" height="578" rx="21" fill="none" stroke="#223850"/>
+
+<g font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+  <rect x="32" y="22" width="236" height="24" rx="12" fill="#f4c26b" fill-opacity=".14" stroke="#f4c26b" stroke-opacity=".45"/>
+  <text x="150" y="38" text-anchor="middle" fill="#f4c26b" font-size="11" font-weight="700" font-family="ui-monospace,monospace">PACING THE FRONTIER · TABLE 1</text>
+  <text x="284" y="42" fill="#f3f8fe" font-size="22" font-weight="750">如何调控前沿：冻结投入 vs 新模型等待期（Table 1 &amp; Figure 15）</text>
+
+  <!-- Left Panel: Table 1 Pacing Comparison -->
+  <rect x="32" y="68" width="676" height="456" rx="16" fill="#0c1829" stroke="#21364f"/>
+  <text x="54" y="98" fill="#f1f6fc" font-size="16" font-weight="700">A. 2027-01-01 启动调控后，突破 AECI 300 的中位延迟（月）与 2028 年底占比</text>
+  <text x="54" y="119" fill="#91abc4" font-size="12">核心洞见：在爆发（Explosive）情形下，1 个月新模型等待期（3.4 月）≈ 永久冻结算力与研究员（3.4 月）</text>
+
+  <!-- Legend -->
+  <g transform="translate(54 132)" font-size="11.5" fill="#b4c9dc">
+    <rect x="0" y="3" width="12" height="12" rx="3" fill="#5eead4"/><text x="18" y="13">全部情景中位延迟</text>
+    <rect x="140" y="3" width="12" height="12" rx="3" fill="#f4b678"/><text x="158" y="13">爆发型（Explosive）</text>
+    <rect x="292" y="3" width="12" height="12" rx="3" fill="#7dd3fc"/><text x="310" y="13">过渡型（Transition）</text>
+    <text x="628" y="13" text-anchor="end" fill="#f4c26b" font-weight="650">2028 年底 ≥ 300 占比</text>
+  </g>
+
+  <!-- 5 Policy Rows (max scale 96 months -> width 350px, or capped bar with exact label) -->
+  <g transform="translate(54 166)">
+    <!-- Policy 0: Baseline -->
+    <rect x="0" y="0" width="632" height="44" rx="10" fill="#101f34" stroke="#223851"/>
+    <text x="14" y="27" fill="#dce8f5" font-size="13" font-weight="650">基线（无调控）</text>
+    <text x="200" y="27" fill="#7e99b3" font-size="12">算力 5×/年 · 研究员 2×/年 · 立即用新模型研发</text>
+    <rect x="556" y="10" width="62" height="24" rx="12" fill="#f4b678" fill-opacity=".18" stroke="#f4b678" stroke-opacity=".5"/>
+    <text x="587" y="26" text-anchor="middle" fill="#f6c785" font-size="12" font-weight="750">69%</text>
+
+    <!-- Policy 1: Wait 1 month -->
+    <rect x="0" y="54" width="632" height="54" rx="10" fill="#101f34" stroke="#223851"/>
+    <text x="14" y="79" fill="#f1f6fc" font-size="13" font-weight="650">等待期 1 个月</text>
+    <text x="14" y="97" fill="#7e99b3" font-size="11">R_t = F(Q_{t-τ}K_t, L_t)</text>
+    <rect x="195" y="64" width="22" height="9" rx="4.5" fill="#5eead4"/><text x="223" y="72" fill="#5eead4" font-size="11" font-family="ui-monospace,monospace">3.5m</text>
+    <rect x="195" y="77" width="21" height="9" rx="4.5" fill="#f4b678"/><text x="223" y="85" fill="#f4b678" font-size="11" font-family="ui-monospace,monospace">3.4m</text>
+    <rect x="195" y="90" width="22" height="9" rx="4.5" fill="#7dd3fc"/><text x="223" y="98" fill="#7dd3fc" font-size="11" font-family="ui-monospace,monospace">3.5m</text>
+    <rect x="556" y="69" width="62" height="24" rx="12" fill="#7dd3fc" fill-opacity=".16"/>
+    <text x="587" y="85" text-anchor="middle" fill="#93ddfd" font-size="12" font-weight="750">57%</text>
+
+    <!-- Policy 2: Wait 2 months -->
+    <rect x="0" y="116" width="632" height="54" rx="10" fill="#101f34" stroke="#223851"/>
+    <text x="14" y="141" fill="#f1f6fc" font-size="13" font-weight="650">等待期 2 个月</text>
+    <text x="14" y="159" fill="#7e99b3" font-size="11">延迟自动随增速收紧</text>
+    <rect x="195" y="126" width="40" height="9" rx="4.5" fill="#5eead4"/><text x="242" y="134" fill="#5eead4" font-size="11" font-family="ui-monospace,monospace">6.4m</text>
+    <rect x="195" y="139" width="37" height="9" rx="4.5" fill="#f4b678"/><text x="242" y="147" fill="#f4b678" font-size="11" font-family="ui-monospace,monospace">5.9m</text>
+    <rect x="195" y="152" width="41" height="9" rx="4.5" fill="#7dd3fc"/><text x="242" y="160" fill="#7dd3fc" font-size="11" font-family="ui-monospace,monospace">6.5m</text>
+    <rect x="556" y="131" width="62" height="24" rx="12" fill="#7dd3fc" fill-opacity=".16"/>
+    <text x="587" y="147" text-anchor="middle" fill="#93ddfd" font-size="12" font-weight="750">47%</text>
+
+    <!-- Policy 3: Wait 3 months -->
+    <rect x="0" y="178" width="632" height="54" rx="10" fill="#101f34" stroke="#2a5563"/>
+    <text x="14" y="203" fill="#5eead4" font-size="13" font-weight="700">等待期 3 个月</text>
+    <text x="14" y="221" fill="#7e99b3" font-size="11">爆发情景延迟达冻结 2.3×</text>
+    <rect x="195" y="188" width="56" height="9" rx="4.5" fill="#5eead4"/><text x="258" y="196" fill="#5eead4" font-size="11" font-family="ui-monospace,monospace">9.0m</text>
+    <rect x="195" y="201" width="50" height="9" rx="4.5" fill="#f4b678"/><text x="258" y="209" fill="#f4b678" font-size="11" font-family="ui-monospace,monospace">7.9m</text>
+    <rect x="195" y="214" width="57" height="9" rx="4.5" fill="#7dd3fc"/><text x="258" y="222" fill="#7dd3fc" font-size="11" font-family="ui-monospace,monospace">9.1m</text>
+    <rect x="556" y="193" width="62" height="24" rx="12" fill="#5eead4" fill-opacity=".18"/>
+    <text x="587" y="209" text-anchor="middle" fill="#6ff2db" font-size="12" font-weight="750">39%</text>
+
+    <!-- Policy 4: Freeze inputs -->
+    <rect x="0" y="240" width="632" height="54" rx="10" fill="#101f34" stroke="#223851"/>
+    <text x="14" y="265" fill="#f1f6fc" font-size="13" font-weight="650">永久冻结投入</text>
+    <text x="14" y="283" fill="#7e99b3" font-size="11">g_K = g_L = 0（不改反馈）</text>
+    <rect x="195" y="250" width="76" height="9" rx="4.5" fill="#5eead4"/><text x="278" y="258" fill="#5eead4" font-size="11" font-family="ui-monospace,monospace">12.6m</text>
+    <rect x="195" y="263" width="21" height="9" rx="4.5" fill="#f4b678"/><text x="223" y="271" fill="#f4b678" font-size="11" font-family="ui-monospace,monospace">3.4m (仅推迟 3.4 月!)</text>
+    <rect x="195" y="276" width="246" height="9" rx="4.5" fill="#7dd3fc"/><text x="448" y="284" fill="#7dd3fc" font-size="11" font-family="ui-monospace,monospace">67.4m (5.6 yr)</text>
+    <rect x="556" y="255" width="62" height="24" rx="12" fill="#7dd3fc" fill-opacity=".16"/>
+    <text x="587" y="271" text-anchor="middle" fill="#93ddfd" font-size="12" font-weight="750">42%</text>
+
+    <!-- Policy 5: Freeze + Wait 3 months -->
+    <rect x="0" y="302" width="632" height="54" rx="10" fill="#112832" stroke="#5eead4" stroke-opacity=".6"/>
+    <text x="14" y="327" fill="#6ff2db" font-size="13" font-weight="750">冻结投入 + 等待 3 月</text>
+    <text x="14" y="345" fill="#9bc7c3" font-size="11">同时覆盖爆发与过渡两类体制</text>
+    <rect x="195" y="312" width="132" height="9" rx="4.5" fill="#5eead4"/><text x="334" y="320" fill="#5eead4" font-size="11" font-family="ui-monospace,monospace">30.7m</text>
+    <rect x="195" y="325" width="88" height="9" rx="4.5" fill="#f4b678"/><text x="290" y="333" fill="#f4b678" font-size="11" font-family="ui-monospace,monospace">15.7m</text>
+    <rect x="195" y="338" width="298" height="9" rx="4.5" fill="#7dd3fc"/><text x="498" y="346" fill="#7dd3fc" font-size="11" font-family="ui-monospace,monospace">95.9m</text>
+    <rect x="556" y="317" width="62" height="24" rx="12" fill="#5eead4" fill-opacity=".24" stroke="#5eead4"/>
+    <text x="587" y="333" text-anchor="middle" fill="#6ff2db" font-size="12" font-weight="800">20%</text>
+  </g>
+
+  <!-- Right Panel: Four-Parameter Feedback Law & Weak-Link Surge-Slowdown -->
+  <rect x="732" y="68" width="516" height="456" rx="16" fill="#0c1829" stroke="#21364f"/>
+  <text x="754" y="98" fill="#f1f6fc" font-size="16" font-weight="700">B. 决定走向的四参数核心比率与短板效应</text>
+
+  <!-- Core Ratio Card -->
+  <rect x="754" y="116" width="472" height="86" rx="12" fill="#102536" stroke="#5eead4" stroke-opacity=".5"/>
+  <text x="990" y="142" text-anchor="middle" fill="#9fb7cd" font-size="12" font-family="ui-monospace,monospace">NET FEEDBACK RATIO · EQUATION (1)</text>
+  <text x="990" y="176" text-anchor="middle" fill="#6ff2db" font-size="25" font-weight="800" font-family="Georgia,'Times New Roman',serif">Feedback = (λ · s_K · θ) / β  ≷  1</text>
+
+  <!-- 4 Channels Grid -->
+  <g transform="translate(754 218)">
+    <rect x="0" y="0" width="228" height="82" rx="10" fill="#112035" stroke="#263f5b"/>
+    <text x="14" y="23" fill="#5eead4" font-size="13" font-weight="700">λ ≤ 1 · 研发投入回报</text>
+    <text x="14" y="44" fill="#c7d8e8" font-size="11.5">瞬时“踩脚”边际递减；λ 越小，</text>
+    <text x="14" y="62" fill="#9ab3ca" font-size="11.5">越需要正反馈解释当前 2.1× 加速</text>
+
+    <rect x="244" y="0" width="228" height="82" rx="10" fill="#112035" stroke="#263f5b"/>
+    <text x="258" y="23" fill="#7dd3fc" font-size="13" font-weight="700">s_K(t) · 算力弹性/自动化</text>
+    <text x="258" y="44" fill="#c7d8e8" font-size="11.5">AI 接管研发任务推动算力份额上升，</text>
+    <text x="258" y="62" fill="#9ab3ca" font-size="11.5">正反馈自我强化，最高趋近 1</text>
+
+    <rect x="0" y="96" width="228" height="82" rx="10" fill="#112035" stroke="#263f5b"/>
+    <text x="14" y="119" fill="#6ee7b7" font-size="13" font-weight="700">θ_min · 最慢短板任务</text>
+    <text x="14" y="140" fill="#c7d8e8" font-size="11.5">Baumol 效应把算力挤向最难任务</text>
+    <text x="14" y="158" fill="#9ab3ca" font-size="11.5">（如研究品味），导致“先飙后缓”</text>
+
+    <rect x="244" y="96" width="228" height="82" rx="10" fill="#112035" stroke="#263f5b"/>
+    <text x="258" y="119" fill="#f4b678" font-size="13" font-weight="700">β &gt; 0 · 想法越来越难找</text>
+    <text x="258" y="140" fill="#c7d8e8" font-size="11.5">低垂果实摘尽的阻力；唯有当</text>
+    <text x="258" y="158" fill="#9ab3ca" font-size="11.5">λ·s_K·θ &gt; β 时才会持续加速爆发</text>
+  </g>
+
+  <!-- Key Analytical Takeaways -->
+  <rect x="754" y="410" width="472" height="96" rx="12" fill="#102035" stroke="#28425e"/>
+  <rect x="754" y="422" width="4" height="72" rx="2" fill="#f4c26b"/>
+  <text x="772" y="435" fill="#f4c26b" font-size="12.5" font-weight="700">为何“等待期 τ”与“缩减投入”逻辑截然不同？</text>
+  <text x="772" y="458" fill="#dce8f5" font-size="12">1. 任何正等待期 τ &gt; 0 都能在数学上消除有限时间奇点（因每期仅用既有模型），</text>
+  <text x="772" y="477" fill="#dce8f5" font-size="12">   但爆发情形中增速仍按 (λs_K/β) 倍跨等待期放大；</text>
+  <text x="772" y="496" fill="#9ab3ca" font-size="11.8">2. 仅靠限投入止爆需先腰斩再指数衰减（基线阈值：每年缩减 46%，Figure 14）。</text>
+
+  <text x="640" y="556" text-anchor="middle" fill="#7792ac" font-size="11.5">注：本图为 RSI Atlas 依据 Anthropic Institute WP 2026-04（Table 1, p.29；Section 5–6, p.20–29）公开数据原创绘制，原图见官方 PDF p.23、p.27、p.29。</text>
+</g>
+</svg>

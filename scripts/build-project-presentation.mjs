@@ -261,7 +261,7 @@ function buildEnglishReadme(atlas,recent,attributed,focus){
 | **Grasp RSI core principles** | [Interactive Survey Portal](https://hyfine.github.io/rsi-atlas/#survey) · [Cross-Survey Synthesis (ZH)](docs/zh/12_RSI_Research_Synthesis.md) | 5 independent coordinates, 10 algorithm templates, 29-method matrix, negative results & lifecycle cost |
 | **Track frontier papers & timelines** | [Live Timeline](https://hyfine.github.io/rsi-atlas/#timeline) · [Latest-Year Frontier (ZH)](docs/zh/06_Latest_Year_Research.md) | ${atlas.methods.length} records (${recent} in last 12 months), \`v1\` submission dates separated from revisions, institution lanes |
 | **Choose an open-source codebase** | [Engineering Catalog (${eng.projects.length} repos)](https://hyfine.github.io/rsi-atlas/#implementations) · [Comparison Guide (ZH)](docs/zh/13_Open_Source_Engineering.md) | 10 purpose categories, live search/filters, licenses, caveats & 44 retained exclusions |
-| **Inspect real RSI source code** | [6 Pinned Code Deep Dives](docs/repo_deepdive/README.md) · [Interactive Walkthroughs](docs/repo_deepdive/implementation-atlas.html) | Commit-pinned anatomy of GenericAgent, GEPA, SoL-Pi, HyperAgents, RRSI & OpenRSI (72 modules) |
+| **Inspect real RSI architectures & code** | [11 Methodology Deep Dives](docs/methodologies/README.md) · [Anthropic WP 2026-04 Deep Dive (ZH)](docs/zh/15_Anthropic_RSI_Economic_Model.md) · [6 Pinned Code Deep Dives](docs/repo_deepdive/README.md) | Custom runtime architecture & flow diagrams (Anthropic Pace Model, Evo², Harness², OO-Harness, etc.) + 72 source-pinned code modules |
 
 ---
 
@@ -345,6 +345,7 @@ Community submissions are also welcome via the [paper/repo submission issue temp
 |---|---|
 | Panorama & algorithm templates | [Panorama](docs/zh/01_RSI_Technical_Panorama.md) · [Method map](docs/zh/03_Method_Map_and_Timeline.md) · [Algorithm handbook](docs/zh/04_Algorithm_Handbook.md) |
 | Core thematic chapters | [Training & environments](docs/zh/chapters/02_Training_Environments_and_AI_Research.md) · [Memory, skills & harness](docs/zh/chapters/03_Agent_Skills_and_Harness.md) · [Meta-RSI, eval & safety](docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md) · [Surveys & industry](docs/zh/chapters/05_Surveys_Industry_and_Frontiers.md) |
+| Landmark paper deep dives | [Anthropic WP 2026-04: RSI & Pace of AI Progress (ZH)](docs/zh/15_Anthropic_RSI_Economic_Model.md) · [11 Methodology Architecture & Flow Guides](docs/methodologies/README.md) · [Four Harness Focus](docs/zh/10_Harness_Focus.md) |
 | Diagrams & licensed figures | [Six family architectures](docs/zh/08_Family_Architectures.md) · [Six CC BY 4.0 paper figures](docs/zh/09_Paper_Figures.md) · [Survey fulltext review](docs/zh/14_RSI_Survey_Fulltext_Update.md) |
 | Data, catalog & governance | [Public JSON dataset](data/atlas-methods.json) · [Full catalog](catalog/index.md) · [Classics](catalog/classics.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) |
 
@@ -397,7 +398,7 @@ function buildChineseReadme(atlas,recent,attributed,focus){
 | **快速建立 RSI 分析框架** | [交互式综述门户](https://hyfine.github.io/rsi-atlas/#survey) · [跨综述深度综合](docs/zh/12_RSI_Research_Synthesis.md) | 5 个独立坐标、10 类算法模板、29 项方法矩阵、负结果与全生命周期成本 |
 | **追踪最新论文与机构脉络** | [交互时间轴](https://hyfine.github.io/rsi-atlas/#timeline) · [近一年前沿综述](docs/zh/06_Latest_Year_Research.md) | ${atlas.methods.length} 条精选记录（近一年 ${recent} 条），v1 首发与修订分离，支持家族/机构泳道 |
 | **挑选可落地的开源工程** | [工程导航（${eng.projects.length} 个项目）](https://hyfine.github.io/rsi-atlas/#implementations) · [完整对照指南](docs/zh/13_Open_Source_Engineering.md) | 10 大改进目的分类、实时检索筛选、许可证与边界提醒、44 个保留排除记录 |
-| **看懂真实 RSI 项目源码** | [6 套固定源码深读](docs/repo_deepdive/README.md) · [动态源码路径图谱](docs/repo_deepdive/implementation-atlas.html) | GenericAgent、GEPA、SoL-Pi、HyperAgents、RRSI、OpenRSI（72 个模块映射） |
+| **深读前沿方法论与真实源码** | [11 项方法论架构/流程拆解](docs/methodologies/README.md) · [Anthropic WP 2026-04 完整精读](docs/zh/15_Anthropic_RSI_Economic_Model.md) · [6 套固定源码深读](docs/repo_deepdive/README.md) | Anthropic RSI 经济学模型、Evo²、Harness²、OO-Harness 等 11 项专属架构/流程图 + 72 个固定源码模块映射 |
 
 ---
 
@@ -481,6 +482,7 @@ ${focus.map(record=>`- **[${record.method}](${record.primary_url})**：${record.
 |---|---|
 | 全景与算法手册 | [技术全景](docs/zh/01_RSI_Technical_Panorama.md) · [方法时间地图](docs/zh/03_Method_Map_and_Timeline.md) · [算法手册](docs/zh/04_Algorithm_Handbook.md) |
 | 四大核心专题 | [训练与环境](docs/zh/chapters/02_Training_Environments_and_AI_Research.md) · [记忆、技能与 Harness](docs/zh/chapters/03_Agent_Skills_and_Harness.md) · [Meta-RSI、评测与安全](docs/zh/chapters/04_Meta_RSI_Evaluation_and_Safety.md) · [综述与产业前沿](docs/zh/chapters/05_Surveys_Industry_and_Frontiers.md) |
+| 重磅论文与方法论深读 | [Anthropic WP 2026-04：RSI 与 AI 进步节奏（45 页全文精读）](docs/zh/15_Anthropic_RSI_Economic_Model.md) · [11 项方法论架构/流程总索引](docs/methodologies/README.md) · [四篇 Harness 精读](docs/zh/10_Harness_Focus.md) |
 | 架构图与授权原图 | [六家族整体架构](docs/zh/08_Family_Architectures.md) · [六幅 CC BY 4.0 原论文图](docs/zh/09_Paper_Figures.md) · [综述全文复核](docs/zh/14_RSI_Survey_Fulltext_Update.md) |
 | 数据集与仓库治理 | [公开 JSON 数据集](data/atlas-methods.json) · [全量目录](catalog/index.md) · [经典书单](catalog/classics.md) · [维护规则](CONTRIBUTING.md) · [更新日志](CHANGELOG.md) · [引用信息](CITATION.cff) |
 

@@ -1,11 +1,12 @@
-# 高价值 RSI 前沿方法论深度剖析（10 项）
+# 高价值 RSI 前沿方法论深度剖析（11 项）
 
 [返回在线门户 · 方法论与实现](../../index.html#implementations) · [返回仓库首页](../../README.md) · [六个固定源码深读](../repo_deepdive/README.md)
 
-本专题甄选 **10 项**来自权威机构、机制最具代表性且横跨 A–F 六大家族的 RSI 方法论（含 **Evo²**、**Harness²**、**OO-Harness**、**MetaRSI / RSI²**、**DGM**、**AlphaEvolve**、**SEAL**、**SELFWRITE**、**ErrorBook-RSI**、**SpecRSI**）。每一项均配有独立绘制的**运行架构图**、**六阶段执行流程图**与**离线交互式讲解页**，并严格区分“可变持久态”与“冻结边界”。
+本专题甄选 **11 项**来自权威机构、机制最具代表性且横跨 A–F 六大家族的 RSI 方法论（含 **Evo²**、**Harness²**、**OO-Harness**、**MetaRSI / RSI²**、**DGM**、**AlphaEvolve**、**SEAL**、**SELFWRITE**、**ErrorBook-RSI**、**SpecRSI**）。每一项均配有独立绘制的**运行架构图**、**六阶段执行流程图**与**离线交互式讲解页**，并严格区分“可变持久态”与“冻结边界”。
 
 | 方法论 | 首发 (`v1`) | 权威机构 | 家族 | 递归深度 | 核心差异化特色 | 入口 |
 |---|---|---|---|---|---|---|
+| **Anthropic RSI Pace Model** | 2026-12-10 | Anthropic · Stanford GSB · The Anthropic Institute | E, F | Macro L2–L3 (R&D Feedback) | 净反馈比 (λ·s_K·θ)/β ≷ 1 + CES 算力弹性上升 + Baumol 短板转移 + 新模型研发等待期 τ 政策仿真 | [交互架构/流程](anthropic-rsi-pace.html) · [中文解析](anthropic-rsi-pace.md) |
 | **Evo²** | 2026-10-09 | Google DeepMind · UIUC | A, D, F | L3 (Evolver Weights) | 共享参数双角色策略（Proposer + Reflector）+ EvoTIDE 轨迹回收（编辑提取/前缀续写）+ 交错双角色 GRPO | [交互架构/流程](evo2.html) · [中文解析](evo2.md) |
 | **Harness²** | 2026-10-09 | Northwestern University · Google Cloud AI Research | C, D, F | L2 (Context Library) | 无真值 Propose–Probe–Compose 行为对照 + 跨任务经验库（但每项新任务仍从干净 H0 重启防过拟合） | [交互架构/流程](harness2.html) · [中文解析](harness2.md) |
 | **OO-Harness** | 2026-10-20 | UIUC · Google Cloud AI Research | C, D | L1 / L2 (Class Hierarchy) | 以 OOP 继承（subclass / override / super()）解决多任务冲突 + 部署期先跑基线再路由防 OOD 负迁移 | [交互架构/流程](oo-harness.html) · [中文解析](oo-harness.md) |
