@@ -150,11 +150,15 @@ function shortMethodLabel(name, maxPx) {
     .replace(/^RAS\b.*/i, 'RAS')
     .replace(/^RHE\b.*/i, 'RHE')
     .trim();
-  const charPx = ch => /[^\x00-\x7F]/.test(ch) ? 18.5 : /[WM@%&]/.test(ch) ? 15.8 : /[A-Z0-9+]/.test(ch) ? 13.0 : /[il1|.,:'`\- ]/.test(ch) ? 6.6 : 10.9;
+  const charPx = ch => /[^\x00-\x7F]/.test(ch) ? 20.0 : /[WM@%&]/.test(ch) ? 18.8 : /[A-Z0-9+]/.test(ch) ? 15.0 : /[il1|.,:'`\- ]/.test(ch) ? 7.6 : 12.6;
+  let total = 0;
+  for (const ch of clean) total += charPx(ch);
+  if (total <= maxPx) return clean;
   let px = 0, out = '';
+  const ellipsisPx = 18.0;
   for (const ch of clean) {
     const w = charPx(ch);
-    if (px + w > maxPx - 10) return out.trimEnd() + '…';
+    if (px + w + ellipsisPx > maxPx) return out.trimEnd() + '…';
     out += ch;
     px += w;
   }
@@ -314,7 +318,7 @@ export function renderGrowthTree(atlas) {
   // Place all methods cleanly along left & right of their family trunk with ZERO overlap
   const indexById = new Map(atlas.methods.map((r, i) => [r.id, i]));
   const twigs = [], methodElements = [], nodes = [], methodEdges = [];
-  const pillW = 136, pillH = 26, stemGap = 9, minGap = 30.5;
+  const pillW = 140, pillH = 26, stemGap = 7, minGap = 30.5;
 
   const routes = FAMILY_SPECS.map(f => {
     const members = familyBuckets.get(f.id).slice().sort((a, b) => {
@@ -359,13 +363,13 @@ export function renderGrowthTree(atlas) {
 
       const tag = instTag(record, instById);
       const hasChip = Boolean(tag);
-      const chipW = hasChip ? Math.max(20, tag.length * 6.6 + 6) : 0;
-      const iconX = 9.5;
-      const textX = 19;
-      const availPx = pillW - textX - (hasChip ? chipW + 10 : 8);
+      const chipW = hasChip ? Math.max(19, tag.length * 6.2 + 5) : 0;
+      const iconX = 8.5;
+      const textX = 16.5;
+      const availPx = pillW - textX - (hasChip ? chipW + 9 : 7);
       const label = shortMethodLabel(record.method, availPx);
       const chipMarkup = hasChip
-        ? `<rect class="grt-inst-bg" x="${pillW - chipW - 4}" y="${-8.5}" width="${chipW}" height="17" rx="4.5" fill="${f.color}" fill-opacity=".16"/><text class="grt-inst-chip" x="${pillW - chipW / 2 - 4}" y="3.5" text-anchor="middle" fill="${f.color}">${xml(tag)}</text>`
+        ? `<rect class="grt-inst-bg" x="${pillW - chipW - 3.5}" y="${-8.5}" width="${chipW}" height="17" rx="4.5" fill="${f.color}" fill-opacity=".16"/><text class="grt-inst-chip" x="${pillW - chipW / 2 - 3.5}" y="3.5" text-anchor="middle" fill="${f.color}">${xml(tag)}</text>`
         : '';
 
       methodElements.push(
