@@ -126,7 +126,7 @@ test('real Chrome: flourishing tree has evidence-bound method leaves, replay, ti
   await evaluate(`document.getElementById('grt-detail-close').click();document.getElementById('grt-zoom-in').click()`);
   assert.ok(await evaluate('window.rsiTreeState.transform.scale>1'));
   await evaluate(`document.getElementById('grt-fit').click();document.getElementById('grt-stage').scrollIntoView({behavior:'instant',block:'center'})`);
-  const point=await evaluate(`(()=>{const r=document.getElementById('grt-stage').getBoundingClientRect();return{x:r.left+20,y:r.top+35};})()`);
+  const point=await evaluate(`(()=>{const r=document.getElementById('grt-stage').getBoundingClientRect();const top=Math.max(r.top+35,88),bot=Math.min(r.bottom-35,window.innerHeight-20);return{x:Math.round(r.left+Math.min(80,r.width*0.25)),y:Math.round((top+bot)/2)};})()`);
   const original=await evaluate('window.rsiTreeState.transform');
   await page('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});
   await page('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,x:point.x+65,y:point.y+25});
