@@ -2,11 +2,11 @@
 
 [首页](../../README.md) · [工程交互导航](../../index.html#implementations) · [固定源码深读](../repo_deepdive/README.md) · [技术研究综合](12_RSI_Research_Synthesis.md)
 
-本章整理原始工程汇总工作簿（147 条，**不提交原 Excel 文件**）及截至 2026-12-16 通过 GitHub API 一手核验增补的 16 个开源工程。完整保留所有 163 个收录项目、44 个工作簿排除候选及其理由，并把链接转换为可点击的仓库入口。日期、stars、forks、许可证、活跃度、实现完整度与机构字段均按各自采集口径记录，**不是本次对全部项目重新完成的源码审计、法律许可核验或复现实验**。
+本章整理原始工程汇总工作簿（147 条，**不提交原 Excel 文件**）及截至 2026-12-24 通过 GitHub API 一手核验增补的 19 个开源工程。完整保留所有 166 个收录项目、44 个工作簿排除候选及其理由，并把链接转换为可点击的仓库入口。日期、stars、forks、许可证、活跃度、实现完整度与机构字段均按各自采集口径记录，**不是本次对全部项目重新完成的源码审计、法律许可核验或复现实验**。
 
 ## 1. 先看收录边界
 
-- 原始工作簿采集日期：2026-11-06（147 条收录 + 44 条排除）；增量核验日期：2026-12-16（16 条经 GitHub API 验证源码结构与元数据的公开仓库）。
+- 原始工作簿采集日期：2026-11-06（147 条收录 + 44 条排除）；增量核验日期：2026-12-24（19 条经 GitHub API 验证源码结构与元数据的公开仓库）。
 - 收录门槛：核心目标须涉及改进闭环或 RSI 评测/安全；要求具备可执行实现代码、配置、训练流程或脚本，排除纯论文、成果展示、清单及未完整实现者。
 - 影响力门槛：采用 Star ≥ 50（工作簿对其认定的大型科技公司官方实现豁免）。机构和“官方”属性按来源记录，不作为作者雇佣、官方认证或机构认可的新结论。
 - 各项目只进入一个主分类。A–F 对象家族是额外的编辑性映射，不等价于十类工程目的，也不是自治等级。
@@ -16,11 +16,11 @@
 
 | 工程目录核对项 | 数量 / 口径 |
 |---|---|
-| 收录的唯一仓库入口 | 163（工作簿 147 + 增量核验 16） |
+| 收录的唯一仓库入口 | 166（工作簿 147 + 增量核验 19） |
 | 十类工程目的 | 10 |
-| 活跃项目数（快照记录） | 68（工作簿 54 + 增量活跃 14） |
+| 活跃项目数（快照记录） | 71（工作簿 54 + 增量活跃 17） |
 | 保留排除候选（工作簿） | 44 |
-| Stars 汇总 | 708,251（工作簿近似之和 704,898；不是独立用户数或能力指标） |
+| Stars 汇总 | 708,525（工作簿近似之和 704,898；不是独立用户数或能力指标） |
 
 ![工程类别组成，不是能力排名](../../pics/engineering-ecosystem.svg)
 
@@ -43,7 +43,7 @@
 
 ## 3. 全部工程，分组呈现
 
-### Harness 与系统自优化（30）
+### Harness 与系统自优化（32）
 
 查找改进智能体执行外围的工程：提示、工具、路由、工作流及持久资产。
 
@@ -727,6 +727,31 @@ The Trinity（arXiv:2610.36077）官方开源实现（v2）：含 Trinity Studio
 </details>
 
 <details>
+<summary><strong>openJiuwen-ai/co-rsi</strong> · ★ 112 · Apache-2.0 · 活跃</summary>
+
+[仓库](https://github.com/openJiuwen-ai/co-rsi)
+
+openJiuwen 开源协同递归自改进框架（Co-RSI），支持在统一谱系与 Train/Val/Test 隔离下协同演化智能体 Harness、工程工作区与模型。
+
+| 比较项 | 快照记录 |
+|---|---|
+| 改进对象 | 智能体提示/技能/Harness、独立代码工作区与模型配置 |
+| 核心机制 | 以 Application + Kernel + Substrate 三层内核配合声明式 recipe.yaml、ScopeGuard 写回校验与容器化评估比较多种改进算法 |
+| 实现形态 / 完整度主张 | 完整 Python 包与 CLI（pip install corsi，113 次提交，含 compose.yaml、plugins 与 tests） |
+| 机构 / 作者（未重新核验） | openJiuwen (JiuwenAgentOS) |
+| 技术栈 | Python / Docker |
+| 论文 / 出处 | https://www.openjiuwen.com/ |
+| Stars / Forks | 112 / 9 |
+| 许可证记录 | Apache-2.0 |
+| 最近提交 / 活跃度 | 2026-12-24（GitHub API） / 活跃（相对采集日） |
+| 提交数 | 113 |
+| 来源定位 | curated-update-2026-12-24（2026-12-24 · github\_api） |
+
+**编辑性提醒：**当前为 v0.1.0 早期开源框架；依赖本地 Docker 与外部模型端点，本次仅核验 GitHub API 元数据与目录结构。
+
+</details>
+
+<details>
 <summary><strong>proteus-evolve/Proteus</strong> · ★ 111 · MIT · 活跃</summary>
 
 [仓库](https://github.com/proteus-evolve/Proteus)
@@ -748,6 +773,31 @@ The Trinity（arXiv:2610.36077）官方开源实现（v2）：含 Trinity Studio
 | 来源定位 | 全部项目 第 135 行 |
 
 **编辑性提醒：**“与 Harness 无关”应理解为不绑定特定宿主，而非不修改 Harness；可组合方法不必然具备元递归。
+
+</details>
+
+<details>
+<summary><strong>ARSI-LAB/ARSI</strong> · ★ 103 · Apache-2.0 · 活跃</summary>
+
+[仓库](https://github.com/ARSI-LAB/ARSI)
+
+可插拔通用递归自改进框架（ARSI），在同一评估驱动工作流中整合多类自改进策略，覆盖从 Agent Harness 到 AI 基础设施优化。
+
+| 比较项 | 快照记录 |
+|---|---|
+| 改进对象 | Agent Harness 配置、技能与 AI 基础设施组件 |
+| 核心机制 | 通过可配置策略插件生成候选改动，基于统一评估反馈执行多轮筛选迭代与可视化追踪 |
+| 实现形态 / 完整度主张 | 成熟 TypeScript / Node.js 工程（774 次提交，含 src、web、skills、examples 与 tests） |
+| 机构 / 作者（未重新核验） | ARSI-LAB |
+| 技术栈 | TypeScript / Node.js |
+| 论文 / 出处 | ARSI Framework |
+| Stars / Forks | 103 / 23 |
+| 许可证记录 | Apache-2.0 |
+| 最近提交 / 活跃度 | 2026-12-24（GitHub API） / 活跃（相对采集日） |
+| 提交数 | 774 |
+| 来源定位 | curated-update-2026-12-24（2026-12-24 · github\_api） |
+
+**编辑性提醒：**通用策略调度框架的有效性仍取决于接入的目标任务评估器与搜索预算；本次未运行框架实验。
 
 </details>
 
@@ -3790,7 +3840,7 @@ WB-RSI（arXiv:2611.41697）官方仓库：结合世界模型规划、主动感�
 </details>
 
 
-### RSI 与 AI 研发评测（11）
+### RSI 与 AI 研发评测（12）
 
 查找用于机器学习工程、论文复现、科研及方法改进的任务和评分基础设施。
 
@@ -4020,6 +4070,31 @@ RSI Bench：评估 AI 智能体推进 AI 研发所需能力
 | 来源定位 | 全部项目 第 134 行 |
 
 **编辑性提醒：**名称含 RSI 仍需看实际任务；后训练方法改进不自动证明元递归，基准与被测系统应分开。
+
+</details>
+
+<details>
+<summary><strong>LARK-AI-Lab/Recurva</strong> · ★ 59 · Apache-2.0 · 活跃</summary>
+
+[仓库](https://github.com/LARK-AI-Lab/Recurva)
+
+Recurva（arXiv:2612.29132）官方开源实现：算法无关的显式嵌套循环 RSI 实验、调试与留出审计基础设施。
+
+| 比较项 | 快照记录 |
+|---|---|
+| 改进对象 | 多层级嵌套 RSI 算法实验协议、不可变快照与留出审计日志 |
+| 核心机制 | 用统一接口任意嵌套不同层级的自改进循环，外层通过运行内层循环评估改进器候选并做受控 A/B 审计 |
+| 实现形态 / 完整度主张 | Python 基础设施包（recurva、recipes、skills、examples、docs 与 tests） |
+| 机构 / 作者（未重新核验） | LARK AI Lab (HKUST-GZ) · HKUST 等论文作者团队 |
+| 技术栈 | Python |
+| 论文 / 出处 | arXiv:2612.29132 (Recurva) |
+| Stars / Forks | 59 / 4 |
+| 许可证记录 | Apache-2.0 |
+| 最近提交 / 活跃度 | 2026-12-19（GitHub API） / 活跃（相对采集日） |
+| 提交数 | 7 |
+| 来源定位 | curated-update-2026-12-24（2026-12-24 · github\_api） |
+
+**编辑性提醒：**定位为 RSI 实验与审计底座而非单一保证涨分算法；论文案例亦报告无客观反馈任务上的过拟合现象。
 
 </details>
 

@@ -149,10 +149,10 @@ nav button{border-radius:10px;transition:color .18s,background .18s,border-color
   <div class="grid" id="survey-topics"></div><div class="boundary-note" id="survey-sources"></div><div class="panel" id="survey-fulltext-sources"></div>
 </section>
 <section id="implementations" class="view" hidden>
-  <div class="page-head"><div class="eyebrow" data-en="Methodologies, codebases &amp; open-source ecosystem" data-zh="前沿方法论深度剖析 · 固定源码深读 · 开源工程库">Methodologies, codebases &amp; open-source ecosystem</div><h1 data-en="From mechanisms to runnable systems." data-zh="从核心方法论到可运行实现。">From mechanisms to runnable systems.</h1><p data-en="Compare 11 landmark RSI methodologies &amp; economic models with custom runtime architecture and execution-flow diagrams, 6 source-pinned codebase audits, and 163 searchable open-source repositories." data-zh="一站式深读 11 项高价值前沿方法论与动力学模型（含独立运行架构图与执行流程图）、6 套固定版本源码剖析以及 163 个可检索开源工程。">Compare 11 landmark RSI methodologies &amp; economic models with custom runtime architecture and execution-flow diagrams, 6 source-pinned codebase audits, and 163 searchable open-source repositories.</p></div>
+  <div class="page-head"><div class="eyebrow" data-en="Methodologies, codebases &amp; open-source ecosystem" data-zh="前沿方法论深度剖析 · 固定源码深读 · 开源工程库">Methodologies, codebases &amp; open-source ecosystem</div><h1 data-en="From mechanisms to runnable systems." data-zh="从核心方法论到可运行实现。">From mechanisms to runnable systems.</h1><p id="implementations-intro"></p></div>
   <div id="engineering-shortcut"></div>
   <section id="methodology-deepdives" class="method-dd-section" aria-labelledby="method-dd-heading">
-    <div class="section-head"><div><span class="section-no" data-en="01 / LANDMARK METHODOLOGIES · ARCHITECTURE &amp; FLOW" data-zh="01 / 高价值前沿方法论 · 运行架构与执行流程">01 / LANDMARK METHODOLOGIES · ARCHITECTURE &amp; FLOW</span><h2 id="method-dd-heading" data-en="Eleven defining RSI architectures &amp; models, unpacked." data-zh="十一项高价值 RSI 方法论与模型深度拆解。">Eleven defining RSI architectures &amp; models, unpacked.</h2><p data-en="Featuring Anthropic RSI Pace Model (WP 2026-04), Evo², Harness², OO-Harness, MetaRSI, DGM, AlphaEvolve, SEAL, SELFWRITE, ErrorBook-RSI, and SpecRSI—each with distinct architecture, six-stage flow, mutable vs. frozen boundary, and interactive walkthrough." data-zh="涵盖 Anthropic RSI 经济学模型（WP 2026-04）、Evo²、Harness²、OO-Harness、MetaRSI、DGM、AlphaEvolve、SEAL、SELFWRITE、ErrorBook-RSI 与 SpecRSI——逐一呈现专属架构图、六阶段流程图、核心特色与可变/冻结边界。">Featuring Anthropic RSI Pace Model (WP 2026-04), Evo², Harness², OO-Harness, MetaRSI, DGM, AlphaEvolve, SEAL, SELFWRITE, ErrorBook-RSI, and SpecRSI—each with distinct architecture, six-stage flow, mutable vs. frozen boundary, and interactive walkthrough.</p></div><a class="section-link" href="docs/methodologies/README.md" data-en="All 11 methodology guides ↗" data-zh="全部 11 项方法论总索引 ↗">All 11 methodology guides ↗</a></div>
+    <div class="section-head"><div><span class="section-no" data-en="01 / LANDMARK METHODOLOGIES · ARCHITECTURE &amp; FLOW" data-zh="01 / 高价值前沿方法论 · 运行架构与执行流程">01 / LANDMARK METHODOLOGIES · ARCHITECTURE &amp; FLOW</span><h2 id="method-dd-heading" data-en="Defining RSI architectures &amp; models, unpacked." data-zh="高价值 RSI 方法论与模型深度拆解。">Defining RSI architectures &amp; models, unpacked.</h2><p data-en="Featuring Anthropic RSI Pace Model (WP 2026-04), Evo², Harness², OO-Harness, MetaRSI, DGM, AlphaEvolve, SEAL, SELFWRITE, ErrorBook-RSI, and SpecRSI—each with distinct architecture, six-stage flow, mutable vs. frozen boundary, and interactive walkthrough." data-zh="涵盖 Anthropic RSI 经济学模型（WP 2026-04）、Evo²、Harness²、OO-Harness、MetaRSI、DGM、AlphaEvolve、SEAL、SELFWRITE、ErrorBook-RSI 与 SpecRSI——逐一呈现专属架构图、六阶段流程图、核心特色与可变/冻结边界。">Featuring Anthropic RSI Pace Model (WP 2026-04), Evo², Harness², OO-Harness, MetaRSI, DGM, AlphaEvolve, SEAL, SELFWRITE, ErrorBook-RSI, and SpecRSI—each with distinct architecture, six-stage flow, mutable vs. frozen boundary, and interactive walkthrough.</p></div><a id="method-dd-index-link" class="section-link" href="docs/methodologies/README.md">All methodology guides ↗</a></div>
     <div id="methodology-filters" class="method-dd-filters" role="group" aria-label="Filter methodologies by family"></div>
     <div id="methodology-grid" class="method-dd-grid"></div>
   </section>
@@ -453,6 +453,12 @@ let methodDdFamily='';
 const methodDdView=new Map();
 function renderMethodologyDeepdives(){
   const list=array(atlas.methodology_deepdives?.methodologies);
+  const engTotal=array(atlas.engineering_projects?.projects).length;
+  $('implementations-intro').textContent=t(
+    `Compare ${list.length} landmark RSI methodologies & economic models with custom runtime architecture and execution-flow diagrams, 6 source-pinned codebase audits, and ${engTotal} searchable open-source repositories.`,
+    `一站式深读 ${list.length} 项高价值前沿方法论与动力学模型（含独立运行架构图与执行流程图）、6 套固定版本源码剖析以及 ${engTotal} 个可检索开源工程。`
+  );
+  $('method-dd-index-link').textContent=t(`All ${list.length} methodology guides ↗`,`全部 ${list.length} 项方法论总索引 ↗`);
   if(!list.length)return;
   const fams=['','A','B','C','D','E','F'];
   $('methodology-filters').innerHTML=fams.map(code=>{

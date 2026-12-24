@@ -52,10 +52,11 @@ const INST_BADGES = [
   [/eth zurich|eth /i, 'ETH'], [/epfl/i, 'EPF'], [/tsinghua/i, 'THU'], [/peking university/i, 'PKU'],
   [/shanghai jiao tong/i, 'SJT'], [/shanghai artificial/i, 'AIL'], [/zhejiang/i, 'ZJU'],
   [/fudan/i, 'FDU'], [/ustc|science and technology of china/i, 'UST'],
-  [/harbin institute/i, 'HIT'], [/hong kong university of science/i, 'HKU'],
+  [/harbin institute/i, 'HIT'], [/hong kong university of science/i, 'HKU'], [/university of hong kong/i, 'HKU'],
   [/nanyang technological/i, 'NTU'], [/national university of singapore/i, 'NUS'],
-  [/illinois urbana/i, 'UIU'], [/northwestern/i, 'NWU'], [/princeton/i, 'PRN'],
-  [/cornell/i, 'CRN'], [/washington/i, 'UW'], [/british columbia/i, 'UBC'],
+  [/illinois urbana/i, 'UIU'], [/northwestern/i, 'NWU'], [/michigan/i, 'UM'], [/chapel hill/i, 'UNC'],
+  [/princeton/i, 'PRN'], [/cornell/i, 'CRN'], [/washington/i, 'UW'], [/british columbia/i, 'UBC'],
+  [/westlake/i, 'WLU'], [/meituan/i, 'MT'], [/xiaomi/i, 'XM'], [/novix/i, 'NVX'], [/gigaai/i, 'GAI'],
   [/cosmosmind/i, 'CSM'], [/hypervolve/i, 'HYP'], [/infrec/i, 'IRC'], [/inherent/i, 'INH'],
   [/jilin/i, 'JLU'], [/shenzhen university/i, 'SZU'], [/northeast normal/i, 'NEN'],
   [/comillas/i, 'COM'], [/rightway/i, 'RW'], [/classic mate/i, 'CM'], [/adobe/i, 'ADB'],
@@ -144,6 +145,10 @@ function shortMethodLabel(name, maxPx) {
     .replace(/^Trustworthy RSI/i, 'Trust-RSI')
     .replace(/^Recursive Flint/i, 'Rec-Flint')
     .replace(/^Anthropic RSI Pace Model/i, 'Anth-Pace')
+    .replace(/^TreeHarness/i, 'TreeHarn')
+    .replace(/^GigaBrain-R0/i, 'GigaBr-R0')
+    .replace(/^RAS\b.*/i, 'RAS')
+    .replace(/^RHE\b.*/i, 'RHE')
     .trim();
   const charPx = ch => /[^\x00-\x7F]/.test(ch) ? 18.5 : /[WM@%&]/.test(ch) ? 15.8 : /[A-Z0-9+]/.test(ch) ? 13.0 : /[il1|.,:'`\- ]/.test(ch) ? 6.6 : 10.9;
   let px = 0, out = '';
@@ -306,7 +311,7 @@ export function renderGrowthTree(atlas) {
     baseEdges.push({ id: trunkId, from: 'grt-root', to: trunkId, semantics: 'visual_membership_not_inheritance', birth: 0.08, end: 0.34 });
   }
 
-  // Place all 107 methods cleanly along left & right of their family trunk with ZERO overlap
+  // Place all methods cleanly along left & right of their family trunk with ZERO overlap
   const indexById = new Map(atlas.methods.map((r, i) => [r.id, i]));
   const twigs = [], methodElements = [], nodes = [], methodEdges = [];
   const pillW = 136, pillH = 26, stemGap = 9, minGap = 30.5;

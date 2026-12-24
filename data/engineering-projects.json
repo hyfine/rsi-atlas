@@ -12,8 +12,8 @@
     "numeric_policy": "workbook_cached_values_checked_against_rows; stars_may_be_rounded_from_k; missing_values_are_null",
     "evidence_scope": "user_workbook_read_and_crosschecked_not_independent_repo_audit_or_replication",
     "raw_file_published": false,
-    "updated_on": "2026-12-16",
-    "curated_additions": 16
+    "updated_on": "2026-12-24",
+    "curated_additions": 19
   },
   "categories": [
     {
@@ -5006,6 +5006,93 @@
         "sheet": "curated-update-2026-12-16",
         "row": 5,
         "collected_on": "2026-12-16",
+        "verified_via": "github_api"
+      }
+    },
+    {
+      "id": "openjiuwen-ai/co-rsi",
+      "repository": "openJiuwen-ai/co-rsi",
+      "url": "https://github.com/openJiuwen-ai/co-rsi",
+      "category_id": "c01",
+      "stars": 112,
+      "forks": 9,
+      "commits": 113,
+      "summary_zh": "openJiuwen 开源协同递归自改进框架（Co-RSI），支持在统一谱系与 Train/Val/Test 隔离下协同演化智能体 Harness、工程工作区与模型。",
+      "summary_en": "Open-source collaborative RSI framework (openJiuwen) supporting independent or joint evolution of agent harnesses, engineering workspaces and models under unified lineage, Train/Validation/Test isolation, ScopeGuard writeback checks and digest-pinned local Docker containers.",
+      "target_zh": "智能体提示/技能/Harness、独立代码工作区与模型配置",
+      "mechanism_zh": "以 Application + Kernel + Substrate 三层内核配合声明式 recipe.yaml、ScopeGuard 写回校验与容器化评估比较多种改进算法",
+      "implementation_zh": "完整 Python 包与 CLI（pip install corsi，113 次提交，含 compose.yaml、plugins 与 tests）",
+      "attribution_zh": "openJiuwen (JiuwenAgentOS)",
+      "reference_zh": "https://www.openjiuwen.com/",
+      "stack_zh": "Python / Docker",
+      "license_zh": "Apache-2.0",
+      "last_commit_zh": "2026-12-24（GitHub API）",
+      "activity_zh": "活跃",
+      "activity": "active",
+      "caveat_zh": "当前为 v0.1.0 早期开源框架；依赖本地 Docker 与外部模型端点，本次仅核验 GitHub API 元数据与目录结构。",
+      "evidence": "curated_web_update_not_full_source_audit",
+      "source": {
+        "sheet": "curated-update-2026-12-24",
+        "row": 1,
+        "collected_on": "2026-12-24",
+        "verified_via": "github_api"
+      }
+    },
+    {
+      "id": "arsi-lab/arsi",
+      "repository": "ARSI-LAB/ARSI",
+      "url": "https://github.com/ARSI-LAB/ARSI",
+      "category_id": "c01",
+      "stars": 103,
+      "forks": 23,
+      "commits": 774,
+      "summary_zh": "可插拔通用递归自改进框架（ARSI），在同一评估驱动工作流中整合多类自改进策略，覆盖从 Agent Harness 到 AI 基础设施优化。",
+      "summary_en": "Pluggable TypeScript framework uniting multiple self-improvement strategies in one evaluation-driven candidate-generation and iteration loop across agent harnesses and AI infrastructure, complete with web UI, skills and automated tests.",
+      "target_zh": "Agent Harness 配置、技能与 AI 基础设施组件",
+      "mechanism_zh": "通过可配置策略插件生成候选改动，基于统一评估反馈执行多轮筛选迭代与可视化追踪",
+      "implementation_zh": "成熟 TypeScript / Node.js 工程（774 次提交，含 src、web、skills、examples 与 tests）",
+      "attribution_zh": "ARSI-LAB",
+      "reference_zh": "ARSI Framework",
+      "stack_zh": "TypeScript / Node.js",
+      "license_zh": "Apache-2.0",
+      "last_commit_zh": "2026-12-24（GitHub API）",
+      "activity_zh": "活跃",
+      "activity": "active",
+      "caveat_zh": "通用策略调度框架的有效性仍取决于接入的目标任务评估器与搜索预算；本次未运行框架实验。",
+      "evidence": "curated_web_update_not_full_source_audit",
+      "source": {
+        "sheet": "curated-update-2026-12-24",
+        "row": 2,
+        "collected_on": "2026-12-24",
+        "verified_via": "github_api"
+      }
+    },
+    {
+      "id": "lark-ai-lab/recurva",
+      "repository": "LARK-AI-Lab/Recurva",
+      "url": "https://github.com/LARK-AI-Lab/Recurva",
+      "category_id": "c09",
+      "stars": 59,
+      "forks": 4,
+      "commits": 7,
+      "summary_zh": "Recurva（arXiv:2612.29132）官方开源实现：算法无关的显式嵌套循环 RSI 实验、调试与留出审计基础设施。",
+      "summary_en": "Official open-source implementation of Recurva (arXiv:2612.29132), providing an algorithm-independent nested-loops protocol that separates visible optimization feedback (X) from sealed held-out evaluation (Y) with hierarchical accounting, immutable snapshots and event logs.",
+      "target_zh": "多层级嵌套 RSI 算法实验协议、不可变快照与留出审计日志",
+      "mechanism_zh": "用统一接口任意嵌套不同层级的自改进循环，外层通过运行内层循环评估改进器候选并做受控 A/B 审计",
+      "implementation_zh": "Python 基础设施包（recurva、recipes、skills、examples、docs 与 tests）",
+      "attribution_zh": "LARK AI Lab (HKUST-GZ) · HKUST 等论文作者团队",
+      "reference_zh": "arXiv:2612.29132 (Recurva)",
+      "stack_zh": "Python",
+      "license_zh": "Apache-2.0",
+      "last_commit_zh": "2026-12-19（GitHub API）",
+      "activity_zh": "活跃",
+      "activity": "active",
+      "caveat_zh": "定位为 RSI 实验与审计底座而非单一保证涨分算法；论文案例亦报告无客观反馈任务上的过拟合现象。",
+      "evidence": "curated_web_update_not_full_source_audit",
+      "source": {
+        "sheet": "curated-update-2026-12-24",
+        "row": 3,
+        "collected_on": "2026-12-24",
         "verified_via": "github_api"
       }
     }

@@ -188,3 +188,11 @@
 | ErrorBook-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.16674) |
 | MDL-Gate + RSI-Verifier | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.19209) |
 | RSI-Compass | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.18769) |
+| DriveRSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.22613) |
+| RSI-Index | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.23623) |
+| GigaBrain-R0 | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.26856) |
+| Recurva | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.29132) |
+| RAS (Recursive Autonomous Science) | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.33746) |
+| RHE (Rubric-Guided Harness Evolution) | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.33053) |
+| CLS-RSI | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.35114) |
+| TreeHarness | 尚未逐图核验，仅链接 | [原文](https://arxiv.org/abs/2612.34417) |

@@ -2,7 +2,7 @@
 
 [技术全景](01_RSI_Technical_Panorama.md) · [算法手册](04_Algorithm_Handbook.md) · [最新研究](06_Latest_Year_Research.md) · [动态图](../../index.html#timeline)
 
-截至 2026-12-21，精选 108 条研究与相关发布记录，其中 73 条日期落在 2025-12-21—2026-12-21。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
+截至 2026-12-24，精选 116 条研究与相关发布记录，其中 81 条日期落在 2025-12-24—2026-12-24。论文按首发，修订另列；公司发布使用显式标记的网页显示日期，冲突保留，不冒充已核验首发。这是代表性选择，不是穷尽或全部全文精读声明。
 
 ![分类关系，不是技术继承](../../pics/rsi-family.svg)
 
@@ -122,6 +122,14 @@
 | 2026-12-10 | [ErrorBook-RSI](https://arxiv.org/abs/2612.16674) | C, D, E, F | 方法 | 同起点审计 HyperAgents（DGM-H）发现非对称双通道失效：演化后的元智能体提高了新解出题比例，却未抑制附带退化导致留出净收益为负；为此提出 ErrorBook-RSI，将父子差异编译为“待修复退化 / 待保留收益”双账本 Error Book，执行定点外科修复与噪声校准门控，并可在元层级（EB-Meta）零样本迁移。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-12-11 | [MDL-Gate + RSI-Verifier](https://arxiv.org/abs/2612.19209) | D, E | 方法 | 把 Harness 过拟合拆为“信息低效记忆”与“信息紧凑捷径（绕过校验/前置条件）”两类，在单个冻结 Qwen3-1.7B 底座上构建零额外 rollout 的两阶段验证级联：阶段一 MDL-Gate 计算无参 Shannon 先验与非退化界，阶段二 RSI-Verifier 以校准 LoRA 头加单次批量 LOHO 剪枝拦截捷径修改。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
 | 2026-12-11 | [RSI-Compass](https://arxiv.org/abs/2612.18769) | E, F | 基准/环境 | 构建无泄漏容器化评测套件，将“改进轮数（Tier 0 静态研究 / Tier 1 单轮自改进 / Tier 2 留出受控递归加速）”与“配对任务泛化跨度”解耦，覆盖后训练、多模态配方、Harness 工程与 AI4S 十项长程研究任务；实测表明外循环自改进可令中档智能体追平强静态模型，但激进演化会在放大目标模型时触发负迁移。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-14 | [DriveRSI](https://arxiv.org/abs/2612.22613) | A, B, E | 方法 | 在单个混合 Transformer（MoT）世界动作模型内统一策略、仿真器与评估器三个角色并通过全层联合注意力交互，迭代执行“失败场景挖掘（Failure Mining）+ 策略 GRPO 与评估器联合后训练”，每轮重选模型自身失败集、加大探索并升级评估器，在推理时无需生成视频即可将选择增益内化到单条轨迹。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
+| 2026-12-15 | [RSI-Index](https://arxiv.org/abs/2612.23623) | E | 基准/环境 | 由 Novix-Infra 驱动的版本化持续评测指数（v1.0.0 汇总 13 个基准共 104 项长程 CPU/GPU 研究工程任务至难度加权 0–100 量表），通过可组合运行时叠加层并发执行并在与工作区完全隔离的容器中评分，显式区分最终结果得分与轨迹级改进诊断。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-16 | [GigaBrain-R0](https://arxiv.org/abs/2612.26856) | A, B | 方法 | 面向精密机器人操作的两阶段在线 RL 框架：离线阶段联合动作与任务进度监督建立先验；在线阶段冻结 VLA 与进度分支，仅更新轻量 Actor-Critic 并结合实时分块（RTC），在 Agent-in-the-Loop（AIL）模式下由固定外部大模型监督器判定成败、重置场景并处理异常，实现真机连续自主练习演化。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
+| 2026-12-17 | [Recurva](https://arxiv.org/abs/2612.29132) | D, E, F | 框架 | 提出算法无关的显式嵌套循环 RSI 基础设施协议：每层封装独立自改进循环，外层优化下层改进机制并通过运行内层来评估候选；严格隔离方法可见反馈（X）与密封留出评估（Y），内置分层资源核算、不可变快照与事件日志，并在案例复现中揭露无客观反馈时内层过拟合与噪声门控失效。 | [详解](chapters/04_Meta_RSI_Evaluation_and_Safety.md) |
+| 2026-12-20 | [RAS (Recursive Autonomous Science)](https://arxiv.org/abs/2612.33746) | D, E, F | 方法 | 面向高成本、有噪声的自主科学实验活动提出闭环 Harness 自改进（RAS）：从发现（测什么）与学习（模型预测多准）双维评分，每步针对较弱环节编辑规划或建模代码，通过回放/仿真/新实验筛选并仅在独立确认运行超出一倍标准误且达标时保留，配合答案守卫防止记忆具体实验设计。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
+| 2026-12-20 | [RHE (Rubric-Guided Harness Evolution)](https://arxiv.org/abs/2612.33053) | C, D, E | 方法 | 在执行失败证据与具体 Harness 代码修改之间引入实现无关的中间层——行为准则（Behavioral Rubrics），把“智能体应当做什么及适用边界”与“如何用提示/记忆/工具/中间件实现”解耦，并以层级经验记忆保存证据—准则—实现谱系以支持跨环境迁移。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
+| 2026-12-21 | [CLS-RSI](https://arxiv.org/abs/2612.35114) | C, D, E | 方法 | 借鉴互补学习系统（CLS）理论将 Harness 自改进拆成双速更新：快清醒阶段（wake）在近期失败与已解题配对探针上仅接纳“修多于破”的局部技能与代码（检验有效性与局部性、防负翻转）；慢睡眠阶段（sleep）仅在留出任务退化不超重评噪声时才将技能并入常驻核心（检验泛化性）。 | [详解](chapters/03_Agent_Skills_and_Harness.md) |
+| 2026-12-21 | [TreeHarness](https://arxiv.org/abs/2612.34417) | A, B, C, D | 框架 | 把长程仿真机器人操作转化为四层（Task / Subtask / Manipulation / Step）任务分解搜索问题，将每处失败归因到具体层级并存为已验证检查点树；搜索树既充当相似场景的经验检索库，又作为暴露 WAM 能力短板的因果数据引擎微调世界动作模型，推动长程操作向 RSI 演进。 | [详解](chapters/02_Training_Environments_and_AI_Research.md) |
 
 ## 证据与导出
 

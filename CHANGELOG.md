@@ -2,6 +2,20 @@
 
 All notable dataset updates, architectural refactors and verification milestones in **RSI Atlas** are documented in this file.
 
+## [2026-12-24] — Autonomous Daily Update (+8 Papers, +3 Repos) & Dynamic Count Refactor
+
+### Research & Engineering Updates
+- Advanced public snapshot cutoff from `2026-12-21` to `2026-12-24` (`recent_window_start: 2025-12-24`).
+- Added **8 primary-source verified arXiv papers** (108 → **116** curated records; 38 → **46** directly verified records; 202 → **213** institutions):
+  - *CLS-RSI* (`arxiv:2612.35114`), *TreeHarness* (`arxiv:2612.34417`), *RAS: Recursive Autonomous Science* (`arxiv:2612.33746`), *RHE: Behavioral Rubrics for Self-Evolving Agent Harnesses* (`arxiv:2612.33053`), *Recurva* (`arxiv:2612.29132`), *GigaBrain-R0* (`arxiv:2612.26856`), *RSI-Index* (`arxiv:2612.23623`), and *DriveRSI* (`arxiv:2612.22613`).
+- Added **3 GitHub-API verified Apache-2.0 open-source repositories** (163 → **166** searchable entries, preserving all 147 original workbook rows and 44 exclusions verbatim):
+  - `openJiuwen-ai/co-rsi` (112★), `ARSI-LAB/ARSI` (103★), and `LARK-AI-Lab/Recurva` (59★, official repo of `arxiv:2612.29132`).
+- Explicitly verified and documented HTTP 404 status on `github.com/Novix-Lab/RSI-Index` and `github.com/open-gigaai/giga-brain-r0` as of `2026-12-24` rather than ingesting broken links.
+
+### Refactoring & Maintainability
+- Eliminated hardcoded methodology (`11`) and engineering repository (`163`) counts in `scripts/viewer.template.html` (`#implementations-intro` and `#method-dd-index-link`), rendering them dynamically from embedded `atlas` data so the UI never drifts on future updates.
+- Added curated short labels and institution monogram chips in `scripts/build-development-visuals.mjs` so all **116** temporal evolution tree pills maintain zero overlap and zero text/chip collision in real Chrome.
+
 ## [2026-12-21] — Full 45-Page Deep Dive: Anthropic Institute WP 2026-04
 
 ### Research & Deep-Dive Additions

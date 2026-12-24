@@ -1,12 +1,63 @@
 {
-  "checked_on": "2026-12-21",
-  "window_start": "2025-12-21",
-  "cutoff": "2026-12-21",
+  "checked_on": "2026-12-24",
+  "window_start": "2025-12-24",
+  "cutoff": "2026-12-24",
   "scope": "selected_primary_sources_not_exhaustive",
   "verification_method": "direct_arxiv_abstract_and_submission_history; selected_method_sections",
-  "latest_verified_first_submission": "2026-12-11",
+  "latest_verified_first_submission": "2026-12-21",
   "independent_experiments_reproduced": false,
   "papers": [
+    {
+      "id": "arxiv:2612.35114",
+      "date": "2026-12-21",
+      "version": "v2",
+      "version_date": "2026-12-22",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.34417",
+      "date": "2026-12-21",
+      "version": "v2",
+      "version_date": "2026-12-23",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.33746",
+      "date": "2026-12-20",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.33053",
+      "date": "2026-12-20",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.29132",
+      "date": "2026-12-17",
+      "version": "v2",
+      "version_date": "2026-12-19",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.26856",
+      "date": "2026-12-16",
+      "version": "v1",
+      "level": "date_abstract_and_publisher_check"
+    },
+    {
+      "id": "arxiv:2612.23623",
+      "date": "2026-12-15",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
+    {
+      "id": "arxiv:2612.22613",
+      "date": "2026-12-14",
+      "version": "v1",
+      "level": "date_abstract_and_affiliations"
+    },
     {
       "id": "anthropic:wp-2026-04",
       "date": "2026-12-10",
@@ -251,6 +302,7 @@
     "Inherited full-text reading notes retain their original scope and are not counted as new full-text reviews.",
     "Autonomous update on 2026-12-14 verified 12 additional arXiv papers (first submissions from 2026-10-12 through 2026-12-09) directly via arXiv submission histories and HTML/PDF first-page headers.",
     "Autonomous update on 2026-12-16 verified 7 additional arXiv papers (first submissions from 2026-11-30 through 2026-12-11) covering statistical gating, regression control, evaluation suites, long-horizon co-evolution, and embodied RSI.",
-    "Full 45-page deep-dive reading on 2026-12-21 verified Anthropic Institute Working Paper 2026-04 (Jones et al., 2026-12-10), including Appendices A-D and Tables 1 & D1-D4."
+    "Full 45-page deep-dive reading on 2026-12-21 verified Anthropic Institute Working Paper 2026-04 (Jones et al., 2026-12-10), including Appendices A-D and Tables 1 & D1-D4.",
+    "Autonomous daily update on 2026-12-24 verified 8 additional arXiv papers (first submissions from 2026-12-14 through 2026-12-21) directly via arXiv submission histories and HTML/PDF first-page author blocks, plus 3 Apache-2.0 GitHub repositories."
   ]
 }

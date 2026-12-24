@@ -2,11 +2,30 @@
 
 [返回仓库](../../README.md) · [算法详解](04_Algorithm_Handbook.md) · [筛选近期方法](../../index.html#methods)
 
-**当前快照截点：2026-12-21（近一年首发窗口：2025-12-21—2026-12-21）。**
+**当前快照截点：2026-12-24（近一年首发窗口：2025-12-24—2026-12-24）。**
 
-> 本章按核验波次保留历史口径与新增核验。2026-12-21 完成 Anthropic 研究所最新工作论文 **WP 2026-04**（[45 页完整中文精读与原创分析图](15_Anthropic_RSI_Economic_Model.md)）全文研读，总计 **108 条**精选研究记录；四篇 Harness 重点精读见[10_Harness_Focus.md](10_Harness_Focus.md)，全部机构与更新表见[11_Institutions_and_Updates.md](11_Institutions_and_Updates.md)，完整条目以[交互时间轴](../../index.html#timeline)及[方法数据](../../data/atlas-methods.json)为准。
+> 本章按核验波次保留历史口径与新增核验。2026-12-24 例行自主更新新增 8 篇 arXiv 一手前沿论文（首发覆盖 2026-12-14—2026-12-21）及 3 个 Apache-2.0 开源工程，总计 **116 条**精选研究记录与 **166 个**可筛选开源工程；Anthropic WP 2026-04 完整精读见[15_Anthropic_RSI_Economic_Model.md](15_Anthropic_RSI_Economic_Model.md)，四篇 Harness 重点精读见[10_Harness_Focus.md](10_Harness_Focus.md)，全部机构与更新表见[11_Institutions_and_Updates.md](11_Institutions_and_Updates.md)。
 
-## 0. 2026-12-16—2026-12-21 最新前沿核验（2026-11-30—2026-12-11）
+## 0. 2026-12-24 最新前沿核验（2026-12-14—2026-12-21）
+
+以下 8 篇论文均经 arXiv 提交历史（v1 UTC 首发日）及 HTML/PDF 首页机构块直接核验：
+
+| 首发日期 | 方法/原始来源 | 主要贡献 | 需要保留的限制 |
+|---|---|---|---|
+| 2026-12-21 | [CLS-RSI](https://arxiv.org/abs/2612.35114) | 互补学习系统双速 Harness RSI：快清醒阶段配对探针控负翻转，慢睡眠阶段以留出重评噪声为闸把技能并入核心；跨 9 项基准胜出 12 种基线 | 模型权重冻结；v2 摘要未列官方开源仓库链接 |
+| 2026-12-21 | [TreeHarness](https://arxiv.org/abs/2612.34417) | 将长程机器人仿真操作分解为四层已验证搜索树，兼具经验检索库与暴露 WAM 缺陷的因果微调数据引擎（RoboCasa365 78.7%） | 依赖仿真环境与分层验证检查点；90.6% 需仿真状态回滚 |
+| 2026-12-20 | [RAS (Recursive Autonomous Science)](https://arxiv.org/abs/2612.33746) | 面向高噪声自主科学实验的闭环 Harness 演化：分发现/学习双维定位短板、独立确认运行超 1×SE 才接纳并配答案守卫 | 模型权重冻结；~1/30 成本为部署单次推理，未含演化总开销 |
+| 2026-12-20 | [RHE (Rubric-Guided Harness Evolution)](https://arxiv.org/abs/2612.33053) | 在执行失败与代码修改间引入实现无关的“行为准则（Behavioral Rubrics）”接口与层级谱系记忆，实现 SWE-bench → AppWorld 跨环境迁移 | 底层参数冻结；v1 摘要未列官方公开仓库 |
+| 2026-12-17 | [Recurva](https://arxiv.org/abs/2612.29132) | 算法无关的显式嵌套循环 RSI 基础设施，严格隔离方法可见反馈（X）与密封留出评估（Y）并开源 `LARK-AI-Lab/Recurva` | 实验与审计基础设施；案例实测亦暴露无客观反馈时的内层过拟合 |
+| 2026-12-16 | [GigaBrain-R0](https://arxiv.org/abs/2612.26856) | Agent-in-the-Loop 真机精密操作在线 RL：冻结 VLA 先验与固定外部监督器，在线更新轻量 Actor-Critic 与实时分块（RTC） | VLA 与监督器均冻结；摘要所引代码链接核查返回 404 |
+| 2026-12-15 | [RSI-Index](https://arxiv.org/abs/2612.23623) | Novix-Infra 驱动的版本化持续评测指数（v1.0.0：13 基准 104 项长程任务、隔离容器防答案泄漏、728 次前沿模型实测） | 作者明确指出高指数分不自动证明递归改进序列成立；所引仓库核查返回 404 |
+| 2026-12-14 | [DriveRSI](https://arxiv.org/abs/2612.22613) | 单个 MoT 世界动作模型内统一策略、仿真器与评估器，通过失败场景挖掘与策略 GRPO + 评估器联合后训练实现自动驾驶闭环自改进 | 限于固定轮次自动驾驶基准；尚未定位公开训练仓库 |
+
+**12 月下旬演进脉络：**
+- **“局部不退化 + 抽象可迁移”成为 Harness RSI 新范式**：`CLS-RSI`（快慢双速 + 负翻转门控）、`RHE`（行为准则中间层）与 `RAS`（独立确认 + 答案守卫）共同推动 Harness 自改进从“均值贪心”走向“反退化 + 跨环境迁移”。
+- **具身世界动作模型（WAM）与评测基础设施齐头并进**：`DriveRSI`、`GigaBrain-R0`、`TreeHarness` 把 RSI 闭环推入自动驾驶与机器人操作，`Recurva` 与 `RSI-Index` 则补齐了显式嵌套审计与隔离评测基础设施。
+
+## 0.2 2026-12-16—2026-12-21 前沿核验波次（2026-11-30—2026-12-11）
 
 以下 8 篇方法论、经济学动力学、统计门控、评测套件与具身 RSI 论文均经一手来源与首页机构块直接核验：
 

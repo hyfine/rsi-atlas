@@ -917,6 +917,54 @@
       "method": "RSI-Compass",
       "primary_url": "https://arxiv.org/abs/2612.18769",
       "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.22613",
+      "method": "DriveRSI",
+      "primary_url": "https://arxiv.org/abs/2612.22613",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.23623",
+      "method": "RSI-Index",
+      "primary_url": "https://arxiv.org/abs/2612.23623",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.26856",
+      "method": "GigaBrain-R0",
+      "primary_url": "https://arxiv.org/abs/2612.26856",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.29132",
+      "method": "Recurva",
+      "primary_url": "https://arxiv.org/abs/2612.29132",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.33746",
+      "method": "RAS (Recursive Autonomous Science)",
+      "primary_url": "https://arxiv.org/abs/2612.33746",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.33053",
+      "method": "RHE (Rubric-Guided Harness Evolution)",
+      "primary_url": "https://arxiv.org/abs/2612.33053",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.35114",
+      "method": "CLS-RSI",
+      "primary_url": "https://arxiv.org/abs/2612.35114",
+      "status": "link_only_not_reviewed"
+    },
+    {
+      "id": "arxiv:2612.34417",
+      "method": "TreeHarness",
+      "primary_url": "https://arxiv.org/abs/2612.34417",
+      "status": "link_only_not_reviewed"
     }
   ]
 }
